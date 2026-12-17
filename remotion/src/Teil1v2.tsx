@@ -4,8 +4,9 @@ import {AbsoluteFill, Easing, interpolate, random, Sequence, useCurrentFrame} fr
 import './fonts';
 import {Adult, Bubble, INK, Kid} from './art';
 import {Candle, ClockHands, Crib, Dust, Vignette} from './sets';
-import {BakeryFront, BakeryInside, Bench, Bulb, Clockwork, ClosedGate, Dough, Factory, Hammer, Parlour, Shoe, Thought, Town, TownMap, Trench, Washroom} from './sets2';
+import {BakeryFront, BakeryInside, Bench, Bulb, Clockwork, ClosedGate, Dough, Factory, Hammer, Parlour, Shoe, Thought, Town, Trench, Washroom} from './sets2';
 import {Fx, X} from './Gancho2';
+import {Figure, OldTownMap} from './fx2';
 import {City, Corner, Label, NightNursery, PovSew, Rim, SHOTS_G3, SilDefs} from './Gancho3';
 import {FPS, MarkerCircle, Svg, TopDark, useIn, usePop, useT, Watermark} from './Video';
 
@@ -36,8 +37,8 @@ const S1: React.FC<P> = ({d}) => <Fx d={d} at={[960, 720]} base={1.6} push={0.08
 // 2 Herzogenaurach, Franken
 const S2: React.FC<P> = ({d}) => <Fx d={d} at={[960, 500]} push={0.1} whip={1}><Svg><Town /><City name="HERZOGENAURACH" sub="FRANKEN · 1900" x={960} y={170} at={0.15} /></Svg></Fx>;
 // 3 the river Aurach, from above
-const S3: React.FC<P> = ({d}) => { const p = useIn(0, d, Easing.inOut(Easing.sin)); return <Fx d={d} at={[500 + 900 * p, 560]} base={1.5} push={0.02}><Svg><TownMap split={0} />
-  <Label text="DIE AURACH" x={760} y={240} tx={900} ty={560} at={0.9} /></Svg></Fx>; };
+const S3: React.FC<P> = ({d}) => { const p = useIn(0, d, Easing.inOut(Easing.sin)); return <Fx d={d} at={[500 + 900 * p, 560]} base={1.5} push={0.02}><Svg><OldTownMap />
+  <Label text="DIE AURACH" x={760} y={240} tx={880} ty={505} at={0.9} /></Svg></Fx>; };
 // 4 remember this river
 const S4: React.FC<P> = ({d}) => <Fx d={d} at={[960, 980]} base={1.8} push={0.06} flash><Svg><Town /><MarkerCircle cx={960} cy={985} rx={420} ry={70} k={useIn(0.1, 0.7)} />
   <Pop text="MERK DIR DIESEN FLUSS" x={960} y={830} at={0.15} size={60} /></Svg></Fx>;
@@ -115,15 +116,15 @@ const S20: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960,
   <rect width={1920} height={1080} fill="url(#war)" />
   {[0, 1, 2, 3].map((i) => <ellipse key={i} cx={300 + i * 450} cy={720} rx={200} ry={90} fill="#ffcf8a" opacity={0.25 * Math.max(0, Math.sin(t * 3 + i * 2))} />)}
   <path d="M0 860 Q480 820 960 850 Q1440 880 1920 840 L1920 1080 L0 1080Z" fill="#14101a" />
-  {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${200 + i * 360 + t * 40} ${880 - Math.abs(Math.sin(t * 6 + i)) * 8}) scale(0.55)`} filter="url(#sil)"><Adult who="adi" outfit="soldier" /></g>)}</Svg></Fx>; };
+  {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${150 + i * 360 + t * 110} 880)`}><Figure ph={t * 6 + i * 0.7} gait="walk" helmet s={0.75} color="#14101a" /></g>)}</Svg></Fx>; };
 // 21 many never come back
 const S21: React.FC<P> = ({d}) => <Fx d={d} at={[960, 700]} push={0.1}><Svg>
   <defs><linearGradient id="dusk2" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#3a3050" /><stop offset={1} stopColor="#c08a6a" /></linearGradient></defs>
   <rect width={1920} height={1080} fill="url(#dusk2)" /><path d="M0 760 Q960 700 1920 760 L1920 1080 L0 1080Z" fill="#3a3a2a" />
   {Array.from({length: 24}, (_, i) => { const x = 120 + (i % 8) * 230 + (Math.floor(i / 8) % 2) * 110, y = 820 + Math.floor(i / 8) * 85; return <g key={i} transform={`translate(${x} ${y}) scale(${0.6 + Math.floor(i / 8) * 0.25})`} fill="#e9e3d2" stroke={INK} strokeWidth={4}><rect x={-8} y={-90} width={16} height={100} /><rect x={-36} y={-70} width={72} height={16} /></g>; })}</Svg></Fx>;
 // 22 you do
-const S22: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 640]} base={1.2} push={0.06} flash><Svg><Town />
-  <g transform={`translate(${700 + t * 90} ${1040 - Math.abs(Math.sin(t * 6)) * 8})`}><Adult who="adi" outfit="soldier" face={{mouth: 'smile', look: 6}} /></g>
+const S22: React.FC<P> = ({d}) => { return <Fx d={d} at={[960, 640]} base={1.2} push={0.06} flash><Svg><Town />
+  <g transform="translate(760 1040)"><Adult who="adi" outfit="soldier" face={{mouth: 'smile', look: 6}} /></g>
   <Pop text="DU SCHON." x={1300} y={300} at={0.15} size={100} /></Svg></Fx>; };
 // 23 Germany is broke, hardly any work
 const S23: React.FC<P> = ({d}) => <Fx d={d} at={[960, 580]} push={0.1} whip={-1}><Svg><ClosedGate /><Corner text="DEUTSCHLAND · 1919" /></Svg></Fx>;
@@ -148,6 +149,10 @@ const S27: React.FC<P> = ({d}) => { const t = useT(); const sp = useIn(0, d) * 1
     <path d="M930 720 Q1100 640 1230 420" fill="none" stroke="#2a2a30" strokeWidth={8} />
     <g transform="translate(1230 380)"><circle r={160 * glow} fill="#ffe27a" opacity={0.35} /><Bulb x={0} y={30} scale={0.7} /></g>
     <g transform="translate(1000 1060)"><g transform="scale(-1 1)"><Adult who="adi" outfit="apron" face={{mouth: 'frown', brow: 'angry', look: 8}} /></g></g>
+    {(() => { const ang = t * sp * 60 * Math.PI / 180, hx = 760 + Math.cos(ang) * 185, hy = 720 + Math.sin(ang) * 185; return <g strokeLinecap="round">
+      <path d={`M935 705 Q${(935 + hx) / 2} ${Math.max(705, hy) + 40} ${hx} ${hy}`} fill="none" stroke={INK} strokeWidth={44} />
+      <path d={`M935 705 Q${(935 + hx) / 2} ${Math.max(705, hy) + 40} ${hx} ${hy}`} fill="none" stroke="#7d8fa3" strokeWidth={32} />
+      <circle cx={hx} cy={hy} r={22} fill="#e9b991" stroke={INK} strokeWidth={5} /></g>; })()}
     <Label text="MUSKELKRAFT" x={420} y={240} tx={640} ty={600} at={1.6} /></Svg></Fx>; };
 // 28 by day you mend the neighbours' shoes
 const S28: React.FC<P> = ({d}) => { const t = useT(); const n = Math.min(6, Math.floor(t * 4));
@@ -167,7 +172,7 @@ const S31: React.FC<P> = ({d}) => { const t = useT(); const o = useIn(d - 0.8, d
   return <Fx d={d} at={[960, 600]} push={0.1} flash shake={[[0, 0.4, 14]]}><Svg><SilDefs />
     <defs><linearGradient id="spo" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#2a2a5a" /><stop offset={1} stopColor="#ff9a4a" /></linearGradient></defs>
     <rect width={1920} height={1080} fill="url(#spo)" /><rect y={860} width={1920} height={220} fill="#14101a" />
-    <g transform={`translate(${200 + t * 600} 880) rotate(8) scale(0.9)`} filter="url(#sil)"><Adult who="runner" /></g>
+    <g transform={`translate(${100 + t * 700} 870)`}><Figure ph={t * 11} gait="run" s={0.95} color="#14101a" /></g>
     <Pop text="SPORT." x={960} y={420} at={0.05} size={220} />
     <rect width={1920} height={1080} fill="#000" opacity={o} /></Svg></Fx>; };
 

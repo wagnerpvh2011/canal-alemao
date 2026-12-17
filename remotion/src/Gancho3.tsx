@@ -4,13 +4,13 @@ import {AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame} from 'remo
 import './fonts';
 import {Adult, INK, Kid, Place} from './art';
 import {Crib, Dust, Vignette} from './sets';
-import {Parlour, Shoe, TownMap, Washroom} from './sets2';
+import {Parlour, Washroom} from './sets2';
+import {Figure, OldTownMap, RunFeet, Stitching} from './fx2';
 import {Stadium, Track} from './sets3';
 import {Fx} from './Gancho2';
 import {FPS, Svg, TopDark, useIn, usePop, useT, Watermark} from './Video';
 
 type P = {d: number};
-const SKIN = '#e9b991', DARK = '#8a5a3c';
 
 // ---------- graphic devices ----------
 export const SilDefs: React.FC = () => <defs><filter id="sil"><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.04  0 0 0 0 0.07  0 0 0 1 0" /></filter></defs>;
@@ -65,33 +65,17 @@ export const NightNursery: React.FC<{rudi?: number; shadow?: number}> = ({rudi =
   </Svg>
 );
 // POV: your hands sewing a shoe on the workbench
-export const PovSew: React.FC<{t: number}> = ({t}) => {
-  const n = Math.sin(t * 7) ;
-  const hand = (sleeve: string) => <g stroke={INK} strokeWidth={5}>
-    <path d="M0 0 L-40 -260 Q-30 -300 10 -300 L60 -300 Q90 -290 80 -250 L60 0Z" fill={sleeve} />
-    <ellipse cx={20} cy={-330} rx={62} ry={52} fill={SKIN} />
-    {[-30, 0, 30, 58].map((x, i) => <rect key={i} x={x - 4} y={-420 + Math.abs(x) * 0.3} width={26} height={70} rx={13} fill={SKIN} />)}
-  </g>;
-  return <Svg>
-    <rect width={1920} height={1080} fill="#7a5236" />
-    {Array.from({length: 9}, (_, i) => <line key={i} x1={0} x2={1920} y1={60 + i * 130} y2={40 + i * 130} stroke="#5e3e28" strokeWidth={6} />)}
-    <ellipse cx={900} cy={420} rx={760} ry={440} fill="#ffd58a" opacity={0.18} />
-    <Shoe x={960} y={560} s={2.3} kind="work" rot={-6} />
-    <path d={`M1080 480 Q${1200 + n * 60} ${380 - n * 30} ${1290 + n * 90} ${560 - n * 80}`} fill="none" stroke="#f1ede2" strokeWidth={4} />
-    <g transform="translate(560 1140) rotate(28)">{hand('#7d8fa3')}</g>
-    <g transform={`translate(${1380 + n * 90} ${1150 - n * 80}) rotate(-34)`}>{hand('#7d8fa3')}<line x1={30} y1={-430} x2={-20} y2={-560} stroke="#d8d8de" strokeWidth={6} /></g>
-  </Svg>;
-};
+export const PovSew: React.FC<{t: number; k?: number}> = ({t, k}) => <Svg>
+  <rect width={1920} height={1080} fill="#7a5236" />
+  {Array.from({length: 9}, (_, i) => <line key={i} x1={0} x2={1920} y1={60 + i * 130} y2={40 + i * 130} stroke="#5e3e28" strokeWidth={6} />)}
+  <defs><radialGradient id="lampsew"><stop offset={0} stopColor="#ffd58a" stopOpacity={0.35} /><stop offset={1} stopColor="#ffd58a" stopOpacity={0} /></radialGradient></defs>
+  <circle cx={900} cy={460} r={800} fill="url(#lampsew)" />
+  <Stitching t={t} k={k ?? Math.min(1, t / 2.4)} x={980} y={720} s={2.7} />
+</Svg>;
 // close-up of running spikes on the track
-const Spikes: React.FC<{t: number}> = ({t}) => {
-  const ph = t * 9;
-  const leg = (o: number) => { const s = Math.sin(ph + o), up = Math.max(0, Math.cos(ph + o)); return <g transform={`translate(${960 + s * 330} ${820 - up * 90})`}>
-    <rect x={-36} y={-900} width={72} height={830} rx={30} fill={DARK} stroke={INK} strokeWidth={5} /><rect x={-40} y={-120} width={80} height={40} rx={10} fill="#f4f4f4" stroke={INK} strokeWidth={4} />
-    <Shoe x={10} y={0} s={2.0} kind="spike" /></g>; };
-  return <Svg><Track t={t * 2} /><rect width={1920} height={1080} fill="#ff8a3a" opacity={0.12} />
-    {Array.from({length: 8}, (_, i) => <rect key={i} x={(1920 - ((t * 2600 + i * 400) % 2400))} y={150 + i * 110} width={260} height={8} fill="#fff" opacity={0.45} />)}
-    {leg(Math.PI)}{leg(0)}</Svg>;
-};
+const Spikes: React.FC<{t: number}> = ({t}) => <Svg><Track t={t * 2} /><rect width={1920} height={1080} fill="#ff8a3a" opacity={0.12} />
+  {Array.from({length: 8}, (_, i) => <rect key={i} x={(1920 - ((t * 2600 + i * 400) % 2400))} y={150 + i * 110} width={260} height={8} fill="#fff" opacity={0.45} />)}
+  <RunFeet t={t} /></Svg>;
 
 // ---------- shots ----------
 const A1: React.FC<P> = ({d}) => { const p = usePop(0.15, 10);
@@ -106,17 +90,17 @@ const A3: React.FC<P> = ({d}) => { const t = useT(); const k = useIn(0.5, 1.4);
     <City name="HERZOGENAURACH" sub="FRANKEN · 1920" x={760} y={190} at={0.15} />
     <Label text="MAMAS WASCHKÜCHE" x={520} y={440} tx={520} ty={760} at={0.6} rot={2} />
     <Corner text="ADI DASSLER · HERZOGENAURACH" /></Svg></Fx>; };
-const B1: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 760]} base={1.0} push={0.1} whip={1}><Spikes t={t} /><Svg><Label text="DEINE SPIKES" x={1450} y={300} tx={1140} ty={760} at={0.25} /></Svg></Fx>; };
-const B2: React.FC<P> = ({d}) => { const t = useT(); const x = 300 + t * 520;
+const B1: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 760]} base={1.0} push={0.1} whip={1}><Spikes t={t} /><Svg><Label text="DEINE SPIKES" x={1500} y={260} tx={1250} ty={700} at={0.25} /></Svg></Fx>; };
+const B2: React.FC<P> = ({d}) => { const t = useT(); const x = 200 + t * 620;
   return <Fx d={d} at={[960, 640]} push={0.08} whip={-1}><Svg><SilDefs /><Stadium t={t} banner />
     <rect width={1920} height={1080} fill="#ff7a2a" opacity={0.35} style={{mixBlendMode: 'multiply'}} />
     <ellipse cx={1500} cy={520} rx={260} ry={260} fill="#ffd27a" opacity={0.55} />
-    <g transform={`translate(${x} 1010) rotate(8)`} filter="url(#sil)"><Adult who="owens" /></g>
+    <g transform={`translate(${x} 1010)`}><Figure ph={t * 11} gait="run" s={1.15} color="#1a1420" /></g>
     <Label text="DER SCHNELLSTE MANN DER WELT" x={1300} y={150} tx={x + 60} ty={460} at={0.2} size={30} />
     <Corner text="BERLIN · 1936" /></Svg></Fx>; };
 const C: React.FC<P> = ({d}) => { const k = useIn(0.15, 1.3, Easing.out(Easing.cubic));
-  return <Fx d={d} push={0.1} shake={[[1.3, 1.9, 22]]} whip={-1}><Svg><TownMap split={k} />
-    <Label text="ADIDAS" x={560} y={200} tx={760} ty={380} at={1.3} /><Label text="PUMA" x={1360} y={900} tx={1160} ty={720} at={1.5} />
+  return <Fx d={d} push={0.1} shake={[[1.3, 1.9, 22]]} whip={-1}><Svg><OldTownMap split={k} />
+    <Label text="ADIDAS" x={620} y={230} tx={780} ty={400} at={1.3} /><Label text="PUMA" x={1340} y={930} tx={1180} ty={720} at={1.5} />
     <Corner text="HERZOGENAURACH · 1948" /></Svg></Fx>; };
 const D: React.FC<P> = ({d}) => { const s = useIn(0, d);
   return <Fx d={d} at={[960, 640]} push={0.12}><Svg><SilDefs />
