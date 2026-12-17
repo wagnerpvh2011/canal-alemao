@@ -1,0 +1,7 @@
+node_modules/
+remotion/out/
+.voices/
+*.wav
+*.mp4
+__pycache__/
+revisao-*.png

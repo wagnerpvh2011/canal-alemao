@@ -1,0 +1,55 @@
+# Canal alemão: "Was wäre, wenn du als … geboren wärst?"
+
+Canal do YouTube em alemão com biografias em 2ª pessoa ("du"), ilustração 2D animada no Remotion,
+no estilo visual de canais tipo "Born in Lore" (só o estilo; personagens, arte e música são nossos).
+
+## Como conversar com o usuário (importante)
+- Responder em **português**, mensagens **curtas**, **uma etapa por vez**, terminar com **uma** pergunta clara.
+- Só avançar depois do "ok". Detalhes longos vão em arquivo enviado com SendUserFile, não no chat.
+- Usar a skill `canal-alemao-videos` para o fluxo e `revisar-video` antes de entregar cada parte.
+
+## Preparar o container (sempre no início de uma sessão nova)
+```
+bash scripts/setup.sh        # npm ci no remotion/, piper-tts, numpy/scipy/pillow, baixa a voz de-thorsten-low
+```
+Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell em /opt/pw-browsers.
+
+## Estrutura
+- `remotion/src/` — Video.tsx (Cam, useT, usePop, useIn, Polaroid, Watermark…), art.tsx (personagens: Adult who=
+  mother|father|adi|rudolf|christoph|kaethe|owens|runner, outfit=shirt|apron|baker|soldier|suit|athlete; Kid; Tag, Stamp, Bubble, Place),
+  sets.tsx / sets2.tsx / sets3.tsx (cenários), Teil1.tsx e Teil2.tsx (partes do Dassler), Root.tsx (composições).
+- `videos/dassler/` — briefing.md, pesquisa.md (com fontes; lendas marcadas ⚠️), roteiro.md (alemão + PT),
+  pN/tts (lines.txt, lines_pt.txt, timing.json), pN/shots.json, pN/music (lib.py + score), pN/revisao/revisao.md.
+- `scripts/` — setup.sh, tts.py (narração), mix.sh (mix + mux).
+- `cronograma_canal_alemao.md` — lista de próximos personagens.
+- Áudio/vídeo (*.wav, *.mp4) não vão para o git; são gerados de novo pelos scripts.
+
+## Pipeline de uma parte (funcionou nas Partes 1 e 2)
+1. Frases em `videos/<tema>/pN/tts/lines.txt` (números por extenso!) + tradução em lines_pt.txt.
+2. `python3 scripts/tts.py videos/<tema>/pN/tts --first 4.2` → l*.wav, timing.json, voice_timed.wav (4,2 s = cartão do capítulo).
+3. `remotion/src/TeilN.tsx` com cenas cortadas ~0,15 s antes de cada frase; registrar em Root.tsx.
+4. Rascunho: `cd remotion && npx remotion render DasslerTeilN out/pN_draft.mp4 --concurrency=4 --scale=0.5`, folha de contato, corrigir.
+   Still: `npx remotion still DasslerTeilN x.png --frame=N --scale=0.5`.
+5. Render final: `npx remotion render DasslerTeilN out/dassler_pN_mudo.mp4 --concurrency=4` (~3–4 min; rodar em background).
+6. Trilha original: `pN/music/scoreN.py` (piano sintetizado + efeitos, TOTAL em lib.py) → music.wav, sfx.wav.
+7. `scripts/mix.sh videos/dassler/pN <TOTAL> remotion/out/dassler_pN_mudo.mp4 videos/dassler/dassler_parteN.mp4` (−14 LUFS).
+8. Revisão: `python3 .claude/skills/revisar-video/scripts/revisao.py <mp4> --lines … --timing … --pt … --shots pN/shots.json --out pN/revisao`,
+   julgar cada cena, corrigir, conferir stills, entregar com mensagem curta.
+
+## Status do projeto Adi Dassler (dezembro 2026)
+- Formato: vídeo longo + 3 Shorts. Tom equilibrado. "du" = Adi Dassler; foco na briga com o irmão Rudolf (Adidas × Puma).
+- Voz: Piper grátis (thorsten-low) por enquanto; decidir troca antes de publicar. ElevenLabs não está autorizado nesta conta.
+- Música sintetizada grátis. Sem prazo. Gancho de abertura: opção 1 (já usado na Parte 1).
+- Roteiro atual ~8 min (~1.086 palavras). **Pendente:** o usuário ainda não respondeu se estende para ~11 min.
+- Parte 1 (gancho + Kapitel I "Die Waschküche", 95,8 s): pronta e aprovada.
+- Parte 2 (Kapitel II "Gebrüder Dassler", 88,3 s): pronta e revisada; **aguardando aprovação do usuário**.
+- Próximo: Partes 3–6 (Kapitel III–VI do roteiro.md), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
+- Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
+
+## Regras fixas
+- Sem símbolos nazistas; NSDAP só mencionado de leve. Sem anéis olímpicos (usar faixa "BERLIN 1936").
+- Lendas (frase do bunker, denúncia, mala do Owens, travas de Berna) contadas como "man sagt / man erzählt sich".
+- Jesse Owens retratado com respeito, como atleta de cartoon genérico.
+- Personagens e desenhos originais; nada de copiar arte, música ou cenas de outros canais.
+- Qualquer serviço pago (voz, imagem, vídeo): pedir aprovação com estimativa de custo antes.
+- Nunca pedir senha ou chave no chat; chaves só pelo formulário seguro (request_credential).
