@@ -7,6 +7,7 @@ import {Gancho2, TOTAL_G2} from './Gancho2';
 import {Gancho3, TOTAL_G3} from './Gancho3';
 import {Teil1v2, TOTAL1V2} from './Teil1v2';
 import {Teil2v2, TOTAL2V2} from './Teil2v2';
+import {Teil3v2, TOTAL3V2} from './Teil3v2';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -17,6 +18,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="DasslerGanchoTeste2" component={Gancho3} durationInFrames={Math.round(TOTAL_G3 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="DasslerV2Teil1" component={Teil1v2} durationInFrames={Math.round(TOTAL1V2 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="DasslerV2Teil2" component={Teil2v2} durationInFrames={Math.round(TOTAL2V2 * 30)} fps={30} width={1920} height={1080} />
+  <Composition id="DasslerV2Teil3" component={Teil3v2} durationInFrames={Math.round(TOTAL3V2 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="BornAsBeethoven" component={BornAs} durationInFrames={Math.round(TOTAL * 30)} fps={30} width={1920} height={1080} />
   </>
 );
