@@ -2,7 +2,7 @@
 
 Frases curtas, uma imagem por frase. Os fatos são os mesmos do roteiro v1 e da pesquisa.md; as lendas continuam com "man sagt / man erzählt sich".
 Os ganchos que voltam depois estão marcados com 🔁. A tradução em PT vem no fim de cada capítulo.
-Duração estimada: ~1.500 palavras, cerca de 11 min.
+Duração estimada: ~1.000 palavras em alemão, cerca de 8–9 min no ritmo novo (com as imagens e pausas).
 
 ---
 
