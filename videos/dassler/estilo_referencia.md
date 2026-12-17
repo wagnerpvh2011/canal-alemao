@@ -50,3 +50,22 @@ Und neben deiner Wiege? Dein großer Bruder. Rudolf.
 - Trilha com mais pulso (percussão + piano), no lugar do piano solo.
 - A voz Piper é lenta para esse ritmo. Dá para testar acelerar um pouco antes de pensar em voz paga.
 - As Partes 1 a 3 teriam que ser refeitas nesse ritmo, aproveitando os cenários e personagens já feitos.
+
+---
+## Medição do vídeo de referência (arquivo enviado pelo usuário, 13:18)
+- 256 cortes. Média de **3,0 s** por cena (mediana 2,2 s).
+- **0 a 30 s: 21 cortes, média de 1,5 s** (o gancho é rapidíssimo). De 30 a 60 s: 2,8 s. Do meio para o fim: cerca de 3 a 3,6 s.
+- O nosso estilo antigo tinha 3 a 5 s por cena. O teste do gancho ficou com ~1,8 s.
+
+## O que se vê nos frames
+- **Ângulos de cinema:** close no rosto e nos olhos, mão em primeira pessoa (POV), silhuetas, contraluz e sombra gigante do pai sobre o bebê. Os nossos personagens estão quase sempre de corpo inteiro, de frente e no centro.
+- **Luz e atmosfera:** noite azul, pôr do sol laranja e fogo, com bastante contraste.
+- **Ações animadas dentro da cena:** a mão cavando, uma explosão, o fogo crescendo, a terra caindo na cova.
+- **Etiquetas com seta** apontando pessoas e lugares ("MUM", "TOMMY", "YOU", "THE RILEY FAMILY home").
+- **Título de lugar grande** ("MANCHESTER England") + **selo pequeno no canto** ("GHOST · THE COMIC · MANCHESTER").
+- **Contadores de tempo:** "11 HRS → 13 HRS", "DAY 26 → DAY 30", "MONTHS LATER".
+- **Objetos de papel:** ficha do psiquiatra com texto escrito, foto de casamento sobreposta e mapa com trilha pontilhada.
+- **Rebobinar (◀◀ REW + linhas de VHS) → flash branco → bebê.** O nosso teste já usa a mesma ideia.
+- **Contorno tracejado do futuro:** sobre o bebê aparece a máscara e a arma tracejadas ("No mask. No gun."), que depois somem.
+- **Cartão de capítulo** ("CHAPTER IV · Home"), igual ao nosso.
+- Violência mostrada só por silhueta ou fora de cena.
