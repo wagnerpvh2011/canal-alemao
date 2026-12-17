@@ -13,10 +13,10 @@ type P = {d: number};
 const SKIN = '#e9b991', DARK = '#8a5a3c';
 
 // ---------- graphic devices ----------
-const SilDefs: React.FC = () => <defs><filter id="sil"><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.04  0 0 0 0 0.07  0 0 0 1 0" /></filter></defs>;
-const Rim: React.FC<{c?: string; children: React.ReactNode}> = ({c = '#ffb35a', children}) => <g style={{filter: `drop-shadow(0 0 6px ${c}) drop-shadow(0 0 18px ${c})`}}>{children}</g>;
+export const SilDefs: React.FC = () => <defs><filter id="sil"><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.04  0 0 0 0 0.07  0 0 0 1 0" /></filter></defs>;
+export const Rim: React.FC<{c?: string; children: React.ReactNode}> = ({c = '#ffb35a', children}) => <g style={{filter: `drop-shadow(0 0 6px ${c}) drop-shadow(0 0 18px ${c})`}}>{children}</g>;
 // white label with a hand-drawn arrow to a target
-const Label: React.FC<{text: string; sub?: string; x: number; y: number; tx: number; ty: number; at?: number; rot?: number; size?: number}> = ({text, sub, x, y, tx, ty, at = 0, rot = -3, size = 34}) => {
+export const Label: React.FC<{text: string; sub?: string; x: number; y: number; tx: number; ty: number; at?: number; rot?: number; size?: number}> = ({text, sub, x, y, tx, ty, at = 0, rot = -3, size = 34}) => {
   const p = usePop(at, 10), a = useIn(at + 0.1, at + 0.4);
   if (p < 0.01) return null;
   const w = text.length * size * 0.62 + 50, mx = (x + tx) / 2 + (ty - y) * 0.25, my = (y + ty) / 2 - (tx - x) * 0.25;
@@ -32,29 +32,29 @@ const Label: React.FC<{text: string; sub?: string; x: number; y: number; tx: num
   </g>;
 };
 // big location title (city + sub line)
-const City: React.FC<{name: string; sub: string; x?: number; y?: number; at?: number}> = ({name, sub, x = 1500, y = 200, at = 0.2}) => {
+export const City: React.FC<{name: string; sub: string; x?: number; y?: number; at?: number}> = ({name, sub, x = 1500, y = 200, at = 0.2}) => {
   const p = usePop(at, 11);
   return p > 0.01 ? <g transform={`translate(${x} ${y}) scale(${p}) rotate(-2)`}>
     <text textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={96} fill="#fff" stroke={INK} strokeWidth={14} paintOrder="stroke" letterSpacing={3}>{name}</text>
     <text y={50} textAnchor="middle" fontFamily="Oswald" fontWeight={600} fontSize={34} fill="#fff" stroke={INK} strokeWidth={8} paintOrder="stroke" letterSpacing={6}>{sub}</text></g> : null;
 };
-const Corner: React.FC<{text: string}> = ({text}) => <Place text={text} />;
+export const Corner: React.FC<{text: string}> = ({text}) => <Place text={text} />;
 // dashed white outline of something that does not exist yet
-const Dashed: React.FC<{k: number; children: React.ReactNode}> = ({k, children}) => (
+export const Dashed: React.FC<{k: number; children: React.ReactNode}> = ({k, children}) => (
   <g opacity={k} fill="rgba(200,225,255,0.18)" stroke="#e8f2ff" strokeWidth={6} strokeDasharray="16 10" strokeLinejoin="round" style={{filter: 'drop-shadow(0 0 8px #9cc8ff)'}}>{children}</g>
 );
-const ShoeOutline: React.FC = () => <g><path d="M-230 40 L-230 -30 Q-225 -95 -120 -110 L-20 -150 Q40 -165 70 -120 Q120 -60 230 -30 Q260 -10 250 40Z" />{[-170, -90, -10, 70, 150, 220].map((x) => <path key={x} d={`M${x} 40 l10 34 l10 -34`} fill="none" />)}
+export const ShoeOutline: React.FC = () => <g><path d="M-230 40 L-230 -30 Q-225 -95 -120 -110 L-20 -150 Q40 -165 70 -120 Q120 -60 230 -30 Q260 -10 250 40Z" />{[-170, -90, -10, 70, 150, 220].map((x) => <path key={x} d={`M${x} 40 l10 34 l10 -34`} fill="none" />)}
   {[0, 1, 2].map((i) => <path key={i} d={`M${-60 + i * 50} -130 L${0 + i * 50} 20`} fill="none" />)}</g>;
 const FactoryOutline: React.FC = () => <g><rect x={-360} y={-200} width={720} height={330} /><path d="M-390 -195 L0 -360 L390 -195Z" /><rect x={-300} y={-150} width={600} height={90} /><rect x={-60} y={10} width={120} height={120} />
   <text y={-90} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={56} fill="#e8f2ff" stroke="none" letterSpacing={4}>SCHUHFABRIK</text></g>;
 // VHS rewind overlay
-const Rewind: React.FC<{t: number}> = ({t}) => <g>
+export const Rewind: React.FC<{t: number}> = ({t}) => <g>
   {Array.from({length: 9}, (_, i) => <rect key={i} x={0} y={(i * 140 + t * 2600) % 1180 - 60} width={1920} height={10 + (i % 3) * 8} fill="#fff" opacity={0.14} />)}
   <text x={1840} y={110} textAnchor="end" fontFamily="Oswald" fontWeight={700} fontSize={56} fill="#fff" opacity={Math.floor(t * 4) % 2 ? 1 : 0.5}>◀◀ ZURÜCK</text>
 </g>;
 
 // ---------- sets ----------
-const NightNursery: React.FC<{rudi?: number; shadow?: number}> = ({rudi = 0, shadow = 0}) => (
+export const NightNursery: React.FC<{rudi?: number; shadow?: number}> = ({rudi = 0, shadow = 0}) => (
   <Svg><Parlour />
     <rect width={1920} height={1080} fill="#101a44" opacity={0.62} />
     <defs><radialGradient id="lampg"><stop offset={0} stopColor="#ffd98a" stopOpacity={0.55} /><stop offset={1} stopColor="#ffd98a" stopOpacity={0} /></radialGradient></defs><circle cx={1330} cy={700} r={560} fill="url(#lampg)" />
@@ -65,7 +65,7 @@ const NightNursery: React.FC<{rudi?: number; shadow?: number}> = ({rudi = 0, sha
   </Svg>
 );
 // POV: your hands sewing a shoe on the workbench
-const PovSew: React.FC<{t: number}> = ({t}) => {
+export const PovSew: React.FC<{t: number}> = ({t}) => {
   const n = Math.sin(t * 7) ;
   const hand = (sleeve: string) => <g stroke={INK} strokeWidth={5}>
     <path d="M0 0 L-40 -260 Q-30 -300 10 -300 L60 -300 Q90 -290 80 -250 L60 0Z" fill={sleeve} />
@@ -159,15 +159,15 @@ const M: React.FC<P> = ({d}) => { const a = usePop(0.0, 9), b = usePop(0.35, 9),
     {c > 0.01 && <text x={960} y={720} textAnchor="middle" fontFamily="Oswald" fontWeight={500} fontSize={64} fill="#b8ab8e" letterSpacing={6} transform={`translate(960 700) scale(${c}) translate(-960 -700)`}>GEBOREN WÄRST?</text>}
     <rect width={1920} height={1080} fill="#000" opacity={o} /></Svg></AbsoluteFill>; };
 
-const SHOTS: [string, number, React.FC<P>][] = [
+export const SHOTS_G3: [string, number, React.FC<P>][] = [
   ['Adi', 0, A1], ['Nähen', 1.95, A2], ['Waschküche', 3.45, A3], ['Spikes', 5.45, B1], ['Berlin', 6.85, B2], ['Stadt', 8.2, C], ['Fluss', 10.75, D], ['Augen', 13.4, E],
   ['Zurück', 15.27, F], ['Baby', 16.95, G], ['Keine Schuhe', 18.05, H], ['Keine Fabrik', 19.2, I], ['Schatten', 20.3, J], ['Großer Bruder', 21.78, K], ['Rudolf', 23.47, L], ['Titel', 25.0, M],
 ];
 export const TOTAL_G3 = 28.0;
 export const Gancho3: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
-    {SHOTS.map(([name, from, C], i) => {
-      const to = i + 1 < SHOTS.length ? SHOTS[i + 1][1] : TOTAL_G3;
+    {SHOTS_G3.map(([name, from, C], i) => {
+      const to = i + 1 < SHOTS_G3.length ? SHOTS_G3[i + 1][1] : TOTAL_G3;
       return (
         <Sequence key={name} name={name} from={Math.round(from * FPS)} durationInFrames={Math.round(to * FPS) - Math.round(from * FPS)}>
           <C d={to - from} />

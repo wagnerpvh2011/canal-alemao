@@ -46,7 +46,8 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Parte 3 (Kapitel III "Der Riss", 96,3 s): pronta no estilo antigo.
 - **Mudança de estilo (aprovada):** ritmo e linguagem visual da referência (Born in Lore): frases curtas, cortes de ~1,5 s no gancho e ~3 s depois, close/POV/silhueta, etiquetas com seta, título de cidade, contorno tracejado, rebobinar VHS e trilha com batida. Modelo: `remotion/src/Gancho3.tsx` (composição DasslerGanchoTeste2) e `videos/dassler/estilo_referencia.md`. As Partes 1–3 serão refeitas nesse estilo a partir de `roteiro_v2.md`.
 - Narração rápida: `tts.py … --speed 0.98 --gap 0.22`; música mais alta: `MUSVOL=0.34 scripts/mix.sh …`.
-- Próximo: aprovação do roteiro_v2.md; depois refazer todas as partes no estilo novo, montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
+- roteiro_v2.md aprovado. **Parte 1 v2** (gancho + Kapitel I, 103,2 s): `remotion/src/Teil1v2.tsx` (composição DasslerV2Teil1), áudio em `videos/dassler/v2/p1/full` (gancho + kap1 juntos), mix `MUSVOL=0.3`; enviada, **aguardando aprovação**.
+- Próximo: Partes 2–6 v2 no estilo novo, montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Regras fixas
