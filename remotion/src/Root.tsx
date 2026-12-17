@@ -2,11 +2,13 @@ import {Composition} from 'remotion';
 import {BornAs, TOTAL} from './Video';
 import {Teil1, TOTAL1} from './Teil1';
 import {Teil2, TOTAL2} from './Teil2';
+import {Teil3, TOTAL3} from './Teil3';
 
 export const RemotionRoot: React.FC = () => (
   <>
   <Composition id="DasslerTeil1" component={Teil1} durationInFrames={Math.round(TOTAL1 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="DasslerTeil2" component={Teil2} durationInFrames={Math.round(TOTAL2 * 30)} fps={30} width={1920} height={1080} />
+  <Composition id="DasslerTeil3" component={Teil3} durationInFrames={Math.round(TOTAL3 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="BornAsBeethoven" component={BornAs} durationInFrames={Math.round(TOTAL * 30)} fps={30} width={1920} height={1080} />
   </>
 );

@@ -160,34 +160,35 @@ export const Kid: React.FC<{age: 'baby' | 'kid'; face?: Face; outfit?: string; n
 };
 
 // an adult figure, origin at feet centre. who: mother | father | ludwig | singer
-export type Who = 'mother' | 'father' | 'adi' | 'rudolf' | 'christoph' | 'kaethe' | 'owens' | 'runner';
-export type Outfit = 'shirt' | 'apron' | 'baker' | 'soldier' | 'suit' | 'athlete';
-const MAN_TOP: Record<Outfit, string> = {shirt: '#7d8fa3', apron: '#7d8fa3', baker: '#f3efe6', soldier: '#6d7560', suit: '#34394f', athlete: '#f4f4f4'};
+export type Who = 'mother' | 'father' | 'adi' | 'rudolf' | 'christoph' | 'kaethe' | 'friedl' | 'owens' | 'runner' | 'gi';
+export type Outfit = 'shirt' | 'apron' | 'baker' | 'soldier' | 'suit' | 'athlete' | 'gi';
+const MAN_TOP: Record<Outfit, string> = {shirt: '#7d8fa3', apron: '#7d8fa3', baker: '#f3efe6', soldier: '#6d7560', suit: '#34394f', athlete: '#f4f4f4', gi: '#7d7a50'};
 export const Adult: React.FC<{who: Who; face?: Face; pose?: 'stand' | 'bottle' | 'sing' | 'point'; bust?: boolean; outfit?: Outfit}> = ({who, face = {}, pose = 'stand', outfit}) => {
   const hy = -470, hr = 82;
-  const mom = who === 'mother' || who === 'kaethe';
-  const man = who === 'adi' || who === 'rudolf' || who === 'christoph' || who === 'owens' || who === 'runner';
-  const of: Outfit = outfit ?? (who === 'rudolf' ? 'suit' : who === 'owens' || who === 'runner' ? 'athlete' : 'shirt');
+  const mom = who === 'mother' || who === 'kaethe' || who === 'friedl';
+  const man = who === 'adi' || who === 'rudolf' || who === 'christoph' || who === 'owens' || who === 'runner' || who === 'gi';
+  const of: Outfit = outfit ?? (who === 'gi' ? 'gi' : who === 'rudolf' ? 'suit' : who === 'owens' || who === 'runner' ? 'athlete' : 'shirt');
   const sk = who === 'owens' ? '#8a5a3c' : SKIN;
-  const coat = who === 'kaethe' ? '#7a3a4a' : mom ? '#4f6b55' : of === 'athlete' ? sk : man ? (who === 'christoph' && of === 'shirt' ? '#e8e2d2' : MAN_TOP[of]) : '#2d3b63';
+  const coat = who === 'kaethe' ? '#7a3a4a' : who === 'friedl' ? '#3d5878' : mom ? '#4f6b55' : of === 'athlete' ? sk : man ? (who === 'christoph' && of === 'shirt' ? '#e8e2d2' : MAN_TOP[of]) : '#2d3b63';
   const trim = mom ? '#3e5544' : '#c9a24a';
-  const {b, blink} = useLife({mother: 3, father: 4, adi: 5, rudolf: 6, christoph: 7, kaethe: 8, owens: 9, runner: 10}[who]);
+  const {b, blink} = useLife({mother: 3, father: 4, adi: 5, rudolf: 6, christoph: 7, kaethe: 8, owens: 9, runner: 10, friedl: 11, gi: 12}[who]);
   return (
     <Life b={b} shadow={120}><g strokeLinejoin="round">
       <g stroke={INK} strokeWidth={SW}>
         {man ? (
           <>
-            <rect x={-48} y={-160} width={40} height={160} rx={8} fill={of === 'athlete' ? sk : of === 'soldier' ? '#5d6450' : of === 'baker' ? '#d9d2c2' : '#3b3a45'} />
-            <rect x={8} y={-160} width={40} height={160} rx={8} fill={of === 'athlete' ? sk : of === 'soldier' ? '#5d6450' : of === 'baker' ? '#d9d2c2' : '#3b3a45'} />
+            <rect x={-48} y={-160} width={40} height={160} rx={8} fill={of === 'athlete' ? sk : of === 'soldier' ? '#5d6450' : of === 'gi' ? '#6b6844' : of === 'baker' ? '#d9d2c2' : '#3b3a45'} />
+            <rect x={8} y={-160} width={40} height={160} rx={8} fill={of === 'athlete' ? sk : of === 'soldier' ? '#5d6450' : of === 'gi' ? '#6b6844' : of === 'baker' ? '#d9d2c2' : '#3b3a45'} />
             {of === 'athlete' && <path d="M-56 -170 L56 -170 L56 -90 L6 -90 L0 -110 L-6 -90 L-56 -90Z" fill={who === 'owens' ? '#2a3a6a' : '#1f1f24'} />}
             <ellipse cx={-30} cy={-6} rx={30} ry={13} fill="#1d1a1d" /><ellipse cx={30} cy={-6} rx={30} ry={13} fill="#1d1a1d" />
             <path d="M-88 -150 Q-100 -300 -70 -372 L70 -372 Q100 -300 88 -150Z" fill={coat} />
             {of === 'athlete' && <><path d="M-64 -150 Q-74 -300 -50 -372 L-26 -372 Q0 -330 26 -372 L50 -372 Q74 -300 64 -150Z" fill="#f6f6f2" /><text x={0} y={-250} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={44} fill={who === 'owens' ? '#2a3a6a' : '#a3262c'} stroke="none">{who === 'owens' ? 'USA' : '7'}</text></>}
             {of === 'suit' && <><path d="M-34 -372 L0 -300 L34 -372Z" fill="#f4f0e6" /><path d="M-8 -350 L8 -350 L12 -280 L0 -262 L-12 -280Z" fill="#a8323a" strokeWidth={3} /><path d="M-34 -372 L0 -290 L-60 -200" fill="none" strokeWidth={4} /><path d="M34 -372 L0 -290 L60 -200" fill="none" strokeWidth={4} /></>}
+            {of === 'gi' && <><rect x={-88} y={-200} width={176} height={16} fill="#b9a979" /><rect x={-66} y={-340} width={40} height={36} fill="#6b6844" /><rect x={26} y={-340} width={40} height={36} fill="#6b6844" /></>}
             {of === 'soldier' && <><rect x={-88} y={-200} width={176} height={18} fill="#3b2f25" />{[0, 1, 2, 3].map((i) => <circle key={i} cx={0} cy={-350 + i * 40} r={5} fill="#b9ab7a" />)}<path d="M-30 -372 L0 -350 L30 -372" fill="none" strokeWidth={4} /></>}
             {who === 'christoph' && of === 'shirt' && <path d="M-70 -360 L-30 -360 L-10 -170 L-84 -170 Q-96 -280 -70 -360Z M70 -360 L30 -360 L10 -170 L84 -170 Q96 -280 70 -360Z" fill="#5a4a3a" />}
             {(of === 'apron' || of === 'baker') && <path d="M-56 -320 L56 -320 L70 -80 L-70 -80Z" fill={of === 'baker' ? '#ffffff' : '#8a5a3a'} />}
-            {of !== 'suit' && of !== 'soldier' && of !== 'athlete' && <path d="M-26 -372 L0 -346 L26 -372" fill="none" strokeWidth={4} />}
+            {of !== 'suit' && of !== 'soldier' && of !== 'athlete' && of !== 'gi' && <path d="M-26 -372 L0 -346 L26 -372" fill="none" strokeWidth={4} />}
           </>
         ) : mom ? (
           <>
@@ -254,7 +255,9 @@ export const Adult: React.FC<{who: Who; face?: Face; pose?: 'stand' | 'bottle' |
       {/* hair / wig / cap */}
       {man ? (
         <g stroke={INK} strokeWidth={SW}>
-          {of === 'soldier' ? (
+          {of === 'gi' ? (
+            <><path d={`M${-hr * 1.12} ${hy - 6} Q${-hr * 1.15} ${hy - hr * 1.35} 0 ${hy - hr * 1.32} Q${hr * 1.15} ${hy - hr * 1.35} ${hr * 1.12} ${hy - 6} Z`} fill="#5f6440" /><path d={`M${-hr * 1.25} ${hy - 2} L${hr * 1.25} ${hy - 2}`} strokeWidth={9} strokeLinecap="round" /></>
+          ) : of === 'soldier' ? (
             <path d={`M${-hr * 1.15} ${hy - 4} Q${-hr * 1.05} ${hy - hr * 1.25} 0 ${hy - hr * 1.2} Q${hr * 1.05} ${hy - hr * 1.25} ${hr * 1.15} ${hy - 4} L${hr * 1.3} ${hy + 10} L${hr * 0.8} ${hy - 22} L${-hr * 0.8} ${hy - 22} L${-hr * 1.3} ${hy + 10}Z`} fill="#5d6450" />
           ) : (
             <path d={`M${-hr * 0.92} ${hy + 4} Q${-hr * 0.98} ${hy - hr * 1.1} 0 ${hy - hr * 1.06} Q${hr * 0.98} ${hy - hr * 1.1} ${hr * 0.92} ${hy + 4} Q${hr * 0.8} ${hy - 40} ${hr * 0.15} ${hy - 56} Q${-hr * 0.2} ${hy - 44} ${-hr * 0.35} ${hy - 60} Q${-hr * 0.7} ${hy - 50} ${-hr * 0.92} ${hy + 4}Z`}
@@ -265,8 +268,8 @@ export const Adult: React.FC<{who: Who; face?: Face; pose?: 'stand' | 'bottle' |
         </g>
       ) : mom ? (
         <g stroke={INK} strokeWidth={SW}>
-          <path d={`M${-hr * 0.95} ${hy + 20} Q${-hr} ${hy - hr * 0.9} 0 ${hy - hr * 0.95} Q${hr} ${hy - hr * 0.9} ${hr * 0.95} ${hy + 20} Q${hr * 0.6} ${hy - 40} 0 ${hy - 50} Q${-hr * 0.6} ${hy - 40} ${-hr * 0.95} ${hy + 20}Z`} fill={who === 'kaethe' ? '#a8743a' : '#5a3b2c'} />
-          {who === 'kaethe' ? <circle cx={0} cy={hy - hr * 1.05} r={30} fill="#a8743a" /> : <path d={`M${-hr * 1.1} ${hy - 20} Q0 ${hy - hr * 1.6} ${hr * 1.1} ${hy - 20} Q${hr * 0.8} ${hy - hr * 0.9} 0 ${hy - hr * 0.98} Q${-hr * 0.8} ${hy - hr * 0.9} ${-hr * 1.1} ${hy - 20}Z`} fill="#f6f2e8" />}
+          <path d={`M${-hr * 0.95} ${hy + 20} Q${-hr} ${hy - hr * 0.9} 0 ${hy - hr * 0.95} Q${hr} ${hy - hr * 0.9} ${hr * 0.95} ${hy + 20} Q${hr * 0.6} ${hy - 40} 0 ${hy - 50} Q${-hr * 0.6} ${hy - 40} ${-hr * 0.95} ${hy + 20}Z`} fill={who === 'kaethe' ? '#a8743a' : who === 'friedl' ? '#2e2420' : '#5a3b2c'} />
+          {who === 'friedl' ? <><circle cx={-hr * 0.98} cy={hy + 6} r={26} fill="#2e2420" /><circle cx={hr * 0.98} cy={hy + 6} r={26} fill="#2e2420" /></> : who === 'kaethe' ? <circle cx={0} cy={hy - hr * 1.05} r={30} fill="#a8743a" /> : <path d={`M${-hr * 1.1} ${hy - 20} Q0 ${hy - hr * 1.6} ${hr * 1.1} ${hy - 20} Q${hr * 0.8} ${hy - hr * 0.9} 0 ${hy - hr * 0.98} Q${-hr * 0.8} ${hy - hr * 0.9} ${-hr * 1.1} ${hy - 20}Z`} fill="#f6f2e8" />}
         </g>
       ) : (
         <g stroke={INK} strokeWidth={SW}>

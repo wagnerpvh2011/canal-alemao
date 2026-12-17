@@ -16,8 +16,8 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 
 ## Estrutura
 - `remotion/src/` — Video.tsx (Cam, useT, usePop, useIn, Polaroid, Watermark…), art.tsx (personagens: Adult who=
-  mother|father|adi|rudolf|christoph|kaethe|owens|runner, outfit=shirt|apron|baker|soldier|suit|athlete; Kid; Tag, Stamp, Bubble, Place),
-  sets.tsx / sets2.tsx / sets3.tsx (cenários), Teil1.tsx e Teil2.tsx (partes do Dassler), Root.tsx (composições).
+  mother|father|adi|rudolf|christoph|kaethe|friedl|owens|runner|gi, outfit=shirt|apron|baker|soldier|suit|athlete|gi; Kid; Tag, Stamp, Bubble, Place),
+  sets.tsx / sets2.tsx / sets3.tsx / sets4.tsx (cenários), Teil1–3.tsx (partes do Dassler), Root.tsx (composições).
 - `videos/dassler/` — briefing.md, pesquisa.md (com fontes; lendas marcadas ⚠️), roteiro.md (alemão + PT),
   pN/tts (lines.txt, lines_pt.txt, timing.json), pN/shots.json, pN/music (lib.py + score), pN/revisao/revisao.md.
 - `scripts/` — setup.sh, tts.py (narração), mix.sh (mix + mux).
@@ -43,8 +43,8 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Roteiro atual ~8 min (~1.086 palavras). **Pendente:** o usuário ainda não respondeu se estende para ~11 min.
 - Parte 1 (gancho + Kapitel I "Die Waschküche", 95,8 s): pronta e aprovada.
 - Parte 2 (Kapitel II "Gebrüder Dassler", 88,3 s): pronta e aprovada.
-- Parte 3 (Kapitel III "Der Riss"): narração gerada (96,3 s, p3/tts), aguardando aprovação do texto/voz antes da animação.
-- Próximo: Partes 3–6 (Kapitel III–VI do roteiro.md), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
+- Parte 3 (Kapitel III "Der Riss", 96,3 s): pronta e revisada (score3.py, mix −14 LUFS); **aguardando aprovação do usuário**.
+- Próximo: Partes 4–6 (Kapitel III–VI do roteiro.md), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Regras fixas
