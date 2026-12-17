@@ -52,7 +52,7 @@ write('music.wav', reverb(mus, 1.8, 0.3, 1))
 
 def whoosh(t, p=0.0):
     d = 0.32; tt = np.arange(int(SR * d)) / SR; env = np.sin(np.pi * tt / d) ** 2
-    place(sfx, t - 0.12, bandpass(noise(d), 500, 5000) * env * 0.35, p)
+    place(sfx, t - 0.12, bandpass(noise(d), 400, 3500) * env * 0.12, p)
 def knock(t):
     d = 0.12; tt = np.arange(int(SR * d)) / SR
     place(sfx, t, np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 45) * 0.5 + bandpass(noise(d), 800, 4000) * np.exp(-tt * 70) * 0.2, 0.25)
@@ -63,7 +63,7 @@ def whirr(t0, t1):
     n = int(SR * (t1 - t0)); tt = np.arange(n) / SR; f = 80 + 140 * tt / (t1 - t0)
     place(sfx, t0, np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.08 * np.minimum(1, tt / 0.4) + bandpass(noise(t1 - t0), 200, 900) * 0.06)
 cuts = [4.08, 7.13, 10.12, 13.65, 15.07, 18.39, 20.72, 22.53, 24.0, 26.12, 27.88, 30.22, 31.56, 33.91, 35.16, 38.32, 40.75, 42.24, 43.27, 45.97, 47.52, 49.0, 50.36, 53.59, 55.42, 57.69, 60.9, 65.14, 67.52, 69.92, 72.27]
-for i, c in enumerate(cuts): whoosh(c, (-0.4, 0.4)[i % 2])
+for c in [4.08, 42.24, 55.42]: whoosh(c, 0)   # only a few, soft (reference has almost none)
 for t in [7.4, 11.0, 13.8, 15.4, 15.9, 16.7, 18.7, 22.7, 22.9, 23.2, 24.2, 24.6, 26.2, 26.9, 31.9, 34.1, 38.4, 39.0, 41.0, 44.2, 49.2, 53.9, 55.8, 59.8, 62.5, 65.8]: pop(t)
 boom(sfx, 42.24, 0.6)
 for t, g in [(44.0, 0.35), (45.2, 0.3), (46.4, 0.4), (47.0, 0.25)]: boom(sfx, t, g)

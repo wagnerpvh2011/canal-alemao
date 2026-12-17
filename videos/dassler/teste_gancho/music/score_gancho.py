@@ -26,7 +26,7 @@ def riser(t0, t1, g=0.3):
 def whoosh(t, p=0.0):
     d = 0.32; tt = np.arange(int(SR * d)) / SR
     env = np.sin(np.pi * tt / d) ** 2
-    place(sfx, t - 0.12, bandpass(noise(d), 500, 5000) * env * 0.45, p)
+    place(sfx, t - 0.12, bandpass(noise(d), 400, 3500) * env * 0.12, p)
 def scratch(t):
     d = 0.45; tt = np.arange(int(SR * d)) / SR
     f = 300 + 900 * np.abs(np.sin(2 * np.pi * 3.3 * tt))
@@ -63,7 +63,8 @@ boom(mus, 25.0, 1.1); chord(25.0, ['D1', 'A1', 'D2', 'F3', 'A3', 'D4'], 3.0, 0.3
 write('music.wav', reverb(mus, 1.6, 0.25, 1))
 
 # --- sfx ---
-for c, p in [(1.95, 0.5), (3.45, -0.5), (5.45, 0.5), (6.55, 0), (8.2, -0.5), (10.75, 0), (16.95, -0.5), (18.05, 0.5), (19.2, -0.5), (20.3, 0), (21.78, 0.3)]: whoosh(c, p)
+# like the reference: no whoosh on every cut, only a soft one on a few big moves
+for c, p in [(1.95, 0.4), (5.45, -0.4), (16.95, 0)]: whoosh(c, p)
 riser(11.4, 13.4, 0.35)
 boom(sfx, 13.42, 0.5)
 scratch(15.25)
