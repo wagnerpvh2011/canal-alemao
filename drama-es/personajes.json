@@ -1,0 +1,23 @@
+{
+ "diego": {
+  "piel": "morena",
+  "pelo": "#120c0a",
+  "peinado": "rizado",
+  "ropa": "#e0a930",
+  "pantalon": "#2d3a4a",
+  "ojos": "#4a2e1c",
+  "bigote": true
+ },
+ "carmen": {
+  "piel": "media",
+  "pelo": "#1a110d",
+  "peinado": "largo",
+  "ropa": "#8e2f6b",
+  "manga": "larga",
+  "falda": true,
+  "ojos": "#4a2e1c",
+  "pestanas": true,
+  "detalle": "#e8c66a",
+  "voz": "ef_dora"
+ }
+}
