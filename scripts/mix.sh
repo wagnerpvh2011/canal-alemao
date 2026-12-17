@@ -14,7 +14,7 @@ if sr != SR:
 vs = np.zeros((int(SR * (TOTAL + 3)), 2)); n = min(len(v), len(vs)); vs[:n, 0] = v[:n]; vs[:n, 1] = v[:n]
 write('voice_room.wav', reverb(vs, 0.5, 0.08, 3))
 PY
-ffmpeg -v error -y -i voice_room.wav -i music.wav -i sfx.wav -filter_complex "[0:a]highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,volume=2,asplit=2[v][vk];[1:a]volume=0.22[m];[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[md];[2:a]volume=0.5[s];[v][md][s]amix=inputs=3:normalize=0:duration=first,atrim=0:$TOTAL,loudnorm=I=-14:TP=-1.5:LRA=7" -ar 48000 -ac 2 mix.wav
+ffmpeg -v error -y -i voice_room.wav -i music.wav -i sfx.wav -filter_complex "[0:a]highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,volume=2,asplit=2[v][vk];[1:a]volume=${MUSVOL:-0.22}[m];[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[md];[2:a]volume=0.5[s];[v][md][s]amix=inputs=3:normalize=0:duration=first,atrim=0:$TOTAL,loudnorm=I=-14:TP=-1.5:LRA=7" -ar 48000 -ac 2 mix.wav
 cd - >/dev/null
 ffmpeg -v error -y -i "$VIDEO" -i "$P/music/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$OUT"
 echo "ok: $OUT"
