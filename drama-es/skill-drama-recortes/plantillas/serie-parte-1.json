@@ -1,0 +1,251 @@
+{
+  "_autor": "Daniel · @danielg_49",
+  "titulo": "My husband sold my dad's guitar (Part 1)",
+  "formato": "16:9",
+  "voz": {
+    "motor": "kokoro",
+    "voz": "am_michael",
+    "velocidad": 1
+  },
+  "personajes": {
+    "grace": {
+      "piel": "clara",
+      "pelo": "#e3c069",
+      "peinado": "largo",
+      "ropa": "#d98aa3",
+      "falda": false,
+      "pantalon": "#3b4a6b",
+      "ojos": "#3b7ea1",
+      "pestanas": true
+    },
+    "derek": {
+      "piel": "media",
+      "pelo": "#2a211d",
+      "peinado": "corto",
+      "ropa": "#2f3f66",
+      "manga": "larga",
+      "pantalon": "#262a38",
+      "ojos": "#4a3424",
+      "barba": true
+    },
+    "lily": {
+      "piel": "clara",
+      "pelo": "#e8c86e",
+      "peinado": "mono",
+      "ropa": "#f2a33a",
+      "falda": true,
+      "ojos": "#3b7ea1",
+      "pestanas": true,
+      "altura": 0.62
+    },
+    "papa": {
+      "piel": "clara",
+      "pelo": "#9a9a9a",
+      "peinado": "corto",
+      "ropa": "#7b5a3c",
+      "manga": "larga",
+      "pantalon": "#3d3a35",
+      "gafas": true,
+      "bigote": true
+    }
+  },
+  "escenas": [
+    {
+      "escenario": "salon",
+      "hora": "noche",
+      "narra": "grace",
+      "personajes": [
+        {
+          "id": "grace",
+          "pos": "izq",
+          "entra": "izq",
+          "expresion": "triste"
+        },
+        {
+          "id": "derek",
+          "pos": "der",
+          "expresion": "serio",
+          "pose": "cruzados"
+        }
+      ],
+      "lineas": [
+        {
+          "quien": "narrador",
+          "texto": "The night my husband sold my dad's guitar, I stopped being afraid of him.",
+          "emocion": "triste",
+          "plano": "general"
+        },
+        {
+          "quien": "derek",
+          "texto": "It was just an old guitar, Grace. Get over it.",
+          "emocion": "enfadado",
+          "plano": "medio",
+          "reacciones": {
+            "grace": "llorando"
+          }
+        }
+      ]
+    },
+    {
+      "escenario": "salon",
+      "hora": "noche",
+      "narra": "grace",
+      "personajes": [
+        {
+          "id": "grace",
+          "pos": "izq",
+          "expresion": "llorando",
+          "pose": "manos_cara"
+        },
+        {
+          "id": "derek",
+          "pos": "der",
+          "expresion": "enfadado",
+          "pose": "senalar"
+        }
+      ],
+      "lineas": [
+        {
+          "quien": "grace",
+          "texto": "It was the last thing he left me.",
+          "emocion": "llorando",
+          "plano": "cara"
+        },
+        {
+          "quien": "derek",
+          "texto": "And I needed the money. End of story.",
+          "emocion": "enfadado",
+          "plano": "cara",
+          "reacciones": {
+            "grace": "miedo"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "capitulo",
+      "texto": "Chapter one",
+      "subtexto": "Six years earlier",
+      "duracion": 2.6
+    },
+    {
+      "escenario": "dormitorio",
+      "hora": "tarde",
+      "flashback": true,
+      "transicion": "fundido",
+      "narra": "grace",
+      "personajes": [
+        {
+          "id": "papa",
+          "pos": "der",
+          "expresion": "feliz",
+          "pose": "gesto"
+        },
+        {
+          "id": "grace",
+          "pos": "izq",
+          "expresion": "feliz"
+        }
+      ],
+      "lineas": [
+        {
+          "quien": "narrador",
+          "texto": "My dad played that guitar every Sunday. The day he got sick, he put it in my hands.",
+          "emocion": "triste",
+          "plano": "general"
+        },
+        {
+          "quien": "papa",
+          "texto": "Promise me you'll never stop singing, kiddo.",
+          "emocion": "feliz",
+          "plano": "medio",
+          "reacciones": {
+            "grace": "llorando"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "capitulo",
+      "texto": "Chapter two",
+      "subtexto": "The next morning",
+      "duracion": 2.6
+    },
+    {
+      "escenario": "cocina",
+      "hora": "dia",
+      "narra": "grace",
+      "personajes": [
+        {
+          "id": "lily",
+          "pos": "izq",
+          "entra": "izq",
+          "expresion": "preocupado"
+        },
+        {
+          "id": "grace",
+          "pos": "der",
+          "expresion": "triste"
+        }
+      ],
+      "lineas": [
+        {
+          "quien": "narrador",
+          "texto": "My daughter Lily found me crying over the pancakes.",
+          "emocion": "triste",
+          "plano": "general"
+        },
+        {
+          "quien": "lily",
+          "texto": "Mommy, I saw daddy's phone. Somebody wants to sell grandpa's guitar again.",
+          "emocion": "preocupado",
+          "plano": "medio",
+          "reacciones": {
+            "grace": "sorpresa"
+          }
+        },
+        {
+          "quien": "grace",
+          "texto": "Again? Show me, sweetie.",
+          "emocion": "sorpresa",
+          "plano": "cara"
+        }
+      ]
+    },
+    {
+      "escenario": "calle",
+      "hora": "noche",
+      "transicion": "negro_final",
+      "narra": "grace",
+      "personajes": [
+        {
+          "id": "grace",
+          "pos": "centro",
+          "entra": "der",
+          "expresion": "serio",
+          "pose": "cruzados"
+        }
+      ],
+      "lineas": [
+        {
+          "quien": "narrador",
+          "texto": "The ad was posted an hour ago. And the seller wasn't a stranger.",
+          "emocion": "serio",
+          "plano": "medio"
+        },
+        {
+          "quien": "narrador",
+          "texto": "It was someone I trusted even more than Derek.",
+          "emocion": "miedo",
+          "plano": "cara"
+        }
+      ]
+    },
+    {
+      "tipo": "capitulo",
+      "texto": "To be continued…",
+      "subtexto": "Part two is already on the channel",
+      "duracion": 3.2
+    }
+  ]
+}

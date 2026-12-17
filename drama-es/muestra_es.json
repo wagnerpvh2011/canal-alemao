@@ -1,0 +1,25 @@
+{
+  "titulo": "Mi suegra vendió mi casa sin decírmelo (muestra)",
+  "formato": "16:9",
+  "voz": { "motor": "kokoro", "voz": "em_alex", "velocidad": 1.0 },
+  "personajes": {
+    "diego": { "piel": "tostada", "pelo": "#2b1d16", "peinado": "corto", "ropa": "#3d7ea6", "manga": "corta", "pantalon": "#2f3442", "ojos": "#5a3b22", "barba": true },
+    "carmen": { "piel": "clara", "pelo": "#b9b2b8", "peinado": "mono", "ropa": "#9c3f5a", "manga": "larga", "falda": true, "gafas": true, "ojos": "#6b4a2a", "pestanas": true, "voz": "ef_dora" }
+  },
+  "escenas": [
+    {
+      "escenario": "salon", "hora": "tarde", "narra": "diego",
+      "personajes": [
+        { "id": "diego", "pos": "izq", "entra": "izq", "expresion": "triste" },
+        { "id": "carmen", "pos": "der", "expresion": "serio", "pose": "cadera" }
+      ],
+      "lineas": [
+        { "quien": "narrador", "texto": "Mi suegra vendió mi casa sin decírmelo.", "emocion": "triste", "plano": "general" },
+        { "quien": "carmen", "texto": "Era lo mejor para todos, Diego. Ya lo verás.", "emocion": "feliz", "plano": "medio" },
+        { "quien": "diego", "texto": "¿Que hiciste qué?", "emocion": "sorpresa", "plano": "cara" },
+        { "quien": "carmen", "texto": "Firma aquí y deja de hacer preguntas.", "emocion": "enfadado", "plano": "cara", "reacciones": { "diego": "miedo" } }
+      ]
+    },
+    { "tipo": "capitulo", "texto": "Continuará…", "subtexto": "La segunda parte ya está en el canal", "duracion": 3.2 }
+  ]
+}

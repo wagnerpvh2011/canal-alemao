@@ -1,0 +1,64 @@
+{
+  "_autor": "Daniel · @danielg_49",
+  "titulo": "The key that stopped working (example episode)",
+  "formato": "16:9",
+  "voz": { "motor": "kokoro", "voz": "am_michael", "velocidad": 1.0 },
+  "personajes": {
+    "marta":  { "piel": "clara", "pelo": "#2e2a3a", "peinado": "raya", "ropa": "#7a62b8", "ojos": "#5a3d2b", "pestanas": true, "falda": true },
+    "pablo":  { "piel": "tostada", "pelo": "#1f1a1a", "peinado": "corto", "ropa": "#3f6fa3", "manga": "larga", "pantalon": "#2f3347", "ojos": "#3a2a22", "bigote": true },
+    "rosa":   { "piel": "media", "pelo": "#c9c4cc", "peinado": "mono", "ropa": "#b5524a", "gafas": true, "manga": "larga", "pantalon": "#4a3c4f" },
+    "doctor": { "piel": "morena", "pelo": "#222", "peinado": "calvo", "ropa": "#e9eef2", "pantalon": "#4a6b80", "barba": true, "gafas": true, "complexion": 1.05 }
+  },
+  "escenas": [
+    {
+      "escenario": "calle", "hora": "noche", "narra": "marta",
+      "personajes": [ { "id": "marta", "pos": "izq", "entra": "izq", "expresion": "preocupado" } ],
+      "lineas": [
+        { "quien": "narrador", "texto": "That night, my key stopped opening the door to my own home.", "emocion": "miedo", "plano": "general" },
+        { "quien": "narrador", "texto": "And the lock was brand new.", "emocion": "miedo", "plano": "medio" }
+      ]
+    },
+    { "tipo": "capitulo", "texto": "Chapter one", "subtexto": "Three weeks earlier" },
+    {
+      "escenario": "cocina", "hora": "dia", "narra": "marta",
+      "personajes": [
+        { "id": "marta", "pos": "izq", "entra": "izq", "expresion": "feliz" },
+        { "id": "pablo", "pos": "der", "expresion": "neutra" }
+      ],
+      "lineas": [
+        { "quien": "marta", "texto": "My mom says she is coming this weekend to help us.", "emocion": "feliz" },
+        { "quien": "pablo", "texto": "Sure, sure. And does your mom have a key?", "emocion": "preocupado", "reacciones": { "marta": "neutra" } },
+        { "quien": "marta", "texto": "Of course she does. Why are you asking?", "emocion": "serio", "plano": "cara" }
+      ]
+    },
+    {
+      "escenario": "salon", "hora": "noche", "flashback": true,
+      "personajes": [ { "id": "rosa", "pos": "centro", "expresion": "serio", "pose": "cruzados" } ],
+      "lineas": [
+        { "quien": "narrador", "texto": "I still remember my mother's face when she signed those papers.", "emocion": "triste", "plano": "medio" },
+        { "quien": "rosa", "texto": "It is only a formality, sweetheart. Do not worry about it.", "emocion": "serio", "plano": "cara" }
+      ]
+    },
+    {
+      "escenario": "hospital", "hora": "noche", "transicion": "fundido",
+      "personajes": [
+        { "id": "marta", "pos": "izq", "expresion": "llorando", "pose": "manos_cara" },
+        { "id": "doctor", "pos": "der", "entra": "der", "expresion": "serio", "pose": "gesto" }
+      ],
+      "lineas": [
+        { "quien": "doctor", "texto": "Your mother is stable, but there is something you need to know.", "emocion": "serio" },
+        { "quien": "marta", "texto": "What is going on, doctor?", "emocion": "miedo", "plano": "cara" },
+        { "quien": "doctor", "texto": "Before she was admitted, she asked that nobody call you.", "emocion": "preocupado", "plano": "medio" }
+      ]
+    },
+    {
+      "escenario": "dormitorio", "hora": "noche", "narra": "marta",
+      "personajes": [ { "id": "marta", "pos": "centro", "expresion": "triste", "pose": "cadera" } ],
+      "lineas": [
+        { "quien": "narrador", "texto": "I opened the nightstand drawer and found a letter with my name on it.", "emocion": "sorpresa", "plano": "cara" },
+        { "quien": "narrador", "texto": "The handwriting was my husband's.", "emocion": "miedo", "plano": "cara", "pausa": 1.0 }
+      ]
+    },
+    { "tipo": "capitulo", "texto": "To be continued…", "subtexto": "Part two is already on the channel", "duracion": 4 }
+  ]
+}
