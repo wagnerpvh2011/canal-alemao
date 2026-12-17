@@ -10,11 +10,11 @@ V = {
   dict(piel="oscura", pelo="#0e0a08", peinado="calvo", ropa="#6c4fa0", pantalon="#26303f", ojos="#3a2416", barba=True, complexion=1.15),
  ],
  "carmen": [
-  dict(piel="clara", pelo="#b9b2b8", peinado="mono", ropa="#9c3f5a", manga="larga", falda=True, gafas=True, ojos="#6b4a2a", pestanas=True),
-  dict(piel="media", pelo="#2a1a14", peinado="corto", ropa="#2f6f73", manga="larga", falda=True, ojos="#4a2e1c", pestanas=True, detalle="#d4a640"),
-  dict(piel="tostada", pelo="#8c8c94", peinado="rizado", ropa="#7a3b8f", manga="larga", pantalon="#3a3346", ojos="#3a2a1a", pestanas=True, gafas=True),
-  dict(piel="clara", pelo="#c46a3a", peinado="largo", ropa="#1f3b63", manga="larga", falda=True, ojos="#3b7a45", pestanas=True, complexion=1.1),
-  dict(piel="morena", pelo="#d9d4cf", peinado="raya", ropa="#b04a2f", manga="larga", falda=True, ojos="#4a2e1c", pestanas=True, detalle="#e8c66a"),
+  dict(piel="tostada", pelo="#2a1a14", peinado="mono", ropa="#c0392b", manga="larga", falda=True, ojos="#3a2416", pestanas=True, detalle="#e2b33c", complexion=1.15),
+  dict(piel="morena", pelo="#5e534f", peinado="rizado", ropa="#1f7a6b", manga="larga", falda=True, ojos="#2e1c12", pestanas=True, gafas=True, complexion=1.1),
+  dict(piel="media", pelo="#1a110d", peinado="largo", ropa="#8e2f6b", manga="larga", falda=True, ojos="#4a2e1c", pestanas=True, detalle="#e8c66a"),
+  dict(piel="tostada", pelo="#6a5048", peinado="corto", ropa="#d9822b", manga="larga", pantalon="#3a2f3a", ojos="#3a2416", pestanas=True, gafas=True, complexion=1.2),
+  dict(piel="morena", pelo="#0f0a08", peinado="mono", ropa="#2c4f8c", manga="larga", falda=True, ojos="#2e1c12", pestanas=True, detalle="#c9433a", altura=0.95, complexion=1.1),
  ]}
 for nome, lst in V.items():
     W, H = 1900, 760
@@ -27,6 +27,6 @@ for nome, lst in V.items():
         Pn.dibujar(c, Pn.normalizar(f), x, 650, 1.0, st)
         c.set_source_rgb(0.1, 0.08, 0.1); c.select_font_face("Sans", 0, 1); c.set_font_size(54)
         c.move_to(x - 16, 735); c.show_text(str(i + 1))
-    c.set_font_size(40); c.move_to(W-260, 60); c.show_text(nome.upper())
+    pass
     s.write_to_png(f"/home/user/canal-alemao/drama-es/modelos/{nome}_modelos.png")
 json.dump(V, open("/home/user/canal-alemao/drama-es/modelos/modelos.json", "w"), indent=1)

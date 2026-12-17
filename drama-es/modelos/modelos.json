@@ -51,59 +51,64 @@
  ],
  "carmen": [
   {
-   "piel": "clara",
-   "pelo": "#b9b2b8",
-   "peinado": "mono",
-   "ropa": "#9c3f5a",
-   "manga": "larga",
-   "falda": true,
-   "gafas": true,
-   "ojos": "#6b4a2a",
-   "pestanas": true
-  },
-  {
-   "piel": "media",
-   "pelo": "#2a1a14",
-   "peinado": "corto",
-   "ropa": "#2f6f73",
-   "manga": "larga",
-   "falda": true,
-   "ojos": "#4a2e1c",
-   "pestanas": true,
-   "detalle": "#d4a640"
-  },
-  {
    "piel": "tostada",
-   "pelo": "#8c8c94",
-   "peinado": "rizado",
-   "ropa": "#7a3b8f",
-   "manga": "larga",
-   "pantalon": "#3a3346",
-   "ojos": "#3a2a1a",
-   "pestanas": true,
-   "gafas": true
-  },
-  {
-   "piel": "clara",
-   "pelo": "#c46a3a",
-   "peinado": "largo",
-   "ropa": "#1f3b63",
+   "pelo": "#2a1a14",
+   "peinado": "mono",
+   "ropa": "#c0392b",
    "manga": "larga",
    "falda": true,
-   "ojos": "#3b7a45",
+   "ojos": "#3a2416",
    "pestanas": true,
-   "complexion": 1.1
+   "detalle": "#e2b33c",
+   "complexion": 1.15
   },
   {
    "piel": "morena",
-   "pelo": "#d9d4cf",
-   "peinado": "raya",
-   "ropa": "#b04a2f",
+   "pelo": "#5e534f",
+   "peinado": "rizado",
+   "ropa": "#1f7a6b",
+   "manga": "larga",
+   "falda": true,
+   "ojos": "#2e1c12",
+   "pestanas": true,
+   "gafas": true,
+   "complexion": 1.1
+  },
+  {
+   "piel": "media",
+   "pelo": "#1a110d",
+   "peinado": "largo",
+   "ropa": "#8e2f6b",
    "manga": "larga",
    "falda": true,
    "ojos": "#4a2e1c",
    "pestanas": true,
    "detalle": "#e8c66a"
+  },
+  {
+   "piel": "tostada",
+   "pelo": "#6a5048",
+   "peinado": "corto",
+   "ropa": "#d9822b",
+   "manga": "larga",
+   "pantalon": "#3a2f3a",
+   "ojos": "#3a2416",
+   "pestanas": true,
+   "gafas": true,
+   "complexion": 1.2
+  },
+  {
+   "piel": "morena",
+   "pelo": "#0f0a08",
+   "peinado": "mono",
+   "ropa": "#2c4f8c",
+   "manga": "larga",
+   "falda": true,
+   "ojos": "#2e1c12",
+   "pestanas": true,
+   "detalle": "#c9433a",
+   "altura": 0.95,
+   "complexion": 1.1
   }
  ]
 }
