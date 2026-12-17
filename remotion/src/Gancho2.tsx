@@ -12,7 +12,7 @@ type P = {d: number};
 const ease = Easing.out(Easing.cubic);
 
 // camera with punch-in on the cut, slow push, jump-zooms, whip-in, shake and flash
-const Fx: React.FC<{d: number; at?: [number, number]; push?: number; base?: number; jumps?: [number, number][]; whip?: -1 | 0 | 1; shake?: [number, number, number][]; flash?: boolean; gray?: boolean; children: React.ReactNode}> =
+export const Fx: React.FC<{d: number; at?: [number, number]; push?: number; base?: number; jumps?: [number, number][]; whip?: -1 | 0 | 1; shake?: [number, number, number][]; flash?: boolean; gray?: boolean; children: React.ReactNode}> =
   ({d, at = [960, 540], push = 0.08, base = 1, jumps = [], whip = 0, shake = [], flash = false, gray = false, children}) => {
     const f = useCurrentFrame(); const t = f / FPS;
     const punch = 1 + 0.16 * (1 - interpolate(f, [0, 7], [0, 1], {extrapolateRight: 'clamp', easing: ease}));
@@ -31,12 +31,12 @@ const Fx: React.FC<{d: number; at?: [number, number]; push?: number; base?: numb
       </AbsoluteFill>
     );
   };
-const Big: React.FC<{text: string; y?: number; size?: number; color?: string; at?: number}> = ({text, y = 540, size = 150, color = '#fff', at = 0}) => {
+export const Big: React.FC<{text: string; y?: number; size?: number; color?: string; at?: number}> = ({text, y = 540, size = 150, color = '#fff', at = 0}) => {
   const p = usePop(at, 9);
   return p > 0.01 ? <text x={960} y={y} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={size} fill={color} stroke={INK} strokeWidth={14} paintOrder="stroke" letterSpacing={4}
     transform={`translate(960 ${y}) scale(${p}) translate(-960 ${-y})`}>{text}</text> : null;
 };
-const X: React.FC<{k: number; x?: number; y?: number; r?: number}> = ({k, x = 960, y = 540, r = 300}) => (
+export const X: React.FC<{k: number; x?: number; y?: number; r?: number}> = ({k, x = 960, y = 540, r = 300}) => (
   <g stroke="#d0262b" strokeWidth={34} strokeLinecap="round" fill="none">
     <path d={`M${x - r} ${y - r} L${x + r} ${y + r}`} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.min(1, k * 2)} />
     <path d={`M${x + r} ${y - r} L${x - r} ${y + r}`} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.max(0, k * 2 - 1)} />
