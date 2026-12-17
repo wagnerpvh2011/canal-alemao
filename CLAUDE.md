@@ -43,8 +43,10 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Roteiro atual ~8 min (~1.086 palavras). **Pendente:** o usuário ainda não respondeu se estende para ~11 min.
 - Parte 1 (gancho + Kapitel I "Die Waschküche", 95,8 s): pronta e aprovada.
 - Parte 2 (Kapitel II "Gebrüder Dassler", 88,3 s): pronta e aprovada.
-- Parte 3 (Kapitel III "Der Riss", 96,3 s): pronta e revisada (score3.py, mix −14 LUFS); **aguardando aprovação do usuário**.
-- Próximo: Partes 4–6 (Kapitel IV–VI + Final do roteiro.md), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
+- Parte 3 (Kapitel III "Der Riss", 96,3 s): pronta no estilo antigo.
+- **Mudança de estilo (aprovada):** ritmo e linguagem visual da referência (Born in Lore): frases curtas, cortes de ~1,5 s no gancho e ~3 s depois, close/POV/silhueta, etiquetas com seta, título de cidade, contorno tracejado, rebobinar VHS e trilha com batida. Modelo: `remotion/src/Gancho3.tsx` (composição DasslerGanchoTeste2) e `videos/dassler/estilo_referencia.md`. As Partes 1–3 serão refeitas nesse estilo a partir de `roteiro_v2.md`.
+- Narração rápida: `tts.py … --speed 0.98 --gap 0.22`; música mais alta: `MUSVOL=0.34 scripts/mix.sh …`.
+- Próximo: aprovação do roteiro_v2.md; depois refazer todas as partes no estilo novo, montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Regras fixas
