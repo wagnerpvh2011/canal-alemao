@@ -42,7 +42,8 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Música sintetizada grátis. Sem prazo. Gancho de abertura: opção 1 (já usado na Parte 1).
 - Roteiro atual ~8 min (~1.086 palavras). **Pendente:** o usuário ainda não respondeu se estende para ~11 min.
 - Parte 1 (gancho + Kapitel I "Die Waschküche", 95,8 s): pronta e aprovada.
-- Parte 2 (Kapitel II "Gebrüder Dassler", 88,3 s): pronta e revisada; **aguardando aprovação do usuário**.
+- Parte 2 (Kapitel II "Gebrüder Dassler", 88,3 s): pronta e aprovada.
+- Parte 3 (Kapitel III "Der Riss"): narração gerada (96,3 s, p3/tts), aguardando aprovação do texto/voz antes da animação.
 - Próximo: Partes 3–6 (Kapitel III–VI do roteiro.md), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
