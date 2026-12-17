@@ -44,7 +44,7 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Parte 1 (gancho + Kapitel I "Die Waschküche", 95,8 s): pronta e aprovada.
 - Parte 2 (Kapitel II "Gebrüder Dassler", 88,3 s): pronta e aprovada.
 - Parte 3 (Kapitel III "Der Riss", 96,3 s): pronta e revisada (score3.py, mix −14 LUFS); **aguardando aprovação do usuário**.
-- Próximo: Partes 4–6 (Kapitel III–VI do roteiro.md), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
+- Próximo: Partes 4–6 (Kapitel IV–VI + Final do roteiro.md), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Regras fixas
