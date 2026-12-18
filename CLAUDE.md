@@ -50,8 +50,9 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - roteiro_v2.md aprovado. **Parte 1 v2** (gancho + Kapitel I, 103,2 s): `remotion/src/Teil1v2.tsx` (composição DasslerV2Teil1), áudio em `videos/dassler/v2/p1/full` (gancho + kap1 juntos), mix `MUSVOL=0.3`; aprovada (com mapa, costura, pés, corredor e som corrigidos).
 - **Parte 2 v2** (Kapitel II, 74,9 s): `Teil2v2.tsx` (DasslerV2Teil2), áudio `videos/dassler/v2/p2`; mapas reais em `maps.tsx` (Natural Earth via world-atlas + d3-geo); peças melhores em `fx2.tsx` (Figure correndo/andando, RunFeet, Stitching, OldTownMap). Aprovada.
 - **Parte 3 v2** (Kapitel III + pausa no meio com pedido de comentário/inscrição, 93,2 s): `Teil3v2.tsx` (DasslerV2Teil3), áudio `videos/dassler/v2/p3`. Aprovada.
-- **Parte 4 v2** (Kapitel IV "Zwei Ufer", 51,1 s): `Teil4v2.tsx` (DasslerV2Teil4), áudio `videos/dassler/v2/p4`. Enviada, **aguardando aprovação**. Marcas: só as palavras "adidas"/"PUMA" em fonte comum, sem logos.
-- Próximo: Partes 5–6 v2 no estilo novo, montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
+- **Parte 4 v2** (Kapitel IV "Zwei Ufer", 51,1 s): `Teil4v2.tsx` (DasslerV2Teil4), áudio `videos/dassler/v2/p4`. Aprovada. Marcas: só as palavras "adidas"/"PUMA" em fonte comum, sem logos.
+- **Parte 5 v2** (Kapitel V "Die Stadt der zwei Schuhe", 71,7 s): `Teil5v2.tsx` (DasslerV2Teil5), áudio `videos/dassler/v2/p5`. Enviada, **aguardando aprovação**. Obs.: figurantes reaproveitam o rosto do Christoph (falta um personagem genérico novo).
+- Próximo: Parte 6 v2 (Kapitel VI + Final), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Regras fixas
