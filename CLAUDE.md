@@ -51,8 +51,9 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - **Parte 2 v2** (Kapitel II, 74,9 s): `Teil2v2.tsx` (DasslerV2Teil2), áudio `videos/dassler/v2/p2`; mapas reais em `maps.tsx` (Natural Earth via world-atlas + d3-geo); peças melhores em `fx2.tsx` (Figure correndo/andando, RunFeet, Stitching, OldTownMap). Aprovada.
 - **Parte 3 v2** (Kapitel III + pausa no meio com pedido de comentário/inscrição, 93,2 s): `Teil3v2.tsx` (DasslerV2Teil3), áudio `videos/dassler/v2/p3`. Aprovada.
 - **Parte 4 v2** (Kapitel IV "Zwei Ufer", 51,1 s): `Teil4v2.tsx` (DasslerV2Teil4), áudio `videos/dassler/v2/p4`. Aprovada. Marcas: só as palavras "adidas"/"PUMA" em fonte comum, sem logos.
-- **Parte 5 v2** (Kapitel V "Die Stadt der zwei Schuhe", 71,7 s): `Teil5v2.tsx` (DasslerV2Teil5), áudio `videos/dassler/v2/p5`. Enviada, **aguardando aprovação**. Obs.: figurantes reaproveitam o rosto do Christoph (falta um personagem genérico novo).
-- Próximo: Parte 6 v2 (Kapitel VI + Final), montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
+- **Parte 5 v2** (Kapitel V "Die Stadt der zwei Schuhe", 71,7 s): `Teil5v2.tsx` (DasslerV2Teil5), áudio `videos/dassler/v2/p5`. Aprovada. Obs.: figurantes reaproveitam o rosto do Christoph (falta um personagem genérico novo).
+- **Parte 6 v2** (Kapitel VI + Final com resumo e pergunta, 72,8 s): `Teil6v2.tsx` (DasslerV2Teil6), áudio `videos/dassler/v2/p6`. Frase final trocada para "Aber mit deinem eigenen Bruder hast du nie wieder Frieden geschlossen" (eco do gancho; a do rio não era literal). Enviada, **aguardando aprovação**.
+- Próximo: montagem final das 6 partes v2, montagem final (tirar "Fortsetzung folgt" entre partes), 3 Shorts.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Regras fixas

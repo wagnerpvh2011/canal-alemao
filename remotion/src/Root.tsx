@@ -10,6 +10,7 @@ import {Teil2v2, TOTAL2V2} from './Teil2v2';
 import {Teil3v2, TOTAL3V2} from './Teil3v2';
 import {Teil4v2, TOTAL4V2} from './Teil4v2';
 import {Teil5v2, TOTAL5V2} from './Teil5v2';
+import {Teil6v2, TOTAL6V2} from './Teil6v2';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -23,6 +24,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="DasslerV2Teil3" component={Teil3v2} durationInFrames={Math.round(TOTAL3V2 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="DasslerV2Teil4" component={Teil4v2} durationInFrames={Math.round(TOTAL4V2 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="DasslerV2Teil5" component={Teil5v2} durationInFrames={Math.round(TOTAL5V2 * 30)} fps={30} width={1920} height={1080} />
+  <Composition id="DasslerV2Teil6" component={Teil6v2} durationInFrames={Math.round(TOTAL6V2 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="BornAsBeethoven" component={BornAs} durationInFrames={Math.round(TOTAL * 30)} fps={30} width={1920} height={1080} />
   </>
 );
