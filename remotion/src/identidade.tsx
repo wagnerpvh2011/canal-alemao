@@ -6,17 +6,17 @@ import {INK} from './art';
 import {Figure} from './fx2';
 import {Rim, SilDefs} from './Gancho3';
 
-type Th = {key: string; title: string; name: string; handle: string; tag: string; bg: string; fg: string; sub: string; pal: [string, string][]; fonts: string};
+type Th = {key: string; title: string; name: string; pt: string; handle: string; tag: string; bg: string; fg: string; sub: string; pal: [string, string][]; fonts: string};
 export const THEMES: Th[] = [
-  {key: 'nacht', title: 'MODELO 1 · NOITE E CONTRALUZ', name: 'GEBOREN ALS …', handle: '@geborenals', tag: 'Was wäre, wenn du als … geboren wärst?', bg: '#0e1530', fg: '#fff', sub: '#9fb0d8',
+  {key: 'nacht', title: 'MODELO 1 · NOITE E CONTRALUZ', name: 'DU LEBST GESCHICHTE', pt: 'Você vive a História', handle: '@dulebstgeschichte', tag: 'Was wäre, wenn du als … geboren wärst?', bg: '#0e1530', fg: '#fff', sub: '#9fb0d8',
     pal: [['#0e1530', 'azul-noite'], ['#ff9a3c', 'contraluz'], ['#f4efe2', 'papel'], ['#1f1a1d', 'tinta'], ['#d8402e', 'alerta']], fonts: 'Oswald Bold + Lora itálico'},
-  {key: 'sonne', title: 'MODELO 2 · PÔR DO SOL CINEMA', name: 'DEIN ANDERES LEBEN', handle: '@deinanderesleben', tag: 'Ein Leben. Erzählt, als wäre es deins.', bg: '#1d1030', fg: '#fff', sub: '#f3b58a',
+  {key: 'sonne', title: 'MODELO 2 · PÔR DO SOL CINEMA', name: 'DEIN ANDERES ICH', pt: 'Seu outro eu', handle: '@deinanderesich', tag: 'Ein Leben. Erzählt, als wäre es deins.', bg: '#1d1030', fg: '#fff', sub: '#f3b58a',
     pal: [['#ff8a3d', 'laranja'], ['#e2456a', 'magenta'], ['#5b2a86', 'roxo'], ['#1d1030', 'noite'], ['#ffe2a8', 'sol']], fonts: 'Oswald Medium espaçado'},
-  {key: 'vhs', title: 'MODELO 3 · FITA VHS / REBOBINAR', name: 'DU, DAMALS', handle: '@dudamals', tag: '◀◀ Spul zurück. Du bist dran.', bg: '#0c2a2e', fg: '#fff', sub: '#7fd6cf',
+  {key: 'vhs', title: 'MODELO 3 · FITA VHS / REBOBINAR', name: 'SPUL ZURÜCK', pt: 'Rebobina!', handle: '@spulzurueck', tag: '◀◀ Spul zurück. Du bist dran.', bg: '#0c2a2e', fg: '#fff', sub: '#7fd6cf',
     pal: [['#0c2a2e', 'petróleo'], ['#ff7a2f', 'laranja VHS'], ['#3fd0c4', 'ciano'], ['#ff3b5c', 'vermelho'], ['#f6f1e4', 'branco']], fonts: 'Oswald Bold + efeito RGB'},
-  {key: 'akte', title: 'MODELO 4 · ARQUIVO / DOSSIÊ', name: 'Lebenslauf', handle: '@lebenslauf.du', tag: 'Akte: DU. Geboren in einer anderen Zeit.', bg: '#e9dcc0', fg: INK, sub: '#6b5536',
+  {key: 'akte', title: 'MODELO 4 · ARQUIVO / DOSSIÊ', name: 'Deine Akte', pt: 'Seu dossiê', handle: '@deineakte', tag: 'Akte: DU. Geboren in einer anderen Zeit.', bg: '#e9dcc0', fg: INK, sub: '#6b5536',
     pal: [['#e9dcc0', 'papel velho'], ['#c8262c', 'carimbo'], ['#2c3e5c', 'azul tinta'], ['#6b5536', 'sépia'], ['#1f1a1d', 'tinta']], fonts: 'Lora Bold itálico + Oswald'},
-  {key: 'umriss', title: 'MODELO 5 · CONTORNO TRACEJADO', name: 'WAS WÄRE WENN', handle: '@waswaerewenn', tag: '… du als jemand anderes geboren wärst?', bg: '#08122b', fg: '#e8f2ff', sub: '#9cc8ff',
+  {key: 'umriss', title: 'MODELO 5 · CONTORNO TRACEJADO', name: 'ZEITZEUGE DU', pt: 'Testemunha da época: você', handle: '@zeitzeugedu', tag: '… du als jemand anderes geboren wärst?', bg: '#08122b', fg: '#e8f2ff', sub: '#9cc8ff',
     pal: [['#08122b', 'azul-profundo'], ['#9cc8ff', 'brilho'], ['#e8f2ff', 'contorno'], ['#ffcf5a', 'dourado'], ['#ff5a4e', 'destaque']], fonts: 'Oswald Bold vazado'},
 ];
 
@@ -33,19 +33,19 @@ const RGB: React.FC<{children: (c: string) => React.ReactNode}> = ({children}) =
 export const Logo: React.FC<{v: number; s?: number}> = ({v, s = 1}) => {
   const t = THEMES[v];
   return <g transform={`scale(${s})`}>{[
-    <g key={0}><text textAnchor="middle" y={30} fontFamily="Oswald" fontWeight={700} fontSize={110} fill="#fff" stroke={INK} strokeWidth={16} paintOrder="stroke" letterSpacing={4}>GEBOREN ALS<tspan fill="#ff9a3c"> …</tspan></text>
+    <g key={0}><text textAnchor="middle" y={30} fontFamily="Oswald" fontWeight={700} fontSize={110} fill="#fff" stroke={INK} strokeWidth={16} paintOrder="stroke" letterSpacing={4}>DU LEBST <tspan fill="#ff9a3c">GESCHICHTE</tspan></text>
       <rect x={-300} y={58} width={600} height={6} fill="#ff9a3c" /><text textAnchor="middle" y={108} fontFamily="Lora" fontStyle="italic" fontSize={34} fill="#dfe6f7">{t.tag}</text></g>,
     <g key={1}><text textAnchor="middle" y={-5} fontFamily="Oswald" fontWeight={500} fontSize={80} fill="#fff" letterSpacing={22}>DEIN ANDERES</text>
-      <text textAnchor="middle" y={130} fontFamily="Oswald" fontWeight={700} fontSize={120} fill="url(#sunTxt)" stroke="#1d1030" strokeWidth={4} letterSpacing={30} style={{filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.45))'}}>LEBEN</text>
+      <text textAnchor="middle" y={130} fontFamily="Oswald" fontWeight={700} fontSize={120} fill="url(#sunTxt)" stroke="#1d1030" strokeWidth={4} letterSpacing={30} style={{filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.45))'}}>ICH</text>
       <defs>{G('sunTxt', '#fff1c8', '#ffb06a')}</defs></g>,
-    <g key={2}><RGB>{(c) => <text textAnchor="middle" y={40} fontFamily="Oswald" fontWeight={700} fontSize={130} fill={c} letterSpacing={6}>DU, DAMALS</text>}</RGB>
+    <g key={2}><RGB>{(c) => <text textAnchor="middle" y={40} fontFamily="Oswald" fontWeight={700} fontSize={130} fill={c} letterSpacing={6}>SPUL ZURÜCK</text>}</RGB>
       <g transform="translate(-330 -110)"><rect width={170} height={50} rx={6} fill="#ff7a2f" /><text x={85} y={37} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={34} fill="#0c2a2e">◀◀ REW</text></g>
-      <text textAnchor="middle" y={100} fontFamily="Oswald" fontWeight={500} fontSize={32} fill="#7fd6cf" letterSpacing={8}>SPUL ZURÜCK · DU BIST DRAN</text></g>,
-    <g key={3}><text textAnchor="middle" y={40} fontFamily="Lora" fontWeight={700} fontStyle="italic" fontSize={130} fill={INK}>Lebenslauf</text>
+      <text textAnchor="middle" y={100} fontFamily="Oswald" fontWeight={500} fontSize={32} fill="#7fd6cf" letterSpacing={8}>DEIN LEBEN IN EINER ANDEREN ZEIT</text></g>,
+    <g key={3}><text textAnchor="middle" y={40} fontFamily="Lora" fontWeight={700} fontStyle="italic" fontSize={130} fill={INK}>Deine Akte</text>
       <g transform="translate(420 -60) rotate(-12)" opacity={0.9}><rect x={-75} y={-42} width={150} height={84} rx={8} fill="none" stroke="#c8262c" strokeWidth={8} /><text y={22} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={60} fill="#c8262c">DU</text></g>
       <path d="M-330 75 H330" stroke={INK} strokeWidth={3} strokeDasharray="4 8" /><text textAnchor="middle" y={118} fontFamily="Oswald" fontWeight={500} fontSize={30} fill="#6b5536" letterSpacing={6}>AKTE Nr. 001 · GEBOREN IN EINER ANDEREN ZEIT</text></g>,
-    <g key={4} style={{filter: 'drop-shadow(0 0 10px #9cc8ff)'}}><text textAnchor="middle" y={40} fontFamily="Oswald" fontWeight={700} fontSize={140} fill="rgba(200,225,255,0.12)" stroke="#e8f2ff" strokeWidth={5} strokeDasharray="14 8" letterSpacing={8}>WAS WÄRE WENN</text>
-      <text textAnchor="middle" y={110} fontFamily="Lora" fontStyle="italic" fontSize={36} fill="#ffcf5a">{t.tag}</text></g>,
+    <g key={4} style={{filter: 'drop-shadow(0 0 10px #9cc8ff)'}}><text textAnchor="middle" y={40} fontFamily="Oswald" fontWeight={700} fontSize={140} fill="rgba(200,225,255,0.12)" stroke="#e8f2ff" strokeWidth={5} strokeDasharray="14 8" letterSpacing={8}>ZEITZEUGE DU</text>
+      <text textAnchor="middle" y={110} fontFamily="Lora" fontStyle="italic" fontSize={36} fill="#ffcf5a">Du warst dabei.</text></g>,
   ][v]}</g>;
 };
 
@@ -153,7 +153,7 @@ export const Board: React.FC<{v: number}> = ({v}) => {
   return <AbsoluteFill style={{background: t.bg}}>
     <svg width={1920} height={1080} viewBox="0 0 1920 1080"><SilDefs />
       <text x={60} y={66} fontFamily="Oswald" fontWeight={700} fontSize={34} letterSpacing={4} fill={t.fg}>{t.title}</text>
-      <text x={1860} y={66} textAnchor="end" fontFamily="Oswald" fontWeight={500} fontSize={26} fill={t.sub}>nome sugerido: {t.name} · {t.handle}</text>
+      <text x={1860} y={66} textAnchor="end" fontFamily="Oswald" fontWeight={500} fontSize={26} fill={t.sub}>nome: {t.name} (= “{t.pt}”) · {t.handle} · livre no YT</text>
       <Box x={60} y={92} w={1800} h={297} vb="0 0 2560 423" label="BANNER DO CANAL (área visível no computador)" c={t.sub}><Banner v={v} /></Box>
       <Box x={60} y={450} w={960} h={540} vb="0 0 1280 720" label="THUMBNAIL DO CANAL (trailer / molde, sem episódio)" c={t.sub}><Thumb v={v} /></Box>
       <Box x={1075} y={450} w={330} h={330} vb="-200 -200 400 400" label="AVATAR" c={t.sub} round><clipPath id={`avc${v}`}><circle r={200} /></clipPath><g clipPath={`url(#avc${v})`}><Avatar v={v} /></g></Box>

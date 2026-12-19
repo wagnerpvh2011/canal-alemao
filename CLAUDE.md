@@ -54,11 +54,12 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - **Parte 5 v2** (Kapitel V "Die Stadt der zwei Schuhe", 71,7 s): `Teil5v2.tsx` (DasslerV2Teil5), áudio `videos/dassler/v2/p5`. Aprovada. Obs.: figurantes reaproveitam o rosto do Christoph (falta um personagem genérico novo).
 - **Parte 6 v2** (Kapitel VI + Final com resumo e pergunta, 72,8 s): `Teil6v2.tsx` (DasslerV2Teil6), áudio `videos/dassler/v2/p6`. Frase final trocada para "Aber mit deinem eigenen Bruder hast du nie wieder Frieden geschlossen" (eco do gancho; a do rio não era literal). Aprovada.
 - **Vídeo completo v2** (7:25, −14 LUFS): montado com `python3 scripts/montar_curto.py` (corta cartões de capítulo para ~1,7 s e o rabo das partes para 0,8 s; título por cima da última cena do gancho). Revisão completa em `videos/dassler/revisao_completa.md`; correções aplicadas (carimbos com textura de tinta via `InkStamp` em art.tsx, FESTGENOMMEN/NIE BEWIESEN reposicionados, textos cortados, bordas pretas). Enviado, **aguardando aprovação**.
-- Identidade visual: 5 modelos em `remotion/src/identidade.tsx` (composições Identidade1..5), imagens em `videos/identidade/`. Aguardando o usuário escolher. vidIQ: o usuário assina; conector oficial existe no claude.ai (ainda não conectado).
+- Identidade visual: 5 modelos em `remotion/src/identidade.tsx` (composições Identidade1..5), imagens em `videos/identidade/`. Nomes livres (pesquisa em `videos/identidade/nomes_pesquisa.md`): Du lebst Geschichte, Dein anderes Ich, Spul zurück, Deine Akte, Zeitzeuge Du. Aguardando o usuário escolher. vidIQ: o usuário assina; conector oficial existe no claude.ai (ainda não conectado).
 - Próximo: 3 Shorts; antes de publicar decidir a voz (Piper é o ponto mais fraco), título, descrição e thumbnail.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Regras fixas
+- Todo texto em alemão mostrado ao usuário vem com tradução em português. Antes de sugerir nome de canal/@, pesquisar no YouTube se já existe (`curl youtube.com/@handle` + busca de canais) e mostrar o resultado.
 - Identidade visual do CANAL (logo, banner, avatar, molde de thumbnail, cartões) é independente de qualquer episódio: nunca usar personagens, nomes, datas ou tema de um vídeo específico (ex.: Dassler). Usar só símbolos do canal (silhueta "DU", vidas de várias épocas).
 - Sem símbolos nazistas; NSDAP só mencionado de leve. Sem anéis olímpicos (usar faixa "BERLIN 1936").
 - Lendas (frase do bunker, denúncia, mala do Owens, travas de Berna) contadas como "man sagt / man erzählt sich".
