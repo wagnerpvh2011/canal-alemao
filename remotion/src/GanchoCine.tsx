@@ -83,12 +83,12 @@ const S12: React.FC<P> = () => <Future factory />;
 const S13: React.FC<P> = ({d}) => { const sh = useIn(0.9, d); return <Move z={[1.45, 1.45]} c={[[960, 700], [1400, 700]]} t={[0, 1.2]}><Svg><SilDefs /></Svg><NightNursery shadow={sh} /></Move>; };
 // 14 · camera LOCKED (the pan already stopped here); the subject moves: he pops up beside the crib in 0.5 s, label after he lands
 const S14: React.FC<P> = () => { const r = useIn(0.1, 0.6, Easing.out(Easing.back(1.4)));
-  return <><Move z={[1.45, 1.45]} c={[[1400, 700], [1400, 700]]} t={[0, 1]}><Svg><SilDefs /></Svg><NightNursery rudi={r} /></Move>
-  <Svg><Label text="DEIN GROSSER BRUDER" x={1500} y={200} tx={1260} ty={520} at={0.75} /></Svg></>; };
+  return <><Move z={[1.8, 1.8]} c={[[1430, 780], [1430, 780]]} t={[0, 1]}><Svg><SilDefs /></Svg><NightNursery rudi={r} /></Move>
+  <Svg><Label text="DEIN GROSSER BRUDER" x={1480} y={190} tx={1120} ty={440} at={0.75} /></Svg></>; };
 // 15 · static close, the name lands
 const S15: React.FC<P> = () => { const p = usePop(0.05, 9);
-  return <><Move z={[2.3, 2.3]} c={[[1430, 800], [1430, 800]]} t={[0, 1]}><Svg><SilDefs /></Svg><NightNursery rudi={1} /></Move>
-    <Svg>{p > 0.01 && <text x={560} y={640} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={150} fill="#fff" stroke={INK} strokeWidth={16} paintOrder="stroke" transform={`translate(560 640) scale(${p}) translate(-560 -640)`}>RUDOLF</text>}</Svg></>; };
+  return <><Move z={[2.8, 2.8]} c={[[1430, 800], [1430, 800]]} t={[0, 1]}><Svg><SilDefs /></Svg><NightNursery rudi={1} /></Move>
+    <Svg>{p > 0.01 && <text x={400} y={640} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={150} fill="#fff" stroke={INK} strokeWidth={16} paintOrder="stroke" transform={`translate(400 640) scale(${p}) translate(-400 -640)`}>RUDOLF</text>}</Svg></>; };
 // 16 · title over the darkened nursery; slow pull out 1.15->1.0 under the words
 const S16: React.FC<P> = ({d}) => { const a = usePop(0.0, 9), b = usePop(0.35, 9), c = usePop(0.7, 9); const o = useIn(d - 0.5, d);
   return <AbsoluteFill style={{background: '#0c0b0e'}}><AbsoluteFill style={{filter: 'blur(6px) brightness(0.35)'}}><Move z={[1.15, 1]} c={[[1200, 700], [960, 540]]} t={[0, d]} ease={EO}><NightNursery rudi={1} /></Move></AbsoluteFill><Svg>
@@ -108,6 +108,41 @@ export const GanchoCine: React.FC = () => (
       const to = i + 1 < SHOTS_CINE.length ? SHOTS_CINE[i + 1][1] : TOTAL_CINE;
       return <Sequence key={name} name={name} from={Math.round(from * FPS)} durationInFrames={Math.round(to * FPS) - Math.round(from * FPS)}>
         <C d={to - from} />{name !== 'Titel' && <><TopDark /><Dust n={18} /><Vignette /><Watermark /></>}
+      </Sequence>;
+    })}
+  </AbsoluteFill>
+);
+
+// ---------- MIX: shot-director framing/moves + the old cut transitions (punch-in, whip, flash, shake) ----------
+type Entry = {punch?: boolean; whip?: -1 | 1; flash?: boolean; shake?: [number, number, number]; whiteIn?: boolean; whiteOut?: boolean};
+// rules (camera-canal skill): frame 0 = poster (no flash); whip only when place/time jumps, always +1 = forward in story;
+// punch on cuts inside the fast hook; hard cut into the held shot; flash+shake only on the two reveals; white = time jump
+const ENTRY: Record<string, Entry> = {
+  'Adi': {}, 'Nähen': {punch: true}, 'Waschküche': {whip: 1}, 'Spikes': {whip: 1},
+  'Berlin': {punch: true}, 'Stadt': {whip: 1, shake: [1.3, 1.9, 18]}, 'Fluss': {},
+  'Augen': {flash: true, shake: [0, 0.45, 16]}, 'Zurück': {whiteOut: true}, 'Baby': {whiteIn: true}, 'Keine Schuhe': {}, 'Keine Fabrik': {},
+  'Schatten': {}, 'Großer Bruder': {punch: true}, 'Rudolf': {flash: true, shake: [0, 0.4, 18]}, 'Titel': {},
+};
+const Cut: React.FC<{e: Entry; d: number; children: React.ReactNode}> = ({e, d, children}) => {
+  const f = useCurrentFrame(), t = f / FPS;
+  const punch = e.punch ? 1 + 0.16 * (1 - interpolate(f, [0, 7], [0, 1], {extrapolateRight: 'clamp', easing: EO})) : 1;
+  const w = e.whip ? 1 - interpolate(f, [0, 6], [0, 1], {extrapolateRight: 'clamp', easing: EO}) : 0;
+  let sx = 0, sy = 0;
+  if (e.shake && t >= e.shake[0] && t < e.shake[1]) { const k = 1 - (t - e.shake[0]) / (e.shake[1] - e.shake[0]); sx = Math.sin(f * 2.7) * e.shake[2] * k; sy = Math.cos(f * 3.1) * e.shake[2] * k; }
+  const fl = e.flash ? interpolate(f, [0, 5], [0.85, 0], {extrapolateRight: 'clamp'}) : 0;
+  const wi = e.whiteIn ? interpolate(f, [0, 8], [1, 0], {extrapolateRight: 'clamp'}) : 0;
+  const wo = e.whiteOut ? interpolate(t, [d - 0.3, d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
+  return <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
+    <AbsoluteFill style={{transformOrigin: '960px 540px', scale: `${punch}`, translate: `${(e.whip ?? 0) * w * 700 + sx}px ${sy}px`, filter: w > 0.02 ? `blur(${w * 18}px)` : undefined}}>{children}</AbsoluteFill>
+    {fl + wi + wo > 0 && <AbsoluteFill style={{background: '#fff', opacity: Math.min(1, fl + wi + wo)}} />}
+  </AbsoluteFill>;
+};
+export const GanchoMix: React.FC = () => (
+  <AbsoluteFill style={{background: '#000'}}>
+    {SHOTS_CINE.map(([name, from, C], i) => {
+      const to = i + 1 < SHOTS_CINE.length ? SHOTS_CINE[i + 1][1] : TOTAL_CINE;
+      return <Sequence key={name} name={name} from={Math.round(from * FPS)} durationInFrames={Math.round(to * FPS) - Math.round(from * FPS)}>
+        <Cut e={ENTRY[name]} d={to - from}><C d={to - from} />{name !== 'Titel' && <><TopDark /><Dust n={18} /><Vignette /></>}</Cut>{name !== 'Titel' && <Watermark />}
       </Sequence>;
     })}
   </AbsoluteFill>
