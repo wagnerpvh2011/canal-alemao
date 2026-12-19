@@ -1,0 +1,1 @@
+Fonte: https://github.com/AustinZ21/cinematic-skills (commit 0e5b3fe575740cd022d9ffdec7b7568684c885a5, Fri Nov 13 10:17:06 2026 -0800)
