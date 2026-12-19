@@ -45,7 +45,7 @@ export const Dashed: React.FC<{k: number; children: React.ReactNode}> = ({k, chi
 );
 export const ShoeOutline: React.FC = () => <g><path d="M-230 40 L-230 -30 Q-225 -95 -120 -110 L-20 -150 Q40 -165 70 -120 Q120 -60 230 -30 Q260 -10 250 40Z" />{[-170, -90, -10, 70, 150, 220].map((x) => <path key={x} d={`M${x} 40 l10 34 l10 -34`} fill="none" />)}
   {[0, 1, 2].map((i) => <path key={i} d={`M${-60 + i * 50} -130 L${0 + i * 50} 20`} fill="none" />)}</g>;
-const FactoryOutline: React.FC = () => <g><rect x={-360} y={-200} width={720} height={330} /><path d="M-390 -195 L0 -360 L390 -195Z" /><rect x={-300} y={-150} width={600} height={90} /><rect x={-60} y={10} width={120} height={120} />
+export const FactoryOutline: React.FC = () => <g><rect x={-360} y={-200} width={720} height={330} /><path d="M-390 -195 L0 -360 L390 -195Z" /><rect x={-300} y={-150} width={600} height={90} /><rect x={-60} y={10} width={120} height={120} />
   <text y={-90} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={56} fill="#e8f2ff" stroke="none" letterSpacing={4}>SCHUHFABRIK</text></g>;
 // VHS rewind overlay
 export const Rewind: React.FC<{t: number}> = ({t}) => <g>
@@ -73,7 +73,7 @@ export const PovSew: React.FC<{t: number; k?: number}> = ({t, k}) => <Svg>
   <Stitching t={t} k={k ?? Math.min(1, t / 2.4)} x={980} y={720} s={2.7} />
 </Svg>;
 // close-up of running spikes on the track
-const Spikes: React.FC<{t: number}> = ({t}) => <Svg><Track t={t * 2} /><rect width={1920} height={1080} fill="#ff8a3a" opacity={0.12} />
+export const Spikes: React.FC<{t: number}> = ({t}) => <Svg><Track t={t * 2} /><rect width={1920} height={1080} fill="#ff8a3a" opacity={0.12} />
   {Array.from({length: 8}, (_, i) => <rect key={i} x={(1920 - ((t * 2600 + i * 400) % 2400))} y={150 + i * 110} width={260} height={8} fill="#fff" opacity={0.45} />)}
   <RunFeet t={t} /></Svg>;
 
@@ -110,7 +110,7 @@ const D: React.FC<P> = ({d}) => { const s = useIn(0, d);
     <g transform="translate(520 830) scale(0.8)" filter="url(#sil)"><Adult who="adi" outfit="suit" /></g>
     <g transform="translate(1400 830) scale(0.8)" filter="url(#sil)"><Adult who="rudolf" /></g>
     <Label text="DU" x={520} y={250} tx={520} ty={390} at={0.3} /><Label text="?" x={1400} y={250} tx={1400} ty={390} at={0.9} /></Svg></Fx>; };
-const Eyes: React.FC = () => <Svg><rect width={1920} height={1080} fill="#0d0b10" />
+export const Eyes: React.FC = () => <Svg><rect width={1920} height={1080} fill="#0d0b10" />
   <g transform="translate(960 2030) scale(3.2)"><Adult who="rudolf" face={{mouth: 'frown', brow: 'angry', look: 0}} /></g>
   <defs><linearGradient id="eT" x1={0} y1={0} x2={0} y2={1}><stop offset={0.75} stopColor="#0d0b10" /><stop offset={1} stopColor="#0d0b10" stopOpacity={0} /></linearGradient>
     <linearGradient id="eB" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#0d0b10" stopOpacity={0} /><stop offset={0.25} stopColor="#0d0b10" /></linearGradient></defs>
