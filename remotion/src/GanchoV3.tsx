@@ -16,7 +16,8 @@ import {S21 as WorldCup} from './Teil5v2';
 import {Shoe} from './sets2';
 import {WorldMap} from './maps';
 import {Move} from './GanchoCine';
-import {S9 as Graves} from './Teil6v2';
+import {Cemetery} from './Teil6v2';
+import {Label} from './Gancho3';
 import {FPS, Svg, TopDark, useIn, usePop, Watermark} from './Video';
 
 type P = {d: number};
@@ -36,6 +37,12 @@ const World: React.FC<P> = ({d}) => { const k = useIn(0.05, d - 0.2);
     <Shoe x={960} y={660} s={1.8} kind="boot" stripes={3} /></Svg></Move>; };
 
 const Unknown: React.FC<P> = ({d}) => <Workbench d={d} plain />;
+
+// 16 · the graves, already as far apart as possible; names as big labels that land fast (0.1/0.3 s) and stay readable; slow pull out
+const Graves: React.FC<P> = ({d}) => { const a = useIn(0.4, 0.8);
+  return <Move z={[1.08, 1]} t={[0, d]}><Svg><Cemetery far={0.75} />
+    <g opacity={a} stroke="#fff" strokeWidth={6} fill="none" style={{filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.6))'}}><path d="M440 800 L1480 800" strokeDasharray="20 12" /><path d="M470 780 l-30 20 l30 20 M1450 780 l30 20 l-30 20" /></g>
+    <Label text="ADI" x={310} y={430} tx={310} ty={640} at={0.1} size={44} /><Label text="RUDOLF" x={1610} y={430} tx={1610} ty={640} at={0.3} size={44} /></Svg></Move>; };
 
 const SHOTS: [string, number, React.FC<P>, Entry][] = [
   ['Waschküche', 0, Pov, {}],

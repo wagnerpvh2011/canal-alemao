@@ -34,7 +34,7 @@ const Brothers: React.FC = () => <Svg><FactoryFront k={1} />
 const SignFront: React.FC<{text: string; color: string; grow: number}> = ({text, color, grow}) => <g><FactoryFront k={0} />
   <g transform={`translate(960 ${480}) scale(${0.6 + 0.4 * grow})`} stroke={INK} strokeWidth={6}><rect x={-470} y={-50} width={940} height={130} rx={8} fill={color} /><text y={52} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={96} letterSpacing={10} fill="#f1e8d4" stroke="none">{text}</text></g></g>;
 // a quiet cemetery at dusk; two graves; `far` pushes them apart
-const Cemetery: React.FC<{far?: number; gray?: boolean}> = ({far = 1, gray}) => {
+export const Cemetery: React.FC<{far?: number; gray?: boolean}> = ({far = 1, gray}) => {
   const gx = (s: number) => 960 + s * (260 + 520 * far);
   return <g><defs><linearGradient id="cem" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor={gray ? '#3a3a44' : '#3a3060'} /><stop offset={1} stopColor={gray ? '#8a8a90' : '#d09070'} /></linearGradient></defs>
     <rect width={1920} height={1080} fill="url(#cem)" /><path d="M0 760 Q960 700 1920 760 L1920 1080 L0 1080Z" fill={gray ? '#4a4a48' : '#4a5a3a'} />

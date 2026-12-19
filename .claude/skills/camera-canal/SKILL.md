@@ -35,6 +35,8 @@ Quanto mais perto a câmera, mais fácil cortar coisas de um jeito estranho. Par
 - **Etiquetas/setas**: a seta aponta para o alvo **dentro do quadro depois do zoom**; o texto da etiqueta não cobre outro texto (ex.: placa "BERLIN 1936") nem rostos. Se o alvo se mexe, a etiqueta acompanha (colocar dentro do `Move`).
 - **Escala dos personagens**: não reaproveitar um tamanho de figura pensado para outro enquadramento (ex.: corredor que era pequeno no plano aberto fica gigante com zoom 1,25). Ajustar `s` da figura para o plano.
 - **Sombra/silhuetas grandes**: cabeça da sombra dentro do quadro.
+- **Texto na tela (nomes, etiquetas, frases)**: ENTRA rápido (≤ 0,2 s), mas FICA legível pelo menos 0,8 s + 0,15 s por palavra antes do corte. Nome em lápide, placa ou papel pequeno não conta como legível: usar etiqueta grande.
+- **Cena reaproveitada de outra parte**: conferir se os textos e animações internas cabem na duração nova (ex.: texto que entrava aos 1,5 s numa cena de 3 s some numa de 1,9 s). Se não couber, refazer a cena curta.
 - **Conferir sempre 3 quadros por plano (começo, meio, fim)** em folha de contato antes do render final; é no começo e no fim de um movimento que os cortes estranhos aparecem.
 - Personagem de perfil (Figure): antebraço dobrado para FRENTE e nariz no sentido do movimento; senão parece andar/correr de costas.
 
