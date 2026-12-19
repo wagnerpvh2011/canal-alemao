@@ -14,7 +14,7 @@ export const THEMES: Th[] = [
     pal: [['#ff8a3d', 'laranja'], ['#e2456a', 'magenta'], ['#5b2a86', 'roxo'], ['#1d1030', 'noite'], ['#ffe2a8', 'sol']], fonts: 'Oswald Medium espaçado'},
   {key: 'vhs', title: 'MODELO 3 · FITA VHS / REBOBINAR', name: 'SPUL ZURÜCK', pt: 'Rebobina!', handle: '@spulzurueck', tag: '◀◀ Spul zurück. Du bist dran.', bg: '#0c2a2e', fg: '#fff', sub: '#7fd6cf',
     pal: [['#0c2a2e', 'petróleo'], ['#ff7a2f', 'laranja VHS'], ['#3fd0c4', 'ciano'], ['#ff3b5c', 'vermelho'], ['#f6f1e4', 'branco']], fonts: 'Oswald Bold + efeito RGB'},
-  {key: 'akte', title: 'MODELO 4 · ARQUIVO / DOSSIÊ', name: 'Deine Akte', pt: 'Seu dossiê', handle: '@deineakte', tag: 'Akte: DU. Geboren in einer anderen Zeit.', bg: '#e9dcc0', fg: INK, sub: '#6b5536',
+  {key: 'akte', title: 'IDENTIDADE ESCOLHIDA · ARQUIVO / DOSSIÊ', name: 'Du lebst Geschichte', pt: 'Você vive a História', handle: '@dulebstgeschichte', tag: 'Akte: DU. Geboren in einer anderen Zeit.', bg: '#e9dcc0', fg: INK, sub: '#6b5536',
     pal: [['#e9dcc0', 'papel velho'], ['#c8262c', 'carimbo'], ['#2c3e5c', 'azul tinta'], ['#6b5536', 'sépia'], ['#1f1a1d', 'tinta']], fonts: 'Lora Bold itálico + Oswald'},
   {key: 'umriss', title: 'MODELO 5 · CONTORNO TRACEJADO', name: 'ZEITZEUGE DU', pt: 'Testemunha da época: você', handle: '@zeitzeugedu', tag: '… du als jemand anderes geboren wärst?', bg: '#08122b', fg: '#e8f2ff', sub: '#9cc8ff',
     pal: [['#08122b', 'azul-profundo'], ['#9cc8ff', 'brilho'], ['#e8f2ff', 'contorno'], ['#ffcf5a', 'dourado'], ['#ff5a4e', 'destaque']], fonts: 'Oswald Bold vazado'},
@@ -41,8 +41,8 @@ export const Logo: React.FC<{v: number; s?: number}> = ({v, s = 1}) => {
     <g key={2}><RGB>{(c) => <text textAnchor="middle" y={40} fontFamily="Oswald" fontWeight={700} fontSize={130} fill={c} letterSpacing={6}>SPUL ZURÜCK</text>}</RGB>
       <g transform="translate(-330 -110)"><rect width={170} height={50} rx={6} fill="#ff7a2f" /><text x={85} y={37} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={34} fill="#0c2a2e">◀◀ REW</text></g>
       <text textAnchor="middle" y={100} fontFamily="Oswald" fontWeight={500} fontSize={32} fill="#7fd6cf" letterSpacing={8}>DEIN LEBEN IN EINER ANDEREN ZEIT</text></g>,
-    <g key={3}><text textAnchor="middle" y={40} fontFamily="Lora" fontWeight={700} fontStyle="italic" fontSize={130} fill={INK}>Deine Akte</text>
-      <g transform="translate(420 -60) rotate(-12)" opacity={0.9}><rect x={-75} y={-42} width={150} height={84} rx={8} fill="none" stroke="#c8262c" strokeWidth={8} /><text y={22} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={60} fill="#c8262c">DU</text></g>
+    <g key={3}><text textAnchor="middle" y={40} fontFamily="Lora" fontWeight={700} fontStyle="italic" fontSize={120} fill={INK}>Du lebst Geschichte</text>
+      <g transform="translate(575 -95) rotate(-12) scale(0.85)" opacity={0.9}><rect x={-75} y={-42} width={150} height={84} rx={8} fill="none" stroke="#c8262c" strokeWidth={8} /><text y={22} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={60} fill="#c8262c">DU</text></g>
       <path d="M-330 75 H330" stroke={INK} strokeWidth={3} strokeDasharray="4 8" /><text textAnchor="middle" y={118} fontFamily="Oswald" fontWeight={500} fontSize={30} fill="#6b5536" letterSpacing={6}>AKTE Nr. 001 · GEBOREN IN EINER ANDEREN ZEIT</text></g>,
     <g key={4} style={{filter: 'drop-shadow(0 0 10px #9cc8ff)'}}><text textAnchor="middle" y={40} fontFamily="Oswald" fontWeight={700} fontSize={140} fill="rgba(200,225,255,0.12)" stroke="#e8f2ff" strokeWidth={5} strokeDasharray="14 8" letterSpacing={8}>ZEITZEUGE DU</text>
       <text textAnchor="middle" y={110} fontFamily="Lora" fontStyle="italic" fontSize={36} fill="#ffcf5a">Du warst dabei.</text></g>,
@@ -74,7 +74,7 @@ export const Banner: React.FC<{v: number}> = ({v}) => <g>
     <g key={1}><rect width={2560} height={423} fill="url(#b1)" /><defs>{G('b1', '#5b2a86', '#ff8a3d')}</defs><circle cx={1900} cy={380} r={120} fill="#ffe2a8" opacity={0.9} /><rect y={360} width={2560} height={63} fill="#1d1030" />{walkers('#1d1030')}</g>,
     <g key={2}><rect width={2560} height={423} fill="#0c2a2e" /><Lines w={2560} h={423} o={0.2} />{[60, 210, 330].map((y) => <rect key={y} y={y} width={2560} height={8} fill="#fff" opacity={0.1} />)}{walkers('#3fd0c4')}
       <text x={560} y={380} fontFamily="Oswald" fontWeight={600} fontSize={40} fill="#ff7a2f">▶ PLAY  00:00:07</text><text x={2000} y={380} textAnchor="end" fontFamily="Oswald" fontWeight={600} fontSize={40} fill="#fff" opacity={0.7}>SP · 18??</text></g>,
-    <g key={3}><rect width={2560} height={423} fill="#e9dcc0" />{[[-1000, -4, '1350'], [-760, 5, '1789'], [760, -3, '1916'], [1000, 4, '???']].map(([x, r, c], i) => <g key={i} transform={`translate(${1280 + (x as number)} 215) rotate(${r})`}>
+    <g key={3}><rect width={2560} height={423} fill="#e9dcc0" />{[[-1090, -4, '1350'], [-860, 5, '1789'], [860, -3, '1916'], [1090, 4, '???']].map(([x, r, c], i) => <g key={i} transform={`translate(${1280 + (x as number)} 215) rotate(${r})`}>
       <rect x={-95} y={-130} width={190} height={240} fill="#fbf7ec" stroke={INK} strokeWidth={4} /><rect x={-78} y={-113} width={156} height={160} fill={['#b8a27a', '#8fa0a8', '#a89a7a', '#7a8a6a'][i]} />
       <clipPath id={`bp${i}`}><rect x={-78} y={-113} width={156} height={160} /></clipPath><g clipPath={`url(#bp${i})`}><g transform="translate(0 0) scale(0.55)"><Bust fill="#4a3a28" /></g></g><text y={90} textAnchor="middle" fontFamily="Permanent Marker" fontSize={28} fill={INK}>{c}</text></g>)}</g>,
     <g key={4}><rect width={2560} height={423} fill="#08122b" />{Array.from({length: 60}, (_, i) => <circle key={i} cx={(i * 397) % 2560} cy={(i * 131) % 400} r={i % 4 === 0 ? 3 : 1.6} fill="#e8f2ff" opacity={0.6} />)}
@@ -160,8 +160,8 @@ export const Board: React.FC<{v: number}> = ({v}) => {
       {/* youtube row mock */}
       <rect x={1075} y={830} width={330} height={160} rx={14} fill={panel} />
       <svg x={1090} y={848} width={64} height={64} viewBox="-200 -200 400 400"><clipPath id={`avs${v}`}><circle r={200} /></clipPath><g clipPath={`url(#avs${v})`}><Avatar v={v} /></g></svg>
-      <text x={1168} y={872} fontFamily="Oswald" fontWeight={600} fontSize={v === 1 ? 19 : 24} fill={t.fg}>{t.name}</text>
-      <text x={1168} y={902} fontFamily="Oswald" fontWeight={500} fontSize={18} fill={t.sub}>{t.handle} · 12.400 Abos</text>
+      <text x={1168} y={872} fontFamily="Oswald" fontWeight={600} fontSize={v === 1 || v === 3 ? 20 : 24} fill={t.fg}>{t.name}</text>
+      <text x={1168} y={902} fontFamily="Oswald" fontWeight={500} fontSize={v === 3 ? 15 : 18} fill={t.sub}>{t.handle} · 12.400 Abos</text>
       <rect x={1090} y={930} width={150} height={42} rx={21} fill={light ? INK : '#fff'} /><text x={1165} y={959} textAnchor="middle" fontFamily="Oswald" fontWeight={600} fontSize={20} fill={light ? '#fff' : '#111'}>Abonnieren</text>
       <Box x={1460} y={450} w={400} h={225} vb="0 0 1920 1080" label="CARTÃO DE CAPÍTULO" c={t.sub}><Chapter v={v} /></Box>
       <text x={1460} y={748} fontFamily="Oswald" fontWeight={500} fontSize={22} letterSpacing={3} fill={t.sub}>PALETA</text>
