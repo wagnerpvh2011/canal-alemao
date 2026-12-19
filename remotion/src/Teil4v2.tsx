@@ -48,13 +48,13 @@ const S3: React.FC<P> = ({d}) => { const t = useT(); const k = useIn(0.1, 0.9, E
   return <Fx d={d} at={[960, 700]} base={1.25} push={0.06} shake={[[0.9, 1.3, 10]]}><Svg><TableRoom t={t} /><Table k={useIn(0.5, 1.4, Easing.inOut(Easing.cubic))} />
     <line x1={960} y1={700} x2={960} y2={700 + 380 * k} stroke="#d0262b" strokeWidth={14} strokeLinecap="round" /></Svg></Fx>; };
 // 4 the machines, the leather (crates slide to both sides of a chalk line)
-const S4: React.FC<P> = ({d}) => { const k = useIn(0.2, 1.1, Easing.inOut(Easing.cubic));
+export const S4: React.FC<P> = ({d}) => { const k = useIn(0.2, 1.1, Easing.inOut(Easing.cubic));
   return <Fx d={d} at={[960, 700]} push={0.08} whip={-1}><Svg><Factory /><rect width={1920} height={1080} fill="#1e1618" opacity={0.3} />
     <line x1={960} y1={780} x2={960} y2={1080} stroke="#f4f0e6" strokeWidth={10} strokeDasharray="30 20" />
     <Crate x={960 - 380 * k} y={950} s={1.2} word="MASCHINEN" /><Crate x={960 + 380 * k} y={1040} s={1.2} word="LEDER" />
     <Crate x={960 - 480 * k} y={1060} s={0.9} word="LEDER" /><Crate x={960 + 460 * k} y={900} s={0.9} word="MASCHINEN" /></Svg></Fx>; };
 // 5 even the workers must choose
-const S5: React.FC<P> = ({d}) => { return <Fx d={d} at={[960, 620]} push={0.08}><Svg>
+export const S5: React.FC<P> = ({d}) => { return <Fx d={d} at={[960, 620]} push={0.08}><Svg>
   <rect width={1920} height={1080} fill="#cfc3a8" /><rect y={880} width={1920} height={200} fill="#8a7a6a" />
   <g stroke={INK} strokeWidth={5}><rect x={180} y={300} width={320} height={110} fill="#2f6bd0" /><rect x={1420} y={300} width={320} height={110} fill="#d0262b" /></g>
   <text x={340} y={378} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={64} fill="#fff">← ADI</text><text x={1580} y={378} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={64} fill="#fff">RUDOLF →</text>
@@ -96,7 +96,7 @@ const S12: React.FC<P> = ({d}) => { const t = useT(); const x = useIn(0.2, 0.8);
     {Array.from({length: 7}, (_, i) => <rect key={i} x={1920 - ((t * 2600 + i * 380) % 2400)} y={160 + i * 120} width={280} height={9} fill="#fff" opacity={0.5} />)}
     <Pop text="SCHNELLER." x={600} y={830} at={0.9} size={110} /><Pop text="WILDER." x={1350} y={900} at={1.6} size={110} rot={4} /></Svg></Fx>; };
 // 13 PUMA (plain word, no logo)
-const S13: React.FC<P> = ({d}) => <Fx d={d} at={[960, 480]} push={0.1} flash shake={[[0, 0.4, 16]]}><Svg><FactoryFront k={0} /><rect x={490} y={420} width={940} height={130} fill="#efe4cc" /><Sign text="PUMA" k={1} color="#a3262c" /></Svg></Fx>;
+export const S13: React.FC<P> = ({d}) => <Fx d={d} at={[960, 480]} push={0.1} flash shake={[[0, 0.4, 16]]}><Svg><FactoryFront k={0} /><rect x={490} y={420} width={940} height={130} fill="#efe4cc" /><Sign text="PUMA" k={1} color="#a3262c" /></Svg></Fx>;
 // 14 and you?
 const S14: React.FC<P> = ({d}) => <Fx d={d} at={[960, 470]} push={0.06} whip={1}><Svg><rect width={1920} height={1080} fill="#1a2030" /><ellipse cx={960} cy={560} rx={700} ry={520} fill="#6a9ad0" opacity={0.22} />
   <Rim c="#a0c8ff"><g transform="translate(960 1720) scale(2.6)"><Adult who="adi" outfit="suit" face={{mouth: 'flat', brow: 'up', look: 0}} /></g></Rim></Svg></Fx>;
@@ -118,7 +118,7 @@ const S17: React.FC<P> = ({d}) => { const s = useIn(2.6, 2.9); return <Fx d={d} 
   {Array.from({length: 4}, (_, i) => <line key={i} x1={-460} x2={460} y1={40 + i * 50} y2={40 + i * 50} stroke="#8c826d" strokeWidth={6} />)}</Desk>
   {s > 0.01 && <Stamp text="18. AUG. 1949" x={1300} y={800} scale={(2.2 - 1.2 * s) * 0.8} rot={-10} size={64} />}<Corner text="18. AUGUST 1949" /></Svg></Fx>; };
 // 18 adidas (plain lowercase word, no logo)
-const S18: React.FC<P> = ({d}) => <Fx d={d} at={[960, 540]} push={0.1} flash shake={[[0, 0.35, 14]]}><Svg><rect width={1920} height={1080} fill="#14141c" />
+export const S18: React.FC<P> = ({d}) => <Fx d={d} at={[960, 540]} push={0.1} flash shake={[[0, 0.35, 14]]}><Svg><rect width={1920} height={1080} fill="#14141c" />
   <Pop text="adidas" x={960} y={620} at={0} size={260} rot={0} /></Svg></Fx>;
 // 19 a mark you can recognise from far away (dashed stripes appear)
 const S19: React.FC<P> = ({d}) => { const k = useIn(1.2, 2.2); return <Fx d={d} at={[960, 560]} push={0.08} whip={-1}><Svg><rect width={1920} height={1080} fill="#e9dfc4" /><BigShoe />

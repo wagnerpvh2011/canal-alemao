@@ -48,7 +48,7 @@ const S3: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 
 // 4 1 July 1924 official
 const S4: React.FC<P> = ({d}) => <Fx d={d} at={[960, 540]} push={0.08} whip={1}><Svg><Register stamp={useIn(1.6, 1.9)} /><Corner text="1. JULI 1924" /></Svg></Fx>;
 // 5 the company sign drops
-const S5: React.FC<P> = ({d}) => <Fx d={d} at={[960, 480]} push={0.1} shake={[[0.35, 0.8, 14]]}><Svg><FactoryFront k={usePop(0.05, 13)} /><Corner text="HERZOGENAURACH · 1924" /></Svg></Fx>;
+export const S5: React.FC<P> = ({d}) => <Fx d={d} at={[960, 480]} push={0.1} shake={[[0.35, 0.8, 14]]}><Svg><FactoryFront k={usePop(0.05, 13)} /><Corner text="HERZOGENAURACH · 1924" /></Svg></Fx>;
 // 6 you talk to athletes, look at their feet
 const S6: React.FC<P> = ({d}) => { const k = useIn(1.2, 2.6);
   return <Fx d={d} at={[960, 800]} push={0.08} whip={-1}><Svg><Washroom k={1} />

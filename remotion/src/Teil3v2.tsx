@@ -76,7 +76,7 @@ const S9: React.FC<P> = ({d}) => { const p = usePop(0.3); return <Fx d={d} at={[
 // 10 1943, night, air-raid alarm
 const S10: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 400]} push={0.08} flash><Svg><NightSky t={t + 1} /><Pop text="FLIEGERALARM" x={960} y={560} at={0.6} size={120} color="#ffd84a" rot={0} /><Corner text="FRANKEN · 1943" /></Svg></Fx>; };
 // 11 bombs over Franconia
-const S11: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 640]} push={0.1} shake={[[0, d, 10]]}><Svg><NightTown /><Blasts t={t} /></Svg></Fx>; };
+export const S11: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 640]} push={0.1} shake={[[0, d, 10]]}><Svg><NightTown /><Blasts t={t} /></Svg></Fx>; };
 // 12 you and Käthe run into the shelter (silhouettes running to the entrance)
 const S12: React.FC<P> = ({d}) => { const t = useT();
   return <Fx d={d} at={[960, 620]} push={0.06} whip={1}><Svg><NightSky t={t + 3} planes={2} />
@@ -92,7 +92,7 @@ const S14: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[900,
   <Rim c="#ffe7a0"><g transform="translate(760 1750) scale(2.4)"><Adult who="adi" face={{mouth: 'flat', brow: 'angry', look: 10}} /></g></Rim>
   <path d="M1000 330 Q1000 260 960 210" fill="none" stroke="#fff" strokeWidth={6} strokeDasharray="14 10" /></Svg></Fx>; };
 // 15 the sentence
-const S15: React.FC<P> = ({d}) => { const t = useT(); const p = usePop(0.1), p2 = usePop(1.0);
+export const S15: React.FC<P> = ({d}) => { const t = useT(); const p = usePop(0.1), p2 = usePop(1.0);
   return <Fx d={d} at={[900, 420]} base={1.05} push={0.06}><Svg><Bunker t={t + 4} />
     <g transform="translate(700 1080)"><Adult who="adi" face={{mouth: 'frown', brow: 'angry', look: 10}} /></g>
     {p > 0.01 && <Bubble text="Die verdammten Schweine …" x={1240} y={420} w={560} tail={[-260, 60]} scale={p * 0.9} />}

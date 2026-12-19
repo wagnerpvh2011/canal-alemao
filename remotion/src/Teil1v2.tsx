@@ -136,7 +136,7 @@ const S25: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960,
   <g transform="translate(1300 1040)"><Adult who="adi" outfit="shirt" face={{mouth: 'grin', look: -6}} /></g>
   <Label text="MAMAS WASCHKÜCHE" x={1250} y={170} tx={700} ty={300} at={0.3} /></Svg></Fx>; };
 // 26 the laundry flies out, your workbench comes in
-const S26: React.FC<P> = ({d}) => { const t = useT(); const out = useIn(0.1, 1.2, Easing.in(Easing.quad)), k = useIn(1.3, 2.2);
+export const S26: React.FC<P> = ({d}) => { const t = useT(); const out = useIn(0.1, 1.2, Easing.in(Easing.quad)), k = useIn(1.3, 2.2);
   const items = [['#f4f0e6', 0], ['#b8c8d8', 1], ['#e0b0a0', 2], ['#f4f0e6', 3], ['#c8b8a0', 4]] as const;
   return <Fx d={d} at={[960, 620]} push={0.06}><Svg><Washroom k={k} />
     {k < 0.99 && items.map(([c, i]) => <g key={i} transform={`translate(${300 + i * 260 - out * (1400 + i * 200)} ${300 + i * 40 - out * 300 * Math.sin(i + 1)}) rotate(${out * 400 * (i % 2 ? 1 : -1)})`} opacity={1 - k}><path d="M-60 -50 l120 0 l-10 110 l-100 0Z" fill={c} stroke={INK} strokeWidth={4} /></g>)}
@@ -155,11 +155,11 @@ const S27: React.FC<P> = ({d}) => { const t = useT(); const sp = useIn(0, d) * 1
       <circle cx={hx} cy={hy} r={22} fill="#e9b991" stroke={INK} strokeWidth={5} /></g>; })()}
     <Label text="MUSKELKRAFT" x={420} y={240} tx={640} ty={600} at={1.6} /></Svg></Fx>; };
 // 28 by day you mend the neighbours' shoes
-const S28: React.FC<P> = ({d}) => { const t = useT(); const n = Math.min(6, Math.floor(t * 4));
-  return <Fx d={d} at={[960, 650]} push={0.08} whip={-1}><Svg><Washroom k={1} />
+export const S28: React.FC<P & {plain?: boolean}> = ({d, plain}) => { const t = useT(); const n = Math.min(6, Math.floor(t * 4));
+  return <Fx d={d} at={[900, 700]} base={plain ? 1.35 : 1} push={0.08} whip={-1}><Svg><Washroom k={1} />
     <Bench x={860} y={760} w={760} />{Array.from({length: n}, (_, i) => <Shoe key={i} x={560 + i * 110} y={755} s={0.42} kind="work" color={['#6b4128', '#3a2a22', '#8a5a3a'][i % 3]} />)}<Hammer x={1180} y={720} t={t} />
     <g transform="translate(1400 1060)"><g transform="scale(-1 1)"><Adult who="adi" outfit="apron" face={{mouth: 'flat', look: 8}} /></g></g>
-    <Label text="NACHBARN" x={500} y={300} tx={640} ty={700} at={0.6} /><Corner text="TAGSÜBER" /></Svg></Fx>; };
+    {!plain && <><Label text="NACHBARN" x={500} y={300} tx={640} ty={700} at={0.6} /><Corner text="TAGSÜBER" /></>}</Svg></Fx>; };
 // 29 by night you sew your own idea (POV, candle)
 const S29: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 540]} push={0.08} whip={1}><PovSew t={t} /><Svg><rect width={1920} height={1080} fill="#0a0f24" opacity={0.45} />
   <defs><radialGradient id="cand"><stop offset={0} stopColor="#ffcf7a" stopOpacity={0.5} /><stop offset={1} stopColor="#ffcf7a" stopOpacity={0} /></radialGradient></defs>

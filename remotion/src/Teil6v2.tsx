@@ -82,7 +82,7 @@ const S7: React.FC<P> = ({d}) => { const p = usePop(0.2, 12); return <Fx d={d} a
 // 8 buried in the same cemetery
 const S8: React.FC<P> = ({d}) => <Fx d={d} at={[960, 640]} push={0.08} whip={-1}><Svg><Cemetery far={0.25} /><Corner text="HERZOGENAURACH · FRIEDHOF" /></Svg></Fx>;
 // 9 as far apart as possible
-const S9: React.FC<P> = ({d}) => { const f = useIn(0.1, 1.6, Easing.inOut(Easing.cubic)); const a = useIn(1.4, 2.0);
+export const S9: React.FC<P> = ({d}) => { const f = useIn(0.1, 1.6, Easing.inOut(Easing.cubic)); const a = useIn(1.4, 2.0);
   return <Fx d={d} at={[960, 640]} base={1.12} push={-0.04}><Svg><Cemetery far={0.25 + 0.75 * f} />
     <g opacity={a} stroke="#fff" strokeWidth={6} fill="none"><path d={`M${960 - (260 + 520) + 120} 700 L${960 + 780 - 120} 700`} strokeDasharray="20 12" />
       <path d="M300 680 l-30 20 l30 20 M1620 680 l30 20 l-30 20" /></g><Pop text="SO WEIT WIE MÖGLICH" x={960} y={600} at={1.5} size={80} rot={0} /></Svg></Fx>; };

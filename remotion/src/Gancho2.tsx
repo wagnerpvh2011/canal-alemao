@@ -12,10 +12,13 @@ type P = {d: number};
 const ease = Easing.out(Easing.cubic);
 
 // camera with punch-in on the cut, slow push, jump-zooms, whip-in, shake and flash
+// FxCalm: inside it, Fx keeps only its framing (base/at); push, whip, shake, flash and the punch are left to the caller (camera-canal Cut/Move)
+export const FxCalm = React.createContext(false);
 export const Fx: React.FC<{d: number; at?: [number, number]; push?: number; base?: number; jumps?: [number, number][]; whip?: -1 | 0 | 1; shake?: [number, number, number][]; flash?: boolean; gray?: boolean; children: React.ReactNode}> =
   ({d, at = [960, 540], push = 0.08, base = 1, jumps = [], whip = 0, shake = [], flash = false, gray = false, children}) => {
+    if (React.useContext(FxCalm)) { push = 0; whip = 0; shake = []; flash = false; }
     const f = useCurrentFrame(); const t = f / FPS;
-    const punch = 1 + 0.16 * (1 - interpolate(f, [0, 7], [0, 1], {extrapolateRight: 'clamp', easing: ease}));
+    const punch = React.useContext(FxCalm) ? 1 : 1 + 0.16 * (1 - interpolate(f, [0, 7], [0, 1], {extrapolateRight: 'clamp', easing: ease}));
     const jump = jumps.reduce((s, [jt, js]) => (t >= jt ? s * js : s), 1);
     const s = base * (1 + push * Math.min(1, t / d)) * jump * punch;
     const w = whip ? 1 - interpolate(f, [0, 6], [0, 1], {extrapolateRight: 'clamp', easing: ease}) : 0;

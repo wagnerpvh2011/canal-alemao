@@ -132,12 +132,12 @@ const S20: React.FC<P> = ({d}) => { const s = usePop(1.4, 13); return <Fx d={d} 
   <g opacity={0.75} transform="translate(-260 0) scale(0.6)"><Sole t={0} /></g><g opacity={0.75} transform="translate(300 60) scale(0.5) rotate(8)"><Sole t={0} /></g></Desk>
   {s > 0.01 && <Stamp text="SCHON VORHER" x={1040} y={820} scale={(2 - s) * 0.8} rot={-8} size={72} />}</Svg></Fx>; };
 // 21 but that day they are on the feet of world champions (muddy boots in the rain)
-const S21: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 760]} base={1.1} push={0.1}><Svg><Pitch rain />
+export const S21: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960, 760]} base={1.1} push={0.1}><Svg><Pitch rain />
   <rect width={1920} height={1080} fill="#ffcf7a" opacity={0.12} />
   {[0, 1, 2].map((i) => <g key={i} transform={`translate(${520 + i * 440} ${880 - Math.abs(Math.sin(t * 5 + i)) * 30})`}><Shoe x={0} y={0} s={1.2} kind="boot" stripes={3} /><ellipse cx={0} cy={40} rx={160} ry={20} fill="#3a2a1a" opacity={0.5} /></g>)}
   <Label text="WELTMEISTER" x={960} y={250} tx={960} ty={720} at={0.3} /></Svg></Fx>; };
 // 22 the whole world sees three stripes
-const S22: React.FC<P> = ({d}) => { const k = useIn(0.1, d - 0.8); const o = useIn(d - 0.9, d);
+export const S22: React.FC<P> = ({d}) => { const k = useIn(0.1, d - 0.8); const o = useIn(d - 0.9, d);
   return <Fx d={d} at={[1000, 480]} push={0.08}><Svg><WorldMap k={k} /><rect width={1920} height={1080} fill="#000" opacity={0.25} />
     <Shoe x={960} y={640} s={1.8} kind="boot" stripes={3} /><Pop text="DREI STREIFEN" x={960} y={330} at={0.3} size={120} rot={0} />
     <rect width={1920} height={1080} fill="#000" opacity={o} /></Svg></Fx>; };

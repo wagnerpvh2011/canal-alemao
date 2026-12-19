@@ -13,6 +13,7 @@ import {Teil5v2, TOTAL5V2} from './Teil5v2';
 import {Teil6v2, TOTAL6V2} from './Teil6v2';
 import {Identidade} from './identidade';
 import {GanchoCine, GanchoMix, TOTAL_CINE} from './GanchoCine';
+import {GanchoV3, TOTAL_G_V3} from './GanchoV3';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -30,6 +31,7 @@ export const RemotionRoot: React.FC = () => (
   {[0, 1, 2, 3, 4].map((v) => <Composition key={v} id={`Identidade${v + 1}`} component={Identidade} defaultProps={{v}} durationInFrames={1} fps={30} width={1920} height={1080} />)}
   <Composition id="DasslerGanchoCine" component={GanchoCine} durationInFrames={Math.round(TOTAL_CINE * 30)} fps={30} width={1920} height={1080} />
   <Composition id="DasslerGanchoMix" component={GanchoMix} durationInFrames={Math.round(TOTAL_CINE * 30)} fps={30} width={1920} height={1080} />
+  <Composition id="DasslerV3Gancho" component={GanchoV3} durationInFrames={Math.round(TOTAL_G_V3 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="BornAsBeethoven" component={BornAs} durationInFrames={Math.round(TOTAL * 30)} fps={30} width={1920} height={1080} />
   </>
 );
