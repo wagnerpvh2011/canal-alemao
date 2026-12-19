@@ -94,7 +94,7 @@ const S10: React.FC<P> = ({d}) => { const t = useT(); return <Fx d={d} at={[960,
 const S11: React.FC<P> = ({d}) => { const s = usePop(2.2, 13); return <Fx d={d} at={[960, 540]} push={0.06} whip={1}><Svg><Desk>
   <text x={0} y={-300} textAnchor="middle" fontFamily="Pirata One" fontSize={64} fill="#2a2420">Gebrauchsmuster</text>
   <g transform="translate(-60 40) scale(0.85)"><Shoe x={0} y={-60} s={1.6} kind="boot" /><g transform="translate(0 210) scale(0.55)"><Sole t={0} /></g></g>
-  <text x={260} y={-120} fontFamily="Permanent Marker" fontSize={40} fill="#2a2420">Fußballschuh</text><text x={260} y={-70} fontFamily="Permanent Marker" fontSize={40} fill="#2a2420">mit Schraubstollen</text></Desk>
+  <text x={230} y={-130} fontFamily="Permanent Marker" fontSize={32} fill="#2a2420">Fußballschuh</text><text x={230} y={-88} fontFamily="Permanent Marker" fontSize={32} fill="#2a2420">mit Schraubstollen</text></Desk>
   {s > 0.01 && <Stamp text="1952" x={1460} y={820} scale={(2 - s) * 0.85} rot={-10} size={80} />}<Label text="SCHRAUBSTOLLEN" x={420} y={230} tx={820} ty={760} at={0.6} /></Svg></Fx>; };
 // 12 studs you can swap depending on the weather
 const S12: React.FC<P> = ({d}) => { const t = useT(); const o = useIn(0.2, 0.9); const rain = t > 1.1;

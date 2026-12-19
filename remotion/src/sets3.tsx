@@ -1,7 +1,7 @@
 // Sets and props for Part 2 (Gebrüder Dassler, 1924-1936).
 import React from 'react';
 import {random, useCurrentFrame} from 'remotion';
-import {INK, SW} from './art';
+import {INK, InkStamp, SW} from './art';
 import {Shoe, Town} from './sets2';
 
 const G: React.FC<{id: string; stops: [number, string][]; x2?: number; y2?: number}> = ({id, stops, x2 = 0, y2 = 1}) => (
@@ -43,11 +43,11 @@ export const Register: React.FC<{stamp: number}> = ({stamp}) => (
       <text x={-440} y={0} fontFamily="Lora" fontSize={36} fill="#2a2420">Sitz: Herzogenaurach</text>
       <text x={-440} y={60} fontFamily="Lora" fontSize={36} fill="#2a2420">Inhaber: Adolf und Rudolf Dassler</text>
       {Array.from({length: 4}, (_, i) => <line key={i} x1={-440} x2={440} y1={130 + i * 44} y2={130 + i * 44} stroke="#8c826d" strokeWidth={8} />)}
-      {stamp > 0.01 && <g transform={`translate(230 330) rotate(-12) scale(${2.2 - 1.2 * stamp})`} opacity={Math.min(1, stamp * 1.5)}>
+      {stamp > 0.01 && <g transform={`translate(230 330) rotate(-12) scale(${2.2 - 1.2 * stamp})`} opacity={Math.min(1, stamp * 1.5)}><InkStamp seed={5}>
         <rect x={-190} y={-62} width={380} height={124} rx={10} fill="none" stroke="#c8262c" strokeWidth={8} />
         <text y={-8} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={50} fill="#c8262c">1. JULI 1924</text>
         <text y={40} textAnchor="middle" fontFamily="Oswald" fontWeight={600} fontSize={30} fill="#c8262c">EINGETRAGEN</text>
-      </g>}
+      </InkStamp></g>}
     </g>
   </g>
 );

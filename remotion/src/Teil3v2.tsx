@@ -134,7 +134,7 @@ const S23: React.FC<P> = ({d}) => { const t = useT(); const j = useIn(0.1, 2.4, 
 const S24: React.FC<P> = ({d}) => { const s = usePop(0.4, 13);
   return <Fx d={d} at={[960, 600]} base={1.15} push={0.08} whip={-1}><Svg><Town river={false} /><rect width={1920} height={1080} fill="#4a4a60" opacity={0.3} />
     <g transform="translate(620 1040)"><Adult who="gi" face={{mouth: 'flat', look: 6}} /></g><g transform="translate(960 1040)"><Adult who="rudolf" face={{mouth: 'frown', brow: 'sad', look: -6}} /></g><g transform="translate(1300 1040)"><g transform="scale(-1 1)"><Adult who="gi" face={{mouth: 'flat', look: 6}} /></g></g>
-    <Stamp text="FESTGENOMMEN" x={960} y={240} scale={s > 0.01 ? (2 - s) * 0.75 : 0} rot={-6} size={72} /></Svg></Fx>; };
+    <Stamp text="FESTGENOMMEN" x={1360} y={230} scale={s > 0.01 ? (2 - s) * 0.75 : 0} rot={-6} size={72} /></Svg></Fx>; };
 // 25 he's convinced you betrayed him
 const S25: React.FC<P> = ({d}) => { const p = usePop(0.3); return <Fx d={d} at={[760, 520]} base={1.2} push={0.08}><Svg><rect width={1920} height={1080} fill="#8a8a90" />
   <g transform="translate(682 1100)"><Adult who="rudolf" face={{mouth: 'frown', brow: 'angry', look: 10}} /></g><Bars />
@@ -144,7 +144,7 @@ const S25: React.FC<P> = ({d}) => { const p = usePop(0.3); return <Fx d={d} at={
 const S26: React.FC<P> = ({d}) => { const s = usePop(0.4, 13); return <Fx d={d} at={[960, 540]} push={0.06} whip={1}><Svg><Desk>
   <text x={0} y={-160} textAnchor="middle" fontFamily="Permanent Marker" fontSize={150} fill="#2a2420">Verrat?</text>
   {Array.from({length: 5}, (_, i) => <line key={i} x1={-460} x2={460} y1={-40 + i * 50} y2={-40 + i * 50} stroke="#8c826d" strokeWidth={9} />)}</Desk>
-  <Stamp text="NIE BEWIESEN" x={1060} y={640} scale={s > 0.01 ? (2 - s) * 0.85 : 0} rot={-8} size={80} /></Svg></Fx>; };
+  <Stamp text="NIE BEWIESEN" x={1150} y={850} scale={s > 0.01 ? (2 - s) * 0.85 : 0} rot={-8} size={80} /></Svg></Fx>; };
 // 27 for Rudolf it's the truth
 const S27: React.FC<P> = ({d}) => <Fx d={d} at={[960, 540]} push={0.08}><RudiEyes /><Svg><Pop text="FÜR RUDOLF: DIE WAHRHEIT" x={960} y={830} at={0.15} size={90} rot={0} /></Svg></Fx>;
 // 28 you carry on

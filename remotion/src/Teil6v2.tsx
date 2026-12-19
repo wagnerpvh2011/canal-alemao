@@ -83,7 +83,7 @@ const S7: React.FC<P> = ({d}) => { const p = usePop(0.2, 12); return <Fx d={d} a
 const S8: React.FC<P> = ({d}) => <Fx d={d} at={[960, 640]} push={0.08} whip={-1}><Svg><Cemetery far={0.25} /><Corner text="HERZOGENAURACH · FRIEDHOF" /></Svg></Fx>;
 // 9 as far apart as possible
 const S9: React.FC<P> = ({d}) => { const f = useIn(0.1, 1.6, Easing.inOut(Easing.cubic)); const a = useIn(1.4, 2.0);
-  return <Fx d={d} at={[960, 640]} push={-0.04}><Svg><Cemetery far={0.25 + 0.75 * f} />
+  return <Fx d={d} at={[960, 640]} base={1.12} push={-0.04}><Svg><Cemetery far={0.25 + 0.75 * f} />
     <g opacity={a} stroke="#fff" strokeWidth={6} fill="none"><path d={`M${960 - (260 + 520) + 120} 700 L${960 + 780 - 120} 700`} strokeDasharray="20 12" />
       <path d="M300 680 l-30 20 l30 20 M1620 680 l30 20 l-30 20" /></g><Pop text="SO WEIT WIE MÖGLICH" x={960} y={600} at={1.5} size={80} rot={0} /></Svg></Fx>; };
 // 10 only in 2009 ...
@@ -92,7 +92,7 @@ const S10: React.FC<P> = ({d}) => <Fx d={d} at={[960, 540]} push={0.08} flash><S
 const S11: React.FC<P> = ({d}) => { const t = useT(); const bx = 960 + Math.sin(t * 2.4) * 520, by = 860 - Math.abs(Math.sin(t * 4.8)) * 140;
   return <Fx d={d} at={[960, 700]} push={0.06} whip={1}><Svg><Pitch rain={false} />
     {[0, 1, 2, 3, 4, 5].map((i) => { const x = 260 + i * 280 + Math.sin(t * 1.5 + i) * 60; return <g key={i} transform={`translate(${x} 960) scale(${i % 2 ? -1 : 1} 1)`}><Figure ph={t * 9 + i} s={0.55} color={i % 2 ? '#a3262c' : '#2f3a8a'} /></g>; })}
-    <circle cx={bx} cy={by} r={24} fill="#f4f4f4" stroke={INK} strokeWidth={5} /><Label text="ADIDAS + PUMA" x={960} y={200} tx={960} ty={560} at={0.3} /></Svg></Fx>; };
+    <circle cx={bx} cy={by} r={24} fill="#f4f4f4" stroke={INK} strokeWidth={5} /><Label text="ADIDAS + PUMA" x={960} y={200} tx={960} ty={680} at={0.3} /></Svg></Fx>; };
 // 12 mixed teams
 const S12: React.FC<P> = ({d}) => <Fx d={d} at={[960, 600]} base={1.2} push={0.06}><Svg><Pitch rain={false} />
   {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${520 + i * 220} 980)`}><Figure ph={0.2 + i} gait="walk" s={0.55} color={i % 2 ? '#a3262c' : '#2f3a8a'} /></g>)}

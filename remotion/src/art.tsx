@@ -352,13 +352,33 @@ export const Bubble: React.FC<{text: string; x: number; y: number; w: number; ta
   </g>
 );
 
+// worn rubber-stamp look: rough edges + ink gaps (wrap any red stamp in <InkStamp>)
+export const InkStamp: React.FC<{children: React.ReactNode; seed?: number}> = ({children, seed = 3}) => {
+  const id = 'ink' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <g>
+      <defs>
+        <filter id={id} x="-20%" y="-30%" width="140%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves={2} seed={seed} result="warp" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale={5} xChannelSelector="R" yChannelSelector="G" result="rough" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves={2} seed={seed + 11} result="speck" />
+          <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.8" result="holes" />
+          <feComposite in="rough" in2="holes" operator="in" />
+        </filter>
+      </defs>
+      <g filter={`url(#${id})`}>{children}</g>
+    </g>
+  );
+};
 export const Stamp: React.FC<{text: string; x: number; y: number; scale: number; rot?: number; color?: string; size?: number}> = ({text, x, y, scale, rot = -8, color = '#c8262c', size = 64}) => {
   const w = text.length * size * 0.66 + 50;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`} opacity={scale > 0 ? 0.9 : 0}>
-      <rect x={-w / 2} y={-size * 0.85} width={w} height={size * 1.6} rx={14} fill="none" stroke={color} strokeWidth={9} />
-      <rect x={-w / 2 + 12} y={-size * 0.85 + 12} width={w - 24} height={size * 1.6 - 24} rx={8} fill="none" stroke={color} strokeWidth={3} />
-      <text x={0} y={size * 0.34} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={size} letterSpacing={6} fill={color}>{text}</text>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`} opacity={scale > 0 ? 0.92 : 0}>
+      <InkStamp seed={text.length}>
+        <rect x={-w / 2} y={-size * 0.85} width={w} height={size * 1.6} rx={14} fill="none" stroke={color} strokeWidth={9} />
+        <rect x={-w / 2 + 12} y={-size * 0.85 + 12} width={w - 24} height={size * 1.6 - 24} rx={8} fill="none" stroke={color} strokeWidth={3} />
+        <text x={0} y={size * 0.34} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={size} letterSpacing={6} fill={color}>{text}</text>
+      </InkStamp>
     </g>
   );
 };

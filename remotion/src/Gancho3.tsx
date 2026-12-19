@@ -58,8 +58,8 @@ export const NightNursery: React.FC<{rudi?: number; shadow?: number}> = ({rudi =
   <Svg><Parlour />
     <rect width={1920} height={1080} fill="#101a44" opacity={0.62} />
     <defs><radialGradient id="lampg"><stop offset={0} stopColor="#ffd98a" stopOpacity={0.55} /><stop offset={1} stopColor="#ffd98a" stopOpacity={0} /></radialGradient></defs><circle cx={1330} cy={700} r={560} fill="url(#lampg)" />
-    <g transform="translate(1330 780)" stroke={INK} strokeWidth={4}><rect x={-60} y={0} width={120} height={160} fill="#6b4a30" /><path d="M-50 -100 L50 -100 L70 -20 L-70 -20Z" fill="#f4d48a" /><rect x={-6} y={-20} width={12} height={20} fill="#3a2a20" /></g>
     {shadow > 0 && <g transform={`translate(1450 ${1180 - shadow * 120}) scale(2.4)`} opacity={0.85 * shadow}><g filter="url(#sil)"><Kid age="kid" /></g></g>}
+    <g transform="translate(1330 780)" stroke={INK} strokeWidth={4}><rect x={-60} y={0} width={120} height={160} fill="#6b4a30" /><path d="M-50 -100 L50 -100 L70 -20 L-70 -20Z" fill="#f4d48a" /><rect x={-6} y={-20} width={12} height={20} fill="#3a2a20" /></g>
     <Crib x={960} y={1000} /><g transform="translate(960 830) scale(0.95)"><Kid age="baby" face={{mouth: 'o'}} /></g><Crib x={960} y={1000} front />
     {rudi > 0 && <g transform={`translate(1430 ${1000 + (1 - rudi) * 420}) scale(0.85)`}><g transform="scale(-1 1)"><Kid age="kid" outfit="#6a4a2e" face={{mouth: 'grin', brow: 'angry', look: 7}} /></g></g>}
   </Svg>
@@ -135,9 +135,9 @@ const K: React.FC<P> = ({d}) => <Fx d={d} at={[1250, 700]} base={1.35} push={0.0
   <Svg><Label text="DEIN GROSSER BRUDER" x={1500} y={260} tx={1430} ty={520} at={0.2} /></Svg></Fx>;
 const L: React.FC<P> = ({d}) => { const p = usePop(0.05, 9);
   return <Fx d={d} at={[1430, 860]} base={2.1} push={0.05} flash shake={[[0, 0.45, 20]]}><Svg><SilDefs /></Svg><NightNursery rudi={1} />
-    <Svg>{p > 0.01 && <text x={1430} y={640} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={120} fill="#fff" stroke={INK} strokeWidth={14} paintOrder="stroke" transform={`translate(1430 640) scale(${p}) translate(-1430 -640)`}>RUDOLF</text>}</Svg></Fx>; };
+    <Svg>{p > 0.01 && <text x={1250} y={640} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={120} fill="#fff" stroke={INK} strokeWidth={14} paintOrder="stroke" transform={`translate(1250 640) scale(${p}) translate(-1250 -640)`}>RUDOLF</text>}</Svg></Fx>; };
 const M: React.FC<P> = ({d}) => { const a = usePop(0.0, 9), b = usePop(0.35, 9), c = usePop(0.7, 9); const o = useIn(d - 0.5, d);
-  return <AbsoluteFill style={{background: '#0c0b0e'}}><Svg>
+  return <AbsoluteFill style={{background: '#0c0b0e'}}><AbsoluteFill style={{filter: 'blur(6px) brightness(0.35)'}}><NightNursery rudi={1} /></AbsoluteFill><Svg>
     {a > 0.01 && <text x={960} y={400} textAnchor="middle" fontFamily="Oswald" fontWeight={500} fontSize={64} fill="#b8ab8e" letterSpacing={6} transform={`translate(960 400) scale(${a}) translate(-960 -400)`}>WAS WÄRE, WENN DU ALS</text>}
     {b > 0.01 && <text x={960} y={590} textAnchor="middle" fontFamily="Pirata One" fontSize={190} fill="#f1e8d4" transform={`translate(960 560) scale(${b}) translate(-960 -560)`}>Adi Dassler</text>}
     {c > 0.01 && <text x={960} y={720} textAnchor="middle" fontFamily="Oswald" fontWeight={500} fontSize={64} fill="#b8ab8e" letterSpacing={6} transform={`translate(960 700) scale(${c}) translate(-960 -700)`}>GEBOREN WÄRST?</text>}
