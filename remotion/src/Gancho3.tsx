@@ -54,11 +54,11 @@ export const Rewind: React.FC<{t: number}> = ({t}) => <g>
 </g>;
 
 // ---------- sets ----------
-export const NightNursery: React.FC<{rudi?: number; shadow?: number}> = ({rudi = 0, shadow = 0}) => (
+export const NightNursery: React.FC<{rudi?: number; shadow?: number; shadowScale?: number}> = ({rudi = 0, shadow = 0, shadowScale = 2.4}) => (
   <Svg><Parlour />
     <rect width={1920} height={1080} fill="#101a44" opacity={0.62} />
     <defs><radialGradient id="lampg"><stop offset={0} stopColor="#ffd98a" stopOpacity={0.55} /><stop offset={1} stopColor="#ffd98a" stopOpacity={0} /></radialGradient></defs><circle cx={1330} cy={700} r={560} fill="url(#lampg)" />
-    {shadow > 0 && <g transform={`translate(1450 ${1180 - shadow * 120}) scale(2.4)`} opacity={0.85 * shadow}><g filter="url(#sil)"><Kid age="kid" /></g></g>}
+    {shadow > 0 && <g transform={`translate(1450 ${1180 - shadow * 120}) scale(${shadowScale})`} opacity={0.85 * shadow}><g filter="url(#sil)"><Kid age="kid" /></g></g>}
     <g transform="translate(1330 780)" stroke={INK} strokeWidth={4}><rect x={-60} y={0} width={120} height={160} fill="#6b4a30" /><path d="M-50 -100 L50 -100 L70 -20 L-70 -20Z" fill="#f4d48a" /><rect x={-6} y={-20} width={12} height={20} fill="#3a2a20" /></g>
     <Crib x={960} y={1000} /><g transform="translate(960 830) scale(0.95)"><Kid age="baby" face={{mouth: 'o'}} /></g><Crib x={960} y={1000} front />
     {rudi > 0 && <g transform={`translate(1430 ${1000 + (1 - rudi) * 420}) scale(0.85)`}><g transform="scale(-1 1)"><Kid age="kid" outfit="#6a4a2e" face={{mouth: 'grin', brow: 'angry', look: 7}} /></g></g>}

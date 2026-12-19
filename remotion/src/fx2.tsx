@@ -24,7 +24,7 @@ export const Figure: React.FC<{ph: number; gait?: 'run' | 'walk'; color?: string
   };
   const arm = (o: number) => {
     const a = -Math.sin(ph + o) * A * 0.9, elbow = lim(sh[0], sh[1], 110, a + Math.PI * 0 + lean);
-    const hand = lim(elbow[0], elbow[1], 100, a + (run ? -1.4 : -0.3) + lean);
+    const hand = lim(elbow[0], elbow[1], 100, a + (run ? 1.5 : 0.35) + lean); // forearm bends FORWARD (+x = facing direction)
     return <path d={`M${sh[0]} ${sh[1]} L${elbow[0]} ${elbow[1]} L${hand[0]} ${hand[1]}`} />;
   };
   // ground contact: shift down so the lowest foot touches y=0 roughly
@@ -36,6 +36,7 @@ export const Figure: React.FC<{ph: number; gait?: 'run' | 'walk'; color?: string
         <g strokeWidth={62}>{leg(0)}</g><g strokeWidth={46}>{arm(Math.PI)}</g>
       </g>
       <circle cx={sh[0] + Math.sin(lean) * 70} cy={sh[1] - 78} r={58} fill={color} stroke="none" />
+      <path d={`M${sh[0] + Math.sin(lean) * 70 + 50} ${sh[1] - 92} L${sh[0] + Math.sin(lean) * 70 + 76} ${sh[1] - 70} L${sh[0] + Math.sin(lean) * 70 + 50} ${sh[1] - 60}Z`} fill={color} stroke="none" />
       {helmet && <path d={`M${sh[0] - 70} ${sh[1] - 80} Q${sh[0]} ${sh[1] - 175} ${sh[0] + 75} ${sh[1] - 80}Z`} fill={color} stroke="none" />}
     </g>
   );

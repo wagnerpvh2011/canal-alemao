@@ -28,6 +28,16 @@ Uma linha por frase/corte, com estas colunas:
 - **Direção de tela**: quem vai/avança na história vai da esquerda → direita em toda a sequência; voltar no tempo = direita → esquerda.
 - **Quadro 0 é a capa**: primeira imagem composta, nunca preta, branca ou com flash.
 
+## 2b. Zoom sem cortar mal (regra do usuário)
+Quanto mais perto a câmera, mais fácil cortar coisas de um jeito estranho. Para todo plano com zoom > 1,2 ou movimento:
+- **Onde cortar a pessoa**: close = no peito/ombros; médio = na cintura/coxa; nunca nas juntas (pescoço, cotovelo, joelho, tornozelo, pulso) nem logo acima da cabeça (deixar ar acima da cabeça). Rosto e olhos nunca cortados (exceto close extremo proposital dos olhos).
+- **Objetos importantes** (sapato, mapa, carimbo, berço, letreiro) inteiros no quadro ou cortados claramente de propósito; letreiros e textos do cenário nunca cortados no meio da palavra.
+- **Etiquetas/setas**: a seta aponta para o alvo **dentro do quadro depois do zoom**; o texto da etiqueta não cobre outro texto (ex.: placa "BERLIN 1936") nem rostos. Se o alvo se mexe, a etiqueta acompanha (colocar dentro do `Move`).
+- **Escala dos personagens**: não reaproveitar um tamanho de figura pensado para outro enquadramento (ex.: corredor que era pequeno no plano aberto fica gigante com zoom 1,25). Ajustar `s` da figura para o plano.
+- **Sombra/silhuetas grandes**: cabeça da sombra dentro do quadro.
+- **Conferir sempre 3 quadros por plano (começo, meio, fim)** em folha de contato antes do render final; é no começo e no fim de um movimento que os cortes estranhos aparecem.
+- Personagem de perfil (Figure): antebraço dobrado para FRENTE e nariz no sentido do movimento; senão parece andar/correr de costas.
+
 ## 3. Movimento dentro do plano (shot-director, resumido)
 Escolher pelo sentimento:
 - Normal/informação → **parado** (padrão quando a ação já se move: agulha, corredor, mapa rachando).
@@ -67,4 +77,5 @@ Som: nada de whoosh em cada corte (regra do canal: 2–3 por parte, ganho 0.12).
 - [ ] Flashes ≤ 3 e só em revelações; quadro 0 limpo.
 - [ ] Momento parado presente antes da revelação.
 - [ ] Cada lugar novo tem plano de geografia/título.
+- [ ] Folha de contato com começo/meio/fim de cada plano: nada cortado nas juntas, cabeça com ar, objetos e letreiros inteiros, setas no alvo.
 - [ ] Medir (opcional, `reav` no mp4 final): duração média dos planos e cortes/min por trecho; comparar com a referência (média 3,0 s; 1,5 s nos primeiros 30 s).

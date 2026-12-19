@@ -43,15 +43,16 @@ const S2: React.FC<P> = () => { const t = useT(); return <><Move z={[1.05, 1.05]
 // 3 · geography: pull out from Adi at the tub (1.45) to the whole laundry (1.0) in 1.4 s, then hold; city title after the move lands
 const S3: React.FC<P> = ({d}) => { const t = useT(); void d;
   return <><Move z={[1.45, 1]} c={[[1250, 640], [960, 540]]} t={[0, 1.4]} ease={EO}><Svg><Washroom k={1} t={t} /><g transform="translate(1250 1040)"><Adult who="adi" outfit="apron" face={{mouth: 'smile', look: -6}} /></g></Svg></Move>
-    <Svg><City name="HERZOGENAURACH" sub="FRANKEN · 1920" x={760} y={190} at={0.9} /><Label text="MAMAS WASCHKÜCHE" x={520} y={440} tx={520} ty={760} at={1.2} rot={2} /><Corner text="ADI DASSLER · HERZOGENAURACH" /></Svg></>; };
+    <Svg><City name="HERZOGENAURACH" sub="FRANKEN · 1920" x={700} y={140} at={0.9} /><Label text="MAMAS WASCHKÜCHE" x={520} y={440} tx={520} ty={760} at={1.2} rot={2} /><Corner text="ADI DASSLER · HERZOGENAURACH" /></Svg></>; };
 // 4 · tracking close on the spikes: camera keeps pace (feet stay put), the track streaks right->left = running left->right
 const S4: React.FC<P> = () => { const t = useT(); return <><Move z={[1, 1]} t={[0, 1]}><Spikes t={t} /></Move><Svg><Label text="DEINE SPIKES" x={1500} y={260} tx={1250} ty={700} at={0.25} /></Svg></>; };
 // 5 · wide stadium, same screen direction: truck right with the runner (x 200->1040), runner small = scale of the stadium
-const S5: React.FC<P> = ({d}) => { const t = useT(); const x = 200 + t * 620;
-  return <><Move z={[1.25, 1.25]} c={[[760, 600], [1160, 600]]} t={[0, d]} ease={(q) => q}><Svg><SilDefs /><Stadium t={t} banner />
+const S5: React.FC<P> = ({d}) => { const t = useT(); const x = 260 + t * 700;
+  return <><Move z={[1.12, 1.12]} c={[[820, 560], [1100, 560]]} t={[0, d]} ease={(q) => q}><Svg><SilDefs /><Stadium t={t} banner />
     <rect width={1920} height={1080} fill="#ff7a2a" opacity={0.35} style={{mixBlendMode: 'multiply'}} /><ellipse cx={1500} cy={520} rx={260} ry={260} fill="#ffd27a" opacity={0.55} />
-    <g transform={`translate(${x} 1010)`}><Figure ph={t * 11} gait="run" s={1.15} color="#1a1420" /></g></Svg></Move>
-    <Svg><Label text="DER SCHNELLSTE MANN DER WELT" x={1250} y={150} tx={960} ty={470} at={0.25} size={30} /><Corner text="BERLIN · 1936" /></Svg></>; };
+    <g transform={`translate(${x} 1000)`}><Figure ph={t * 11} gait="run" s={0.62} color="#1a1420" /></g>
+    <Label text="DER SCHNELLSTE MANN DER WELT" x={1250} y={380} tx={x + 60} ty={600} at={0.25} size={30} /></Svg></Move>
+    <Svg><Corner text="BERLIN · 1936" /></Svg></>; };
 // 6 · overhead map, static; WHEN the crack finishes (1.3 s) one slow push 1.0->1.08 onto the river
 const S6: React.FC<P> = ({d}) => { const k = useIn(0.15, 1.3, EO);
   return <><Move z={[1, 1.08]} t={[1.3, d]} ease={EO}><Svg><OldTownMap split={k} /></Svg></Move>
@@ -80,14 +81,14 @@ const Future: React.FC<{factory?: boolean}> = ({factory}) => { const a = useIn(0
 const S11: React.FC<P> = () => <Future />;
 const S12: React.FC<P> = () => <Future factory />;
 // 13 · curiosity: pan right from the crib to the empty dark beside it (1.2 s), stop; a shadow grows into the stopped frame
-const S13: React.FC<P> = ({d}) => { const sh = useIn(0.9, d); return <Move z={[1.45, 1.45]} c={[[960, 700], [1400, 700]]} t={[0, 1.2]}><Svg><SilDefs /></Svg><NightNursery shadow={sh} /></Move>; };
+const S13: React.FC<P> = ({d}) => { const sh = useIn(0.9, d); return <Move z={[1.45, 1.45]} c={[[960, 700], [1400, 700]]} t={[0, 1.2]}><Svg><SilDefs /></Svg><NightNursery shadow={sh} shadowScale={1.8} /></Move>; };
 // 14 · camera LOCKED (the pan already stopped here); the subject moves: he pops up beside the crib in 0.5 s, label after he lands
 const S14: React.FC<P> = () => { const r = useIn(0.1, 0.6, Easing.out(Easing.back(1.4)));
   return <><Move z={[1.8, 1.8]} c={[[1430, 780], [1430, 780]]} t={[0, 1]}><Svg><SilDefs /></Svg><NightNursery rudi={r} /></Move>
   <Svg><Label text="DEIN GROSSER BRUDER" x={1480} y={190} tx={1120} ty={440} at={0.75} /></Svg></>; };
 // 15 · static close, the name lands
 const S15: React.FC<P> = () => { const p = usePop(0.05, 9);
-  return <><Move z={[2.8, 2.8]} c={[[1430, 800], [1430, 800]]} t={[0, 1]}><Svg><SilDefs /></Svg><NightNursery rudi={1} /></Move>
+  return <><Move z={[3.4, 3.4]} c={[[1441, 830], [1441, 830]]} t={[0, 1]}><Svg><SilDefs /></Svg><NightNursery rudi={1} /></Move>
     <Svg>{p > 0.01 && <text x={400} y={640} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={150} fill="#fff" stroke={INK} strokeWidth={16} paintOrder="stroke" transform={`translate(400 640) scale(${p}) translate(-400 -640)`}>RUDOLF</text>}</Svg></>; };
 // 16 · title over the darkened nursery; slow pull out 1.15->1.0 under the words
 const S16: React.FC<P> = ({d}) => { const a = usePop(0.0, 9), b = usePop(0.35, 9), c = usePop(0.7, 9); const o = useIn(d - 0.5, d);
