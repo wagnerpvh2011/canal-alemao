@@ -2,9 +2,9 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import './fonts';
-import {Adult, INK} from './art';
+import {INK} from './art';
 import {Figure} from './fx2';
-import {Rim, ShoeOutline, SilDefs} from './Gancho3';
+import {Rim, SilDefs} from './Gancho3';
 
 type Th = {key: string; title: string; name: string; handle: string; tag: string; bg: string; fg: string; sub: string; pal: [string, string][]; fonts: string};
 export const THEMES: Th[] = [
@@ -73,8 +73,8 @@ export const Banner: React.FC<{v: number}> = ({v}) => <g>
     <g key={0}><rect width={2560} height={423} fill="url(#b0)" /><defs>{G('b0', '#0a1028', '#1d2a5a')}</defs><ellipse cx={1280} cy={470} rx={1300} ry={200} fill="url(#b0g)" /><defs><radialGradient id="b0g"><stop offset={0} stopColor="#ff9a3c" stopOpacity={0.55} /><stop offset={1} stopColor="#ff9a3c" stopOpacity={0} /></radialGradient></defs>{walkers('#0b0812', '#ff9a3c')}</g>,
     <g key={1}><rect width={2560} height={423} fill="url(#b1)" /><defs>{G('b1', '#5b2a86', '#ff8a3d')}</defs><circle cx={1900} cy={380} r={120} fill="#ffe2a8" opacity={0.9} /><rect y={360} width={2560} height={63} fill="#1d1030" />{walkers('#1d1030')}</g>,
     <g key={2}><rect width={2560} height={423} fill="#0c2a2e" /><Lines w={2560} h={423} o={0.2} />{[60, 210, 330].map((y) => <rect key={y} y={y} width={2560} height={8} fill="#fff" opacity={0.1} />)}{walkers('#3fd0c4')}
-      <text x={560} y={380} fontFamily="Oswald" fontWeight={600} fontSize={40} fill="#ff7a2f">▶ PLAY  00:00:07</text><text x={2000} y={380} textAnchor="end" fontFamily="Oswald" fontWeight={600} fontSize={40} fill="#fff" opacity={0.7}>SP · 1924</text></g>,
-    <g key={3}><rect width={2560} height={423} fill="#e9dcc0" />{[[-1000, -4, 'ADI'], [-760, 5, '1900'], [760, -3, '1770'], [1000, 4, '???']].map(([x, r, c], i) => <g key={i} transform={`translate(${1280 + (x as number)} 215) rotate(${r})`}>
+      <text x={560} y={380} fontFamily="Oswald" fontWeight={600} fontSize={40} fill="#ff7a2f">▶ PLAY  00:00:07</text><text x={2000} y={380} textAnchor="end" fontFamily="Oswald" fontWeight={600} fontSize={40} fill="#fff" opacity={0.7}>SP · 18??</text></g>,
+    <g key={3}><rect width={2560} height={423} fill="#e9dcc0" />{[[-1000, -4, '1350'], [-760, 5, '1789'], [760, -3, '1916'], [1000, 4, '???']].map(([x, r, c], i) => <g key={i} transform={`translate(${1280 + (x as number)} 215) rotate(${r})`}>
       <rect x={-95} y={-130} width={190} height={240} fill="#fbf7ec" stroke={INK} strokeWidth={4} /><rect x={-78} y={-113} width={156} height={160} fill={['#b8a27a', '#8fa0a8', '#a89a7a', '#7a8a6a'][i]} />
       <clipPath id={`bp${i}`}><rect x={-78} y={-113} width={156} height={160} /></clipPath><g clipPath={`url(#bp${i})`}><g transform="translate(0 0) scale(0.55)"><Bust fill="#4a3a28" /></g></g><text y={90} textAnchor="middle" fontFamily="Permanent Marker" fontSize={28} fill={INK}>{c}</text></g>)}</g>,
     <g key={4}><rect width={2560} height={423} fill="#08122b" />{Array.from({length: 60}, (_, i) => <circle key={i} cx={(i * 397) % 2560} cy={(i * 131) % 400} r={i % 4 === 0 ? 3 : 1.6} fill="#e8f2ff" opacity={0.6} />)}
@@ -84,38 +84,49 @@ export const Banner: React.FC<{v: number}> = ({v}) => <g>
   <g transform="translate(1280 190)"><Logo v={v} s={1.05} /></g>
 </g>;
 
-// ---------- thumbnail art, 1280 x 720 ----------
-const Bro: React.FC<{who: 'adi' | 'rudolf'; x: number; look: number; flip?: boolean; s?: number; y?: number}> = ({who, x, look, s = 2.3, y = 1560}) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}><Adult who={who} outfit={who === 'adi' ? 'shirt' : 'suit'} face={{mouth: 'frown', brow: 'angry', look}} /></g>);
-const BigT: React.FC<{x: number; y: number; size: number; c?: string; sw?: number; anchor?: 'start' | 'middle' | 'end'; children: React.ReactNode; rot?: number; font?: string}> = ({x, y, size, c = '#fff', sw = 14, anchor = 'middle', children, rot = -3, font = 'Oswald'}) =>
-  <text x={x} y={y} transform={`rotate(${rot} ${x} ${y})`} textAnchor={anchor} fontFamily={font} fontWeight={700} fontSize={size} fill={c} stroke={INK} strokeWidth={sw} paintOrder="stroke">{children}</text>;
+// ---------- channel thumbnail template (no episode content): "DU" + lives from other eras ----------
+const BigT: React.FC<{x: number; y: number; size: number; c?: string; sw?: number; children: React.ReactNode; rot?: number}> = ({x, y, size, c = '#fff', sw = 14, children, rot = -3}) =>
+  <text x={x} y={y} transform={`rotate(${rot} ${x} ${y})`} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={size} fill={c} stroke={INK} strokeWidth={sw} paintOrder="stroke">{children}</text>;
+type HatK = 'crown' | 'top' | 'helmet' | 'cap';
+const Hat: React.FC<{k: HatK; fill: string}> = ({k, fill}) => <g fill={fill}>{{
+  crown: <path d="M-62 -105 L-62 -165 L-32 -130 L0 -175 L32 -130 L62 -165 L62 -105Z" />,
+  top: <g><rect x={-80} y={-122} width={160} height={16} rx={6} /><rect x={-52} y={-205} width={104} height={90} rx={6} /></g>,
+  helmet: <path d="M-78 -80 Q-78 -175 0 -178 Q78 -175 78 -80 L92 -78 L-92 -78Z" />,
+  cap: <path d="M-70 -95 Q-60 -170 10 -165 Q70 -160 70 -100 L120 -92 L-70 -88Z" />,
+}[k]}</g>;
+const Person: React.FC<{hat?: HatK; fill: string; hatFill?: string; dash?: boolean; stroke?: string}> = ({hat, fill, hatFill, dash, stroke}) =>
+  <g><Bust fill={fill} stroke={stroke} dash={dash} />{hat && <g stroke={stroke} strokeWidth={dash ? 7 : 0} strokeDasharray={dash ? '16 10' : undefined}><Hat k={hat} fill={hatFill ?? fill} /></g>}</g>;
+const LIVES: [HatK, number][] = [['crown', 250], ['top', 470], ['helmet', 810], ['cap', 1030]];
 export const Thumb: React.FC<{v: number}> = ({v}) => [
-  <g key={0}><rect width={1280} height={720} fill="#0e1530" /><rect width={640} height={720} fill="#1a2c66" /><rect x={640} width={640} height={720} fill="#4a1420" />
-    <Rim c="#ff9a3c"><Bro who="adi" x={320} look={8} /></Rim><Rim c="#ff5a4e"><Bro who="rudolf" x={960} look={-8} /></Rim>
-    <path d="M640 190 L610 300 L660 420 L620 720" stroke="#fff" strokeWidth={10} fill="none" />
-    <BigT x={640} y={130} size={120}>BRÜDER. FEINDE.</BigT>
-    <g transform="translate(150 560) rotate(-4)"><rect x={-70} y={-48} width={140} height={66} rx={8} fill="#fbf9f2" stroke={INK} strokeWidth={5} /><text y={5} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={48} fill={INK}>DU</text></g></g>,
-  <g key={1}><rect width={1280} height={720} fill="url(#t1)" /><defs>{G('t1', '#5b2a86', '#ff8a3d')}</defs><circle cx={640} cy={560} r={210} fill="#ffe2a8" /><rect y={560} width={1280} height={160} fill="#1d1030" />
-    <path d="M560 720 Q640 620 600 560 L680 560 Q700 620 720 720Z" fill="#3a5f9a" opacity={0.9} />
-    <g transform="translate(470 600) scale(-0.5 0.5)"><Figure ph={0.6} gait="walk" color="#140a20" /></g><g transform="translate(810 600) scale(0.5)"><Figure ph={2.4} gait="walk" color="#140a20" /></g>
-    <text x={640} y={140} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={118} fill="#fff" letterSpacing={10} style={{filter: 'drop-shadow(0 4px 10px rgba(0,0,0,.5))'}}>2 BRÜDER</text>
-    <text x={640} y={215} textAnchor="middle" fontFamily="Oswald" fontWeight={500} fontSize={54} fill="#ffe2a8" letterSpacing={16}>1 STADT · 1 FLUSS</text></g>,
-  <g key={2}><rect width={1280} height={720} fill="#0c2a2e" /><Bro who="rudolf" x={900} look={-10} s={2.5} y={1640} /><rect width={1280} height={720} fill="#0c2a2e" opacity={0.25} />
-    <g transform="translate(330 1450) scale(1.9)"><Adult who="adi" face={{mouth: 'o', brow: 'up', look: 10}} /></g><Lines w={1280} h={720} o={0.16} />
-    {[120, 430].map((y) => <rect key={y} y={y} width={1280} height={14} fill="#fff" opacity={0.12} />)}
-    <text x={60} y={90} fontFamily="Oswald" fontWeight={700} fontSize={60} fill="#fff">◀◀ REW</text><text x={1220} y={690} textAnchor="end" fontFamily="Oswald" fontWeight={600} fontSize={46} fill="#ff7a2f">1948</text>
-    <RGB>{(c) => <text x={640} y={300} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={100} fill={c} transform="rotate(-3 640 300)">DEIN BRUDER?</text>}</RGB></g>,
+  <g key={0}><rect width={1280} height={720} fill="#0e1530" /><ellipse cx={640} cy={720} rx={520} ry={330} fill="url(#th0)" /><defs><radialGradient id="th0"><stop offset={0} stopColor="#ff9a3c" stopOpacity={0.6} /><stop offset={1} stopColor="#ff9a3c" stopOpacity={0} /></radialGradient></defs>
+    {LIVES.map(([k, x]) => <g key={k} transform={`translate(${x} 560) scale(1.05)`} opacity={0.55}><Person hat={k} fill="#1c2750" /></g>)}
+    <Rim><g transform="translate(640 560) scale(1.6)"><Person fill="#0b0812" /></g></Rim>
+    <g transform="translate(640 400) rotate(-4)"><rect x={-75} y={-50} width={150} height={70} rx={8} fill="#fbf9f2" stroke={INK} strokeWidth={5} /><text y={8} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={50} fill={INK}>DU</text></g>
+    <BigT x={640} y={140} size={120}>WER WÄRST DU?</BigT></g>,
+  <g key={1}><rect width={1280} height={720} fill="url(#t1)" /><defs>{G('t1', '#5b2a86', '#ff8a3d')}</defs><circle cx={640} cy={600} r={230} fill="#ffe2a8" /><rect y={600} width={1280} height={120} fill="#1d1030" />
+    {LIVES.map(([k, x]) => <g key={k} transform={`translate(${x} 640) scale(0.95)`}><Person hat={k} fill="#2a1640" /></g>)}
+    <g transform="translate(640 640) scale(1.3)"><Person fill="#1d1030" /></g>
+    <text x={640} y={140} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={104} fill="#fff" letterSpacing={12} style={{filter: 'drop-shadow(0 4px 10px rgba(0,0,0,.5))'}}>EIN LEBEN</text>
+    <text x={640} y={215} textAnchor="middle" fontFamily="Oswald" fontWeight={500} fontSize={52} fill="#ffe2a8" letterSpacing={16}>DAS DEINS SEIN KÖNNTE</text></g>,
+  <g key={2}><rect width={1280} height={720} fill="#0c2a2e" />
+    {LIVES.map(([k, x]) => <g key={k} transform={`translate(${x} 640)`} opacity={0.75}><Person hat={k} fill="#3fd0c4" /></g>)}
+    <g transform="translate(640 640) scale(1.4)"><g transform="translate(-6 0)"><Person fill="#ff3b5c" /></g><g transform="translate(6 0)"><Person fill="#3fd0c4" /></g><Person fill="#f6f1e4" /></g>
+    <Lines w={1280} h={720} o={0.18} />{[150, 470].map((y) => <rect key={y} y={y} width={1280} height={14} fill="#fff" opacity={0.12} />)}
+    <text x={60} y={90} fontFamily="Oswald" fontWeight={700} fontSize={60} fill="#fff">◀◀ REW</text><text x={1220} y={690} textAnchor="end" fontFamily="Oswald" fontWeight={600} fontSize={46} fill="#ff7a2f">18??</text>
+    <RGB>{(c) => <text x={640} y={250} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={110} fill={c} transform="rotate(-3 640 250)">SPUL ZURÜCK</text>}</RGB></g>,
   <g key={3}><rect width={1280} height={720} fill="#e9dcc0" /><rect x={40} y={40} width={1200} height={640} fill="none" stroke="#6b5536" strokeWidth={3} strokeDasharray="6 8" />
-    {[[330, -5, 'adi', 'Adi'], [950, 6, 'rudolf', 'Rudolf']].map(([x, r, w, c], i) => <g key={i} transform={`translate(${x} 400) rotate(${r})`}>
-      <rect x={-210} y={-260} width={420} height={500} fill="#fbf7ec" stroke={INK} strokeWidth={5} /><clipPath id={`tc${i}`}><rect x={-185} y={-235} width={370} height={370} /></clipPath><rect x={-185} y={-235} width={370} height={370} fill="#b8a27a" />
-      <g clipPath={`url(#tc${i})`} style={{filter: 'sepia(0.8)'}}><g transform="translate(0 820) scale(1.9)"><Adult who={w as 'adi'} face={{mouth: 'flat', brow: 'angry', look: i ? -6 : 6}} /></g></g>
-      <text y={200} textAnchor="middle" fontFamily="Permanent Marker" fontSize={46} fill={INK}>{c}</text></g>)}
-    <g transform="translate(640 380) rotate(-14)" opacity={0.93}><rect x={-300} y={-70} width={600} height={140} rx={12} fill="none" stroke="#c8262c" strokeWidth={14} /><text y={38} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={110} fill="#c8262c" letterSpacing={6}>VERFEINDET</text></g>
-    <text x={640} y={110} textAnchor="middle" fontFamily="Lora" fontWeight={700} fontStyle="italic" fontSize={70} fill={INK}>Akte Dassler, 1948</text></g>,
-  <g key={4}><rect width={1280} height={720} fill="#08122b" /><circle cx={640} cy={640} r={360} fill="#1a3a7a" opacity={0.5} />
-    <g transform="translate(640 1400) scale(1.8)"><Adult who="adi" face={{mouth: 'o', brow: 'up', look: 0}} /></g>
-    <g transform="translate(640 360) rotate(-6) scale(0.95)" style={{filter: 'drop-shadow(0 0 12px #9cc8ff)'}} fill="rgba(200,225,255,0.15)" stroke="#e8f2ff" strokeWidth={8} strokeDasharray="18 11" strokeLinejoin="round"><ShoeOutline /></g>
-    <BigT x={640} y={120} size={100} c="#e8f2ff" rot={0}>WAS WÄRE, WENN …</BigT><BigT x={640} y={190} size={50} c="#ffcf5a" rot={0} sw={10}>… DU ADI DASSLER WÄRST?</BigT></g>,
+    {([['crown', 250, -6, '1350'], ['top', 640, 3, '1889'], ['helmet', 1030, -4, '1916']] as [HatK, number, number, string][]).map(([k, x, r, c], i) => <g key={i} transform={`translate(${x} 410) rotate(${r})`}>
+      <rect x={-165} y={-200} width={330} height={400} fill="#fbf7ec" stroke={INK} strokeWidth={5} /><rect x={-140} y={-175} width={280} height={280} fill={['#b8a27a', '#a89a7a', '#8fa0a8'][i]} />
+      <clipPath id={`tc${i}`}><rect x={-140} y={-175} width={280} height={280} /></clipPath><g clipPath={`url(#tc${i})`}><g transform="translate(0 30) scale(0.95)"><Person hat={k} fill="#4a3a28" /></g></g>
+      <text y={165} textAnchor="middle" fontFamily="Permanent Marker" fontSize={44} fill={INK}>{c}</text></g>)}
+    <g transform="translate(640 420) rotate(-14)" opacity={0.93}><rect x={-170} y={-70} width={340} height={140} rx={12} fill="none" stroke="#c8262c" strokeWidth={14} /><text y={38} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={110} fill="#c8262c" letterSpacing={6}>DU?</text></g>
+    <text x={640} y={140} textAnchor="middle" fontFamily="Lora" fontWeight={700} fontStyle="italic" fontSize={80} fill={INK}>Akte: Dein Leben</text></g>,
+  <g key={4}><rect width={1280} height={720} fill="#08122b" />{Array.from({length: 40}, (_, i) => <circle key={i} cx={(i * 397) % 1280} cy={(i * 131) % 720} r={i % 4 === 0 ? 3 : 1.6} fill="#e8f2ff" opacity={0.5} />)}
+    <circle cx={640} cy={640} r={330} fill="#1a3a7a" opacity={0.5} />
+    {LIVES.map(([k, x]) => <g key={k} transform={`translate(${x} 640) scale(0.95)`} style={{filter: 'drop-shadow(0 0 8px #9cc8ff)'}}><Person hat={k} fill="rgba(200,225,255,0.1)" stroke="#e8f2ff" dash /></g>)}
+    <g transform="translate(640 640) scale(1.35)" style={{filter: 'drop-shadow(0 0 10px #ffcf5a)'}}><Person fill="rgba(255,207,90,0.15)" stroke="#ffcf5a" dash /></g>
+    <text x={640} y={565} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={90} fill="#ffcf5a">?</text>
+    <BigT x={640} y={130} size={100} c="#e8f2ff" rot={0}>WAS WÄRE, WENN …</BigT><BigT x={640} y={205} size={50} c="#ffcf5a" rot={0} sw={10}>… DU JEMAND ANDERES WÄRST?</BigT></g>,
 ][v];
 
 // ---------- mini chapter card 1920x1080 ----------
@@ -123,10 +134,10 @@ export const Chapter: React.FC<{v: number}> = ({v}) => {
   const t = THEMES[v];
   const bg = [<rect key={0} width={1920} height={1080} fill="#0e1530" />, <g key={1}><rect width={1920} height={1080} fill="url(#c1)" /><defs>{G('c1', '#5b2a86', '#ff8a3d')}</defs></g>,
     <g key={2}><rect width={1920} height={1080} fill="#0c2a2e" /><Lines w={1920} h={1080} o={0.2} /></g>, <rect key={3} width={1920} height={1080} fill="#e9dcc0" />, <rect key={4} width={1920} height={1080} fill="#08122b" />][v];
-  const kap = ['KAPITEL II', 'KAPITEL II', '◀◀ KAPITEL II', 'Kapitel II', 'KAPITEL II'][v];
+  const kap = ['KAPITEL I', 'KAPITEL I', '◀◀ KAPITEL I', 'Kapitel I', 'KAPITEL I'][v];
   return <g>{bg}
     <text x={960} y={470} textAnchor="middle" fontFamily={v === 3 ? 'Lora' : 'Oswald'} fontStyle={v === 3 ? 'italic' : 'normal'} fontWeight={600} fontSize={90} fill={v === 3 ? '#c8262c' : v === 0 ? '#ff9a3c' : v === 2 ? '#ff7a2f' : v === 4 ? '#ffcf5a' : '#ffe2a8'} letterSpacing={v === 1 ? 30 : 8}>{kap}</text>
-    <text x={960} y={640} textAnchor="middle" fontFamily={v === 3 ? 'Lora' : 'Oswald'} fontWeight={700} fontSize={170} fill={v === 4 ? 'rgba(200,225,255,0.15)' : t.fg} stroke={v === 4 ? '#e8f2ff' : 'none'} strokeWidth={8} strokeDasharray={v === 4 ? '14 8' : undefined}>Gebrüder Dassler</text>
+    <text x={960} y={640} textAnchor="middle" fontFamily={v === 3 ? 'Lora' : 'Oswald'} fontWeight={700} fontSize={170} fill={v === 4 ? 'rgba(200,225,255,0.15)' : t.fg} stroke={v === 4 ? '#e8f2ff' : 'none'} strokeWidth={8} strokeDasharray={v === 4 ? '14 8' : undefined}>Die Geburt</text>
     {v === 0 && <rect x={760} y={690} width={400} height={8} fill="#ff9a3c" />}</g>;
 };
 
@@ -144,7 +155,7 @@ export const Board: React.FC<{v: number}> = ({v}) => {
       <text x={60} y={66} fontFamily="Oswald" fontWeight={700} fontSize={34} letterSpacing={4} fill={t.fg}>{t.title}</text>
       <text x={1860} y={66} textAnchor="end" fontFamily="Oswald" fontWeight={500} fontSize={26} fill={t.sub}>nome sugerido: {t.name} · {t.handle}</text>
       <Box x={60} y={92} w={1800} h={297} vb="0 0 2560 423" label="BANNER DO CANAL (área visível no computador)" c={t.sub}><Banner v={v} /></Box>
-      <Box x={60} y={450} w={960} h={540} vb="0 0 1280 720" label="THUMBNAIL (exemplo: Adi Dassler)" c={t.sub}><Thumb v={v} /></Box>
+      <Box x={60} y={450} w={960} h={540} vb="0 0 1280 720" label="THUMBNAIL DO CANAL (trailer / molde, sem episódio)" c={t.sub}><Thumb v={v} /></Box>
       <Box x={1075} y={450} w={330} h={330} vb="-200 -200 400 400" label="AVATAR" c={t.sub} round><clipPath id={`avc${v}`}><circle r={200} /></clipPath><g clipPath={`url(#avc${v})`}><Avatar v={v} /></g></Box>
       {/* youtube row mock */}
       <rect x={1075} y={830} width={330} height={160} rx={14} fill={panel} />
