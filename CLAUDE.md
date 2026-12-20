@@ -64,6 +64,9 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Skill `central-producao`: tema inédito → roteiro (aprovação "aprovo R-…") → capa (aprovação "aprovo C-…") → produção → revisão → entrega. Sem publicar no YouTube.
 - Porteiro: `scripts/central/portao.py` (estado em `producao/<id>/estado.json`, no git; código = hash do arquivo). Testes: `python3 scripts/central/test_portao.py`.
 - Canal: `canais/canal-alemao/config.json` (nome ainda secreto: sem nome/@/marca d'água) e `temas.md`. 1º teste: formato Short.
+- 1º teste em andamento na sessão "Central – canal alemão" (Short Ludwig II): roteiro aprovado (R-761A4D), capa pedida (C-5C967D). A produção segue só naquela sessão.
+- Drive: `CENTRAL DE AUTOMAÇÃO YT - CLAUDE/` com uma pasta por canal (Canal Alemão - ADI DASSLER, Lucas Bugou, Tia Cida, Animate). Vídeo não vai pelo conector do Drive (só textos e capa).
+- **Pendente (adiado pelo usuário):** modelo único para os 4 canais. O Lucas Bugou já tem automação própria no PC (`D:\PROJETOS\PLUGINS\Gerador de Vários Estilos\fabrica`, Gemini faz o pesado, trava "sim" no terminal); Tia Cida = dicas de casa, avatar + fotos do Google Flow + ElevenLabs, montagem Python no PC. Cota semanal do Claude é a maior preocupação do usuário.
 
 ## Regras fixas
 - **Revisão sempre em português:** cada etapa é entregue ao usuário com a narração em PT (`python3 scripts/tts_pt.py <pasta tts>` → voice_pt.wav, voz Piper pt-br-edresson-low, encaixada no tempo da frase alemã; mix com `VOICE=../tts/voice_pt.wav MIXOUT=mix_pt.wav scripts/mix.sh …`). Os cortes continuam medidos pela voz ALEMÃ; o alemão só entra no render final. A voz final (alemã) ainda não foi decidida: Piper grátis por enquanto; serviço pago só com custo aprovado.
