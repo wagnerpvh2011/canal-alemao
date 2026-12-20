@@ -9,9 +9,11 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 // ---------- helpers ----------
 export const useT = () => useCurrentFrame() / FPS;               // seconds since the shot began
+// PopSpeed > 1 makes every pop (names, labels, titles) land faster without moving its start time (v3: 1.8)
+export const PopSpeed = React.createContext(1);
 export const usePop = (at: number, damping = 11) => {              // 0 -> 1 with a little overshoot, starting `at` seconds into the shot
-  const f = useCurrentFrame(); const {fps} = useVideoConfig();
-  return spring({frame: f - at * fps, fps, config: {damping, stiffness: 200}});
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const k = React.useContext(PopSpeed);
+  return spring({frame: (f - at * fps) * k, fps, config: {damping, stiffness: 200}});
 };
 export const useIn = (a: number, b: number, ease = Easing.inOut(Easing.cubic)) => interpolate(useT(), [a, b], [0, 1], {...clamp, easing: ease});
 

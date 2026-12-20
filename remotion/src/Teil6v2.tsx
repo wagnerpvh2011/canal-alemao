@@ -150,7 +150,7 @@ const S24: React.FC<P> = ({d}) => { const t = useT(); const ans = ['JA', 'NEIN',
       <div style={{fontFamily: 'Oswald', fontSize: 28, color: '#8a8070', marginTop: 30}}>● @deinkanal</div></AbsoluteFill>
     <AbsoluteFill style={{background: '#000', opacity: o}} /></AbsoluteFill>; };
 
-const KAP: [string, number, React.FC<P>][] = [
+export const KAP: [string, number, React.FC<P>][] = [
   ['Kapitel VI', 0, () => <Card />],
   ['Jahre', 4.08, S1], ['Riesig', 5.46, S2], ['Weltmarken', 7.79, S3], ['Rudolf 1974', 11.54, S4], ['Nie versöhnt', 14.43, S5], ['Adi 1978', 16.6, S6], ['Käthe', 21.78, S7],
   ['Friedhof', 23.8, S8], ['So weit', 26.77, S9], ['2009', 29.94, S10], ['Fußball', 33.74, S11], ['Gemischt', 37.61, S12], ['Frieden', 38.95, S13], ['Nicht geschafft', 40.99, S14],

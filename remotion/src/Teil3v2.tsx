@@ -184,7 +184,7 @@ const S33: React.FC<P> = ({d}) => { const t = useT(); const c = useIn(1.2, 1.4),
     {pressed && <circle cx={cx} cy={cy} r={20 + (t - 1.2) * 120} fill="none" stroke="#fff" strokeWidth={4} opacity={Math.max(0, 1 - (t - 1.2) * 2)} />}
     <rect width={1920} height={1080} fill="#000" opacity={o} /></Svg></Fx>; };
 
-const KAP: [string, number, React.FC<P>][] = [
+export const KAP: [string, number, React.FC<P>][] = [
   ['Kapitel III', 0, () => <Card />],
   ['Villa', 4.08, S1], ['Zwei Familien', 6.08, S2], ['Die Frauen', 8.44, S3], ['Abendessen', 11.3, S4], ['Tür', 14.19, S5], ['Krieg', 17.26, S6], ['Armee', 19.79, S7], ['Fabrik', 21.61, S8],
   ['Warum ich', 23.41, S9], ['Fliegeralarm', 27.24, S10], ['Bomben', 30.69, S11], ['Rennen', 32.19, S12], ['Schon drin', 34.73, S13], ['Nach oben', 37.54, S14], ['Der Satz', 40.28, S15],

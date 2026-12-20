@@ -40,7 +40,7 @@ const S2: React.FC<P> = ({d}) => <Fx d={d} at={[960, 500]} push={0.1} whip={1}><
 const S3: React.FC<P> = ({d}) => { const p = useIn(0, d, Easing.inOut(Easing.sin)); return <Fx d={d} at={[500 + 900 * p, 560]} base={1.5} push={0.02}><Svg><OldTownMap />
   <Label text="DIE AURACH" x={760} y={240} tx={880} ty={505} at={0.9} /></Svg></Fx>; };
 // 4 remember this river
-const S4: React.FC<P> = ({d}) => <Fx d={d} at={[960, 980]} base={1.8} push={0.06} flash><Svg><Town /><MarkerCircle cx={960} cy={985} rx={420} ry={70} k={useIn(0.1, 0.7)} />
+const S4: React.FC<P> = ({d}) => <Fx d={d} at={[960, 1060]} base={1.8} push={0.06} flash><Svg><Town /><MarkerCircle cx={960} cy={985} rx={420} ry={70} k={useIn(0.1, 0.7)} />
   <Pop text="MERK DIR DIESEN FLUSS" x={960} y={830} at={0.15} size={60} /></Svg></Fx>;
 // 5 fourth child of Christoph and Pauline
 const S5: React.FC<P> = ({d}) => <Fx d={d} at={[960, 700]} push={0.08} whip={-1}><Svg><Parlour />
@@ -102,7 +102,7 @@ const BakerHead: React.FC = () => <><BakeryInside /><g transform="translate(700 
 const S16: React.FC<P> = ({d}) => { const p = usePop(0.1), xk = useIn(0.7, 1.3); return <Fx d={d} at={[960, 500]} push={0.06} whip={-1}><Svg><BakerHead />
   {p > 0.01 && <Thought x={1300} y={330} r={210} scale={p}><Roll x={-50} y={0} /><Roll x={60} y={20} /><X k={xk} x={0} y={10} r={110} /></Thought>}</Svg></Fx>; };
 // 17 only shoes
-const S17: React.FC<P> = ({d}) => <Fx d={d} at={[1300, 330]} base={1.5} push={0.05} flash><Svg><BakerHead />
+const S17: React.FC<P> = ({d}) => <Fx d={d} at={[1300, 827]} base={1.15} push={0.05} flash><Svg><BakerHead />
   <Thought x={1300} y={330} r={210} scale={1}><Shoe x={-60} y={30} s={0.6} kind="spike" /><Shoe x={70} y={-30} s={0.5} kind="work" /></Thought></Svg></Fx>;
 // 18 then the war
 const S18: React.FC<P> = ({d}) => <Fx d={d} at={[960, 540]} push={0.1} flash shake={[[0, 0.6, 20]]}><Svg><Trench /><rect width={1920} height={1080} fill="#000" opacity={0.35} /><Pop text="KRIEG" x={960} y={560} at={0.05} size={220} color="#e9e3c8" rot={0} /></Svg></Fx>;
@@ -172,11 +172,11 @@ const S31: React.FC<P> = ({d}) => { const t = useT(); const o = useIn(d - 0.8, d
   return <Fx d={d} at={[960, 600]} push={0.1} flash shake={[[0, 0.4, 14]]}><Svg><SilDefs />
     <defs><linearGradient id="spo" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#2a2a5a" /><stop offset={1} stopColor="#ff9a4a" /></linearGradient></defs>
     <rect width={1920} height={1080} fill="url(#spo)" /><rect y={860} width={1920} height={220} fill="#14101a" />
-    <g transform={`translate(${100 + t * 700} 870)`}><Figure ph={t * 11} gait="run" s={0.95} color="#14101a" /></g>
-    <Pop text="SPORT." x={960} y={420} at={0.05} size={220} />
+    <g transform={`translate(${100 + t * 700} 870)`}><Figure ph={t * 11} gait="run" s={0.68} color="#14101a" /></g>
+    <Pop text="SPORT." x={960} y={330} at={0.05} size={220} />
     <rect width={1920} height={1080} fill="#000" opacity={o} /></Svg></Fx>; };
 
-const KAP: [string, number, React.FC<P>][] = [
+export const KAP: [string, number, React.FC<P>][] = [
   ['Kapitel I', 0, () => <Card />],
   ['Geburt', 4.08, S1], ['Stadt', 7.13, S2], ['Aurach', 10.12, S3], ['Merk dir', 13.65, S4], ['Familie', 15.07, S5], ['Vater', 18.39, S6], ['Leder', 20.72, S7], ['Adi', 22.53, S8],
   ['Gegenteil', 24.0, S9], ['Redet', 26.12, S10], ['Lacht', 27.88, S11], ['Zusammen', 30.22, S12], ['Eltern', 31.56, S13], ['Bäcker', 33.91, S14], ['Teig', 35.16, S15], ['Kopf', 38.32, S16],

@@ -128,7 +128,7 @@ const S19: React.FC<P> = ({d}) => { const k = useIn(1.2, 2.2); return <Fx d={d} 
 const S20: React.FC<P> = ({d}) => { const o = useIn(d - 1.0, d); return <Fx d={d} at={[1010, 540]} base={1.2} push={0.12} flash shake={[[0, 0.4, 12]]}><Svg><rect width={1920} height={1080} fill="#e9dfc4" /><BigShoe stripes={3} />
   <Pop text="DREI STREIFEN" x={960} y={340} at={0.1} size={120} rot={0} /><rect width={1920} height={1080} fill="#000" opacity={o} /></Svg></Fx>; };
 
-const KAP: [string, number, React.FC<P>][] = [
+export const KAP: [string, number, React.FC<P>][] = [
   ['Kapitel IV', 0, () => <Card />],
   ['1948', 4.08, S1], ['Tisch', 6.11, S2], ['Teilen', 8.41, S3], ['Maschinen', 10.0, S4], ['Arbeiter', 11.84, S5], ['Adi oder Rudolf', 14.55, S6], ['Packen', 16.39, S7],
   ['Andere Seite', 18.14, S8], ['Aurach', 21.04, S9], ['Eigene Firma', 22.23, S10], ['Ruda', 24.37, S11], ['Wilder', 25.87, S12], ['Puma', 29.6, S13], ['Und du', 31.08, S14],

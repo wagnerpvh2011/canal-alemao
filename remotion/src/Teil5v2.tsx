@@ -142,7 +142,7 @@ export const S22: React.FC<P> = ({d}) => { const k = useIn(0.1, d - 0.8); const 
     <Shoe x={960} y={640} s={1.8} kind="boot" stripes={3} /><Pop text="DREI STREIFEN" x={960} y={330} at={0.3} size={120} rot={0} />
     <rect width={1920} height={1080} fill="#000" opacity={o} /></Svg></Fx>; };
 
-const KAP: [string, number, React.FC<P>][] = [
+export const KAP: [string, number, React.FC<P>][] = [
   ['Kapitel V', 0, () => <Card />],
   ['Geteilt', 4.08, S1], ['adidas', 6.27, S2], ['PUMA', 8.49, S3], ['Bäcker', 10.04, S4], ['Metzger', 14.18, S5], ['Fremde', 18.17, S6], ['Schuhe', 22.32, S7], ['Reden', 23.68, S8],
   ['Kein Wort', 26.56, S9], ['Arbeit', 29.26, S10], ['1952', 31.19, S11], ['Wetter', 35.94, S12], ['Herberger', 38.25, S13], ['Bern', 41.92, S14], ['Ungarn', 45.78, S15],

@@ -149,7 +149,7 @@ const S24: React.FC<P> = ({d}) => { const k = useIn(0.2, d - 0.8); const o = use
     <Label text="AUS DER WASCHKÜCHE" x={760} y={180} tx={1000} ty={330} at={0.4} />
     <rect width={1920} height={1080} fill="#000" opacity={o} /></Svg></Fx>; };
 
-const KAP: [string, number, React.FC<P>][] = [
+export const KAP: [string, number, React.FC<P>][] = [
   ['Kapitel II', 0, () => <Card />],
   ['Tür', 4.08, S1], ['Bauen', 6.57, S2], ['Verkaufen', 8.01, S3], ['Register', 9.27, S4], ['Schild', 13.36, S5], ['Sportler', 15.77, S6], ['Skizze', 19.14, S7],
   ['Karte', 22.9, S8], ['Team', 26.66, S9], ['Noch', 28.81, S10], ['Käthe', 29.91, S11], ['Hochzeit', 31.68, S12], ['Chefin', 34.56, S13], ['Berlin', 38.9, S14],
