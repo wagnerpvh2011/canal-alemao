@@ -10,4 +10,10 @@ if [ ! -f "$V/de-thorsten-low.onnx" ]; then
   curl -sSL -m 120 -o v.tar.gz https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-thorsten-low.tar.gz
   tar xzf v.tar.gz && rm v.tar.gz
 fi
-echo "ok: remotion + piper + voz em $V"
+P="$ROOT/.voices/pt-br"   # voz portuguesa só para as versões de REVISÃO (scripts/tts_pt.py)
+if [ ! -f "$P/pt-br-edresson-low.onnx" ]; then
+  mkdir -p "$P" && cd "$P"
+  curl -sSL -m 180 -o v.tar.gz https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-pt-br-edresson-low.tar.gz
+  tar xzf v.tar.gz && rm v.tar.gz
+fi
+echo "ok: remotion + piper + vozes em $V e $P"
