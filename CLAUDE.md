@@ -61,6 +61,7 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Regras fixas
+- **Revisão sempre em português:** cada etapa é entregue ao usuário com a narração em PT (`python3 scripts/tts_pt.py <pasta tts>` → voice_pt.wav, voz Piper pt-br-edresson-low, encaixada no tempo da frase alemã; mix com `VOICE=../tts/voice_pt.wav MIXOUT=mix_pt.wav scripts/mix.sh …`). Os cortes continuam medidos pela voz ALEMÃ; o alemão só entra no render final. A voz final (alemã) ainda não foi decidida: Piper grátis por enquanto; serviço pago só com custo aprovado.
 - Todo texto em alemão mostrado ao usuário vem com tradução em português. Antes de sugerir nome de canal/@, pesquisar no YouTube se já existe (`curl youtube.com/@handle` + busca de canais) e mostrar o resultado.
 - Identidade visual do CANAL (logo, banner, avatar, molde de thumbnail, cartões) é independente de qualquer episódio: nunca usar personagens, nomes, datas ou tema de um vídeo específico (ex.: Dassler). Usar só símbolos do canal (silhueta "DU", vidas de várias épocas).
 - Sem símbolos nazistas; NSDAP só mencionado de leve. Sem anéis olímpicos (usar faixa "BERLIN 1936").
