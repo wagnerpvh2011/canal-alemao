@@ -3,7 +3,7 @@
   "canal": "canal-alemao",
   "tema": "Ludwig II. von Bayern",
   "formato": "short",
-  "status": "aguardando_capa",
+  "status": "producao",
   "criado": "2026-12-20T16:10:55+00:00",
   "pedidos": {
     "roteiro": {
@@ -36,6 +36,17 @@
       "quando": "2026-12-20T16:12:13+00:00",
       "aprovado": "2026-12-20T18:35:44+00:00",
       "nota": "aprovo R-761A4D"
+    },
+    "capa": {
+      "codigo": "C-5C967D",
+      "hash": "5c967dbd8ca32adf9b3f53637375b788a0ecd8be643fc3836bdea53976932796",
+      "sal": "761a4d699c371a339053a5ceea929206d41cb879ebf8cc4d238ddcdf42f2d402",
+      "arquivos": [
+        "producao/2026-12-20-ludwig-ii/capa.png"
+      ],
+      "quando": "2026-12-20T18:36:51+00:00",
+      "aprovado": "2026-12-20T21:19:41+00:00",
+      "nota": "aprovo (usuário, 20/12/2026; regra nova: só 'aprovo')"
     }
   },
   "etapas": {},
@@ -60,7 +71,13 @@
       "quando": "2026-12-20T18:36:51+00:00",
       "evento": "pedir_capa",
       "codigo": "C-5C967D"
+    },
+    {
+      "quando": "2026-12-20T21:19:41+00:00",
+      "evento": "aprovar_capa",
+      "codigo": "C-5C967D",
+      "nota": "aprovo (usuário, 20/12/2026; regra nova: só 'aprovo')"
     }
   ],
-  "atualizado": "2026-12-20T18:36:51+00:00"
+  "atualizado": "2026-12-20T21:19:41+00:00"
 }

@@ -61,7 +61,7 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
 ## Central automatizada (teste iniciado em 20/12/2026)
-- Skill `central-producao`: tema inédito → roteiro (aprovação "aprovo R-…") → capa (aprovação "aprovo C-…") → produção → revisão → entrega. Sem publicar no YouTube.
+- Skill `central-producao`: tema inédito → roteiro (usuário digita "aprovo") → capa (usuário digita "aprovo"; código só por baixo) → produção → revisão → entrega. Sem publicar no YouTube.
 - Porteiro: `scripts/central/portao.py` (estado em `producao/<id>/estado.json`, no git; código = hash do arquivo). Testes: `python3 scripts/central/test_portao.py`.
 - Canal: `canais/canal-alemao/config.json` (nome ainda secreto: sem nome/@/marca d'água) e `temas.md`. 1º teste: formato Short.
 - 1º teste em andamento na sessão "Central – canal alemão" (Short Ludwig II): roteiro aprovado (R-761A4D), capa pedida (C-5C967D). A produção segue só naquela sessão.
