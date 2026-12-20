@@ -44,8 +44,9 @@
     "revisar-video"
   ],
   "temas": "canais/canal-alemao/temas.md",
-  "drive_pasta": "Canal alemão",
+  "drive_pasta": "CENTRAL DE AUTOMAÇÃO YT - CLAUDE/Canal Alemão - ADI DASSLER",
   "publicar_youtube": false,
-  "drive_pasta_id": "1jr9-K4imbx240VHzBmOhYI9MnGNzBZco",
-  "drive_obs": "O conector do Drive envia o arquivo em base64 pela conversa: serve para textos e a capa. Vídeo (dezenas de MB) vai pelo app (SendUserFile)."
+  "drive_pasta_id": "1_faFkOPx7mBrCBya5vjwpaiKbVg8G7_n",
+  "drive_obs": "O conector do Drive envia o arquivo em base64 pela conversa: serve para textos e a capa. Vídeo (dezenas de MB) vai pelo app (SendUserFile).",
+  "drive_central_id": "1ZzD44_6LuTdteCQsyWRs8lwTadt4tq3n"
 }
