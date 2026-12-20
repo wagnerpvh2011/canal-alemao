@@ -60,6 +60,11 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Próximo: 3 Shorts; antes de publicar decidir a voz (Piper é o ponto mais fraco), título, descrição e thumbnail.
 - Os MP4 das Partes 1 e 2 foram enviados ao usuário na sessão antiga; para tê-los aqui, renderizar de novo (passos 2, 5–7).
 
+## Central automatizada (teste iniciado em 20/12/2026)
+- Skill `central-producao`: tema inédito → roteiro (aprovação "aprovo R-…") → capa (aprovação "aprovo C-…") → produção → revisão → entrega. Sem publicar no YouTube.
+- Porteiro: `scripts/central/portao.py` (estado em `producao/<id>/estado.json`, no git; código = hash do arquivo). Testes: `python3 scripts/central/test_portao.py`.
+- Canal: `canais/canal-alemao/config.json` (nome ainda secreto: sem nome/@/marca d'água) e `temas.md`. 1º teste: formato Short.
+
 ## Regras fixas
 - **Revisão sempre em português:** cada etapa é entregue ao usuário com a narração em PT (`python3 scripts/tts_pt.py <pasta tts>` → voice_pt.wav, voz Piper pt-br-edresson-low, encaixada no tempo da frase alemã; mix com `VOICE=../tts/voice_pt.wav MIXOUT=mix_pt.wav scripts/mix.sh …`). Os cortes continuam medidos pela voz ALEMÃ; o alemão só entra no render final. A voz final (alemã) ainda não foi decidida: Piper grátis por enquanto; serviço pago só com custo aprovado.
 - Todo texto em alemão mostrado ao usuário vem com tradução em português. Antes de sugerir nome de canal/@, pesquisar no YouTube se já existe (`curl youtube.com/@handle` + busca de canais) e mostrar o resultado.
