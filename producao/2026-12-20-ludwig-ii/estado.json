@@ -3,7 +3,7 @@
   "canal": "canal-alemao",
   "tema": "Ludwig II. von Bayern",
   "formato": "short",
-  "status": "aguardando_roteiro",
+  "status": "capa_em_producao",
   "criado": "2026-12-20T16:10:55+00:00",
   "pedidos": {
     "roteiro": {
@@ -16,7 +16,19 @@
       "quando": "2026-12-20T16:12:13+00:00"
     }
   },
-  "aprovacoes": {},
+  "aprovacoes": {
+    "roteiro": {
+      "codigo": "R-761A4D",
+      "hash": "761a4d699c371a339053a5ceea929206d41cb879ebf8cc4d238ddcdf42f2d402",
+      "sal": "",
+      "arquivos": [
+        "producao/2026-12-20-ludwig-ii/roteiro.md"
+      ],
+      "quando": "2026-12-20T16:12:13+00:00",
+      "aprovado": "2026-12-20T18:35:44+00:00",
+      "nota": "aprovo R-761A4D"
+    }
+  },
   "etapas": {},
   "historico": [
     {
@@ -28,7 +40,13 @@
       "quando": "2026-12-20T16:12:13+00:00",
       "evento": "pedir_roteiro",
       "codigo": "R-761A4D"
+    },
+    {
+      "quando": "2026-12-20T18:35:44+00:00",
+      "evento": "aprovar_roteiro",
+      "codigo": "R-761A4D",
+      "nota": "aprovo R-761A4D"
     }
   ],
-  "atualizado": "2026-12-20T16:12:13+00:00"
+  "atualizado": "2026-12-20T18:35:44+00:00"
 }
