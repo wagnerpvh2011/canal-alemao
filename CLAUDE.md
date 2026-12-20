@@ -64,7 +64,7 @@ Chromium do Remotion: `remotion/remotion.config.ts` aponta para o headless shell
 - Skill `central-producao`: tema inédito → roteiro (usuário digita "aprovo") → capa (usuário digita "aprovo"; código só por baixo) → produção → revisão → entrega. Sem publicar no YouTube.
 - Porteiro: `scripts/central/portao.py` (estado em `producao/<id>/estado.json`, no git; código = hash do arquivo). Testes: `python3 scripts/central/test_portao.py`.
 - Canal: `canais/canal-alemao/config.json` (nome ainda secreto: sem nome/@/marca d'água) e `temas.md`. 1º teste: formato Short.
-- 1º teste em andamento na sessão "Central – canal alemão" (Short Ludwig II): roteiro aprovado (R-761A4D), capa pedida (C-5C967D). A produção segue só naquela sessão.
+- **1º teste concluído e APROVADO pelo usuário (20/12/2026):** Short Ludwig II (58,8 s, 1080×1920), `remotion/src/ShortLudwig.tsx` (composição ShortLudwig, `Move`/`Cut` verticais), produção em `producao/2026-12-20-ludwig-ii/` (tts, music/score.py, revisao, entrega.md). Drive: pasta `2026-12-20-ludwig-ii` dentro do canal. Aprovação agora é só "aprovo" digitado pelo usuário (código fica por baixo).
 - Drive: `CENTRAL DE AUTOMAÇÃO YT - CLAUDE/` com uma pasta por canal (Canal Alemão - ADI DASSLER, Lucas Bugou, Tia Cida, Animate). Vídeo não vai pelo conector do Drive (só textos e capa).
 - **Pendente (adiado pelo usuário):** modelo único para os 4 canais. O Lucas Bugou já tem automação própria no PC (`D:\PROJETOS\PLUGINS\Gerador de Vários Estilos\fabrica`, Gemini faz o pesado, trava "sim" no terminal); Tia Cida = dicas de casa, avatar + fotos do Google Flow + ElevenLabs, montagem Python no PC. Cota semanal do Claude é a maior preocupação do usuário.
 
