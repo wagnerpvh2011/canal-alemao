@@ -227,7 +227,7 @@ const S14: React.FC<P> = () => { const s = usePop(1.9, 8); return <V><Paper />
     {[0, 1, 2, 3, 4, 5].map((j) => <rect key={j} x={-320} y={-110 + j * 64} width={640 - (j % 3) * 120} height={16} fill="#c9bfa8" />)}</g>
   <Stamp text="VERRÜCKT" x={540} y={1320} scale={s * 1.9} rot={-12} /><Place text="MÜNCHEN · JUNI 1886" /></V>; };
 // 15 close: carimbo NIE UNTERSUCHT
-const S15: React.FC<P> = () => { const s = usePop(0.15, 8); return <><Move z={[1.5, 1.5]} c={[[540, 1230], [540, 1230]]} t={[0, 1]}><V><Paper />
+const S15: React.FC<P> = () => { const s = usePop(0.15, 8); return <><Move z={[1.2, 1.2]} c={[[540, 1200], [540, 1200]]} t={[0, 1]}><V><Paper />
   <g transform="translate(540 1230) rotate(-3)"><rect x={-400} y={-360} width={800} height={720} fill="#f8f3e6" stroke={INK} strokeWidth={7} />{[0, 1, 2, 3, 4, 5].map((j) => <rect key={j} x={-320} y={-110 + j * 64} width={640 - (j % 3) * 120} height={16} fill="#c9bfa8" />)}</g>
   <Stamp text="VERRÜCKT" x={540} y={1320} scale={1.9} rot={-12} /></V></Move>
   <V><Stamp text="NIE UNTERSUCHT" x={540} y={560} scale={s * 1.45} rot={5} color={BLUE} /></V></>; };
