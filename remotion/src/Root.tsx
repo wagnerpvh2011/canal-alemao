@@ -1,4 +1,5 @@
 import {CapaLudwig} from './CapaLudwig';
+import {ShortLudwig, TOTAL_LUDWIG} from './ShortLudwig';
 import {Composition} from 'remotion';
 import {BornAs, TOTAL} from './Video';
 import {Teil1, TOTAL1} from './Teil1';
@@ -30,6 +31,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="DasslerV2Teil4" component={Teil4v2} durationInFrames={Math.round(TOTAL4V2 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="DasslerV2Teil5" component={Teil5v2} durationInFrames={Math.round(TOTAL5V2 * 30)} fps={30} width={1920} height={1080} />
   <Composition id="DasslerV2Teil6" component={Teil6v2} durationInFrames={Math.round(TOTAL6V2 * 30)} fps={30} width={1920} height={1080} />
+  <Composition id="ShortLudwig" component={ShortLudwig} durationInFrames={Math.round(TOTAL_LUDWIG * 30)} fps={30} width={1080} height={1920} />
   <Composition id="CapaLudwig" component={CapaLudwig} durationInFrames={1} fps={30} width={1080} height={1920} />
   {[0, 1, 2, 3, 4].map((v) => <Composition key={v} id={`Identidade${v + 1}`} component={Identidade} defaultProps={{v}} durationInFrames={1} fps={30} width={1920} height={1080} />)}
   <Composition id="DasslerGanchoCine" component={GanchoCine} durationInFrames={Math.round(TOTAL_CINE * 30)} fps={30} width={1920} height={1080} />
