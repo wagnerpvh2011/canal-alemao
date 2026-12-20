@@ -6,14 +6,46 @@
   "lingua": "de",
   "formato_padrao": "short",
   "formatos": {
-    "short": {"duracao_s": [45, 60], "resolucao": [1080, 1920], "palavras": [110, 150]},
-    "longo": {"duracao_s": [420, 660], "resolucao": [1920, 1080], "palavras": [1000, 1600]}
+    "short": {
+      "duracao_s": [
+        45,
+        60
+      ],
+      "resolucao": [
+        1080,
+        1920
+      ],
+      "palavras": [
+        110,
+        150
+      ]
+    },
+    "longo": {
+      "duracao_s": [
+        420,
+        660
+      ],
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "palavras": [
+        1000,
+        1600
+      ]
+    }
   },
   "voz_final": "Piper de-thorsten-low (scripts/tts.py)",
   "voz_revisao": "Piper pt-br-edresson-low (scripts/tts_pt.py)",
   "identidade": "videos/identidade (papel #e9dcc0, carimbo #c8262c, azul tinta #2c3e5c, sépia #6b5536, tinta #1f1a1d; Lora Bold itálico + Oswald; polaroids e carimbos)",
-  "skills": ["canal-alemao-videos", "camera-canal", "revisar-video"],
+  "skills": [
+    "canal-alemao-videos",
+    "camera-canal",
+    "revisar-video"
+  ],
   "temas": "canais/canal-alemao/temas.md",
   "drive_pasta": "Canal alemão",
-  "publicar_youtube": false
+  "publicar_youtube": false,
+  "drive_pasta_id": "1jr9-K4imbx240VHzBmOhYI9MnGNzBZco",
+  "drive_obs": "O conector do Drive envia o arquivo em base64 pela conversa: serve para textos e a capa. Vídeo (dezenas de MB) vai pelo app (SendUserFile)."
 }
