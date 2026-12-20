@@ -3,7 +3,7 @@
   "canal": "canal-alemao",
   "tema": "Ludwig II. von Bayern",
   "formato": "short",
-  "status": "entrega",
+  "status": "entregue",
   "criado": "2026-12-20T16:10:55+00:00",
   "pedidos": {
     "roteiro": {
@@ -51,7 +51,8 @@
   },
   "etapas": {
     "producao": "2026-12-20T21:28:40+00:00",
-    "revisao": "2026-12-20T21:31:37+00:00"
+    "revisao": "2026-12-20T21:31:37+00:00",
+    "entrega": "2026-12-20T21:32:06+00:00"
   },
   "historico": [
     {
@@ -88,7 +89,11 @@
     {
       "quando": "2026-12-20T21:31:37+00:00",
       "evento": "fim_revisao"
+    },
+    {
+      "quando": "2026-12-20T21:32:06+00:00",
+      "evento": "fim_entrega"
     }
   ],
-  "atualizado": "2026-12-20T21:31:37+00:00"
+  "atualizado": "2026-12-20T21:32:06+00:00"
 }

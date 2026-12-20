@@ -5,10 +5,11 @@ Candidatos: `cronograma_canal_alemao.md` (Lista A primeiro). Ao escolher, mover 
 ao entregar, mover para "Feitos".
 
 ## Feitos
+- Ludwig II. von Bayern (Short 58,8 s, central 2026-12-20-ludwig-ii, entregue 20/12/2026)
 - Adi & Rudolf Dassler (vídeo longo v2/v3, dez/2026)
 
 ## Em produção
-- Ludwig II. von Bayern (Short, central 2026-12-20-ludwig-ii, desde 20/12/2026)
+(nenhum)
 
 ## Descartados
 (nenhum)
