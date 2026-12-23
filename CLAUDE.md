@@ -7,6 +7,7 @@ no estilo visual de canais tipo "Born in Lore" (só o estilo; personagens, arte 
 - Responder em **português**, mensagens **curtas**, **uma etapa por vez**, terminar com **uma** pergunta clara.
 - Só avançar depois do "ok". Detalhes longos vão em arquivo enviado com SendUserFile, não no chat.
 - Usar a skill `canal-alemao-videos` para o fluxo, **`camera-canal`** para planejar câmera e transições de cada cena (junta shot-director + nossa edição; `shot-director` fica como dicionário de movimentos) `revisar-video` antes de entregar cada parte, e `reav` para destrinchar vídeos de referência (usar arquivo local; o YouTube bloqueia download aqui).
+- GPU: skill **`colab-gpu`** (Colab grátis na conta vagner.nog.fernandes, pasta de troca `canal-alemao-gpu` no Drive).
 
 ## Preparar o container (sempre no início de uma sessão nova)
 ```
